@@ -130,6 +130,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get useSystemColors => 'System colors';
 
   @override
+  String get aboutApp => 'About';
+
+  @override
+  String get madeBy => 'an app by Cioti';
+
+  @override
   String get useSystemColorsSubtitle =>
       'Use the colors of your wallpaper (Android 12+)';
 

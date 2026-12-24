@@ -80,6 +80,7 @@ elezioni, scrutinio, voti, rappresentante di classe, rappresentante di lista, co
 
 | Voce | Risposta |
 | --- | --- |
+| Nome sviluppatore | Mad Town Apps (Dettagli account in Play Console) |
 | Norme sulla privacy (URL) | `https://github.com/vantaggi/voto_tracker/blob/master/PRIVACY_POLICY.md` |
 | Accesso all'app | Tutte le funzioni sono disponibili senza restrizioni (nessun login) |
 | Annunci | No, l'app non contiene annunci |

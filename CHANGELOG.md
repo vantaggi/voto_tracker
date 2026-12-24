@@ -22,6 +22,9 @@ Le sezioni sono generate dai commit convenzionali (vedi
   raccolto, autorizzazioni reali dell'app).
 - Screenshot 1080×2340 con la nuova grafica e feature graphic 1024×500 in
   `store/` (`test/store_screenshots_test.dart`, `scripts/make_store_assets.py`).
+- **Marchio dello studio**: in fondo alle Impostazioni dell'app, sezione
+  "Informazioni", il marchio Mad Town Apps (variante chiara e su scuro) e
+  "un'app di Cioti".
 
 ### 🐛 Correzioni (caccia ai bug, 24/12)
 - **Nessun "Eletto" con 0 voti.** Se tutte le schede erano bianche o nulle,

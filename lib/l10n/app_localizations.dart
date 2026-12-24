@@ -317,6 +317,18 @@ abstract class AppLocalizations {
   /// **'System colors'**
   String get useSystemColors;
 
+  /// No description provided for @aboutApp.
+  ///
+  /// In en, this message translates to:
+  /// **'About'**
+  String get aboutApp;
+
+  /// No description provided for @madeBy.
+  ///
+  /// In en, this message translates to:
+  /// **'an app by Cioti'**
+  String get madeBy;
+
   /// No description provided for @useSystemColorsSubtitle.
   ///
   /// In en, this message translates to:

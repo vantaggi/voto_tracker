@@ -5,9 +5,9 @@ import 'package:voto_tracker/providers/appearance_provider.dart';
 import 'package:voto_tracker/providers/locale_provider.dart';
 import 'package:voto_tracker/utils/app_constants.dart';
 
-/// Impostazioni dell'app (D3): lingua e aspetto, valgono per tutti gli
+/// Impostazioni dell'app (D3): lingua e aspetto, che valgono per tutti gli
 /// scrutini. Si apre dal menu ⋮ dell'Archivio e dal fondo delle impostazioni
-/// dello scrutinio.
+/// dello scrutinio. In fondo, il marchio dello studio.
 class AppSettingsPage extends StatelessWidget {
   const AppSettingsPage({super.key});
 
@@ -64,6 +64,9 @@ class AppSettingsPage extends StatelessWidget {
               onChanged: (value) =>
                   context.read<AppearanceProvider>().setUseSystemColors(value),
             ),
+            const Divider(),
+            _Header(l10n.aboutApp),
+            const _Studio(),
           ],
         ),
       ),
@@ -93,4 +96,46 @@ class _Header extends StatelessWidget {
       ),
     ),
   );
+}
+
+/// Firma dello studio: marchio Mad Town Apps e «un'app di Cioti», come chiede
+/// il kit del marchio (assets/brand/LEGGIMI.md). Su fondo scuro usa la
+/// variante con le lettere bianche.
+class _Studio extends StatelessWidget {
+  const _Studio();
+
+  /// Larghezza del marchio: sopra i 90 dp sotto cui il sottotitolo non si legge.
+  static const double width = 144;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final dark = theme.brightness == Brightness.dark;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(
+        AppSpacing.l,
+        AppSpacing.m,
+        AppSpacing.l,
+        AppSpacing.xl,
+      ),
+      child: Column(
+        children: [
+          Image.asset(
+            dark
+                ? 'assets/brand/mad_town_apps_su_scuro.png'
+                : 'assets/brand/mad_town_apps.png',
+            width: width,
+            semanticLabel: 'Mad Town Apps',
+          ),
+          const SizedBox(height: AppSpacing.m),
+          Text(
+            context.l10n.madeBy,
+            style: theme.textTheme.bodyMedium?.copyWith(
+              color: theme.colorScheme.onSurfaceVariant,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
 }

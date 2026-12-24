@@ -52,6 +52,8 @@
 
   "appearance": "Appearance",
   "useSystemColors": "System colors",
+  "aboutApp": "About",
+  "madeBy": "an app by Cioti",
   "useSystemColorsSubtitle": "Use the colors of your wallpaper (Android 12+)",
   "addVoteFor": "Add a vote to {name}",
   "@addVoteFor": {"placeholders": {"name": {"type": "String"}}},

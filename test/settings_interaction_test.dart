@@ -147,4 +147,35 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(AppSettingsPage), findsOneWidget);
   });
+
+  for (final brightness in Brightness.values) {
+    testWidgets('marchio dello studio in fondo (${brightness.name})', (
+      tester,
+    ) async {
+      tester.platformDispatcher.platformBrightnessTestValue = brightness;
+      addTearDown(tester.platformDispatcher.clearPlatformBrightnessTestValue);
+      await pumpApp(tester, const Size(412, 915), locale: 'it');
+      await tester.tap(find.text('Archivio'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip('Altre azioni dell\'archivio'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text("Impostazioni dell'app"));
+      await tester.pumpAndSettle();
+
+      await tester.scrollUntilVisible(find.text("un'app di Cioti"), 200);
+      expect(find.text('Informazioni'), findsOneWidget);
+      final image = tester.widget<Image>(
+        find.byWidgetPredicate(
+          (w) => w is Image && w.semanticLabel == 'Mad Town Apps',
+        ),
+      );
+      final asset = (image.image as AssetImage).assetName;
+      expect(
+        asset,
+        brightness == Brightness.dark
+            ? 'assets/brand/mad_town_apps_su_scuro.png'
+            : 'assets/brand/mad_town_apps.png',
+      );
+    });
+  }
 }

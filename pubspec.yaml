@@ -74,3 +74,6 @@ flutter:
 
   assets:
     - assets/fonts/OFL-Bitter.txt
+    # Marchio dello studio (kit "Marchio Mad Town"), in fondo alle Impostazioni.
+    - assets/brand/mad_town_apps.png
+    - assets/brand/mad_town_apps_su_scuro.png

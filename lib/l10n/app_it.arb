@@ -52,6 +52,8 @@
 
   "appearance": "Aspetto",
   "useSystemColors": "Colori di sistema",
+  "aboutApp": "Informazioni",
+  "madeBy": "un'app di Cioti",
   "useSystemColorsSubtitle": "Usa i colori dello sfondo del telefono (Android 12+)",
   "addVoteFor": "Aggiungi un voto a {name}",
   "@addVoteFor": {"placeholders": {"name": {"type": "String"}}},
