@@ -38,7 +38,7 @@ dependencies:
   path_provider: ^2.1.5
   file_picker: ^13.3.3
   screenshot: ^3.0.0
-  material_ui: ^1.11.0
+  material_ui: ^1.14.0
   cupertino_ui: ^1.1.6
   dynamic_color: ^2.1.0
 
@@ -61,3 +61,16 @@ flutter:
   uses-material-design: true
   # Genera le classi di localizzazione (AppLocalizations) dai file ARB.
   generate: true
+
+  # Bitter (licenza OFL, assets/fonts/OFL-Bitter.txt): titoli e numeri (UI-010).
+  fonts:
+    - family: Bitter
+      fonts:
+        - asset: assets/fonts/Bitter-Regular.ttf
+        - asset: assets/fonts/Bitter-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/Bitter-Bold.ttf
+          weight: 700
+
+  assets:
+    - assets/fonts/OFL-Bitter.txt

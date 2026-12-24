@@ -51,6 +51,8 @@ lib/
 │   ├── candidate_row.dart             # Righe dei candidati e "Altre schede" (bianche, nulle)
 │   ├── edit_candidate_dialog.dart     # Dialog "Modifica candidato" (nome, colore, risultato precedente)
 │   ├── undo_bar.dart                  # Barra Annulla / Ripeti fissa in fondo, con il nome dell'ultimo voto
+│   ├── tally_marks.dart               # Stanghette a gruppi di cinque (righe della Home, tessere della Lettura)
+│   ├── winner_seal.dart               # Bollino a biscotto del vincitore nel riepilogo
 │   ├── charts_card.dart               # Card apribile Andamento / Confronto
 │   ├── charts/                        # Un file per grafico (fl_chart)
 │   │   ├── trend_chart.dart           # Andamento: linee a gradini, chip, lettura a una scheda
@@ -71,7 +73,7 @@ lib/
 │   └── social_share_service.dart      # Screenshot di SocialResultsCard → condivisione PNG
 │
 ├── theme/
-│   ├── app_theme.dart                 # Tema Material 3: colore di sistema o seed indigo, light/dark
+│   ├── app_theme.dart                 # Tema Material 3: schema carta e grafite (o colore di sistema), Bitter, light/dark
 │   ├── candidate_palette.dart         # Colori dei candidati (HCT) e colore del testo sopra
 │   └── trend_colors.dart              # ThemeExtension: verde/rosso dello swing
 │
@@ -127,5 +129,6 @@ scripts/
 ├── bump_version.py             # Bump MANUALE di pubspec.yaml + rigenera CHANGELOG (alla release)
 └── make_icons.py               # Icona e splash: genera vettoriali Android e PNG (Android, web, iOS, Play Store)
 assets/icon/                    # SVG dell'icona (release e debug) e PNG 512 per il Play Store (non nel bundle)
+assets/fonts/                   # Bitter (Regular, SemiBold, Bold) e la sua licenza OFL
 l10n.yaml                       # Config gen-l10n (arb-dir, classe, output)
 ```

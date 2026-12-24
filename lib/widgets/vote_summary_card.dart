@@ -6,6 +6,7 @@ import 'package:voto_tracker/providers/scrutiny_provider.dart';
 import 'package:voto_tracker/utils/app_constants.dart';
 import 'package:voto_tracker/widgets/export_sheet.dart';
 import 'package:voto_tracker/widgets/vote_stacked_bar.dart';
+import 'package:voto_tracker/widgets/winner_seal.dart';
 
 const _tabular = [FontFeature.tabularFigures()];
 
@@ -60,100 +61,129 @@ class _CountingSummary extends StatelessWidget {
         ? tt.labelLarge?.copyWith(color: onBackground, letterSpacing: 1.2)
         : tt.bodyMedium?.copyWith(color: secondary);
     final (:headline, :detail) = _texts(context);
-    final headlineText = _OneLine(headline, style: big);
-    final detailText = _OneLine(detail, style: small);
+    // Con un eletto il bollino sta in alto a destra sopra il riepilogo: le
+    // due righe di testo gli lasciano posto in larghezza, così l'altezza del
+    // riepilogo non cambia (FIX-015).
+    final winner = outcome && !inconclusive
+        ? provider.sortedCandidates.where((c) => !c.isTechnical).firstOrNull
+        : null;
+    final sealRoom = EdgeInsetsDirectional.only(
+      end: winner == null ? 0 : AppDimensions.winnerSealSize + AppSpacing.s,
+    );
+    final headlineText = Padding(
+      padding: sealRoom,
+      child: _OneLine(headline, style: big),
+    );
+    final detailText = Padding(
+      padding: sealRoom,
+      child: _OneLine(detail, style: small),
+    );
 
     return Card.filled(
       color: background,
-      child: Padding(
-        padding: const EdgeInsets.all(AppSpacing.l),
-        child: Semantics(
-          liveRegion: true,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              // L'esito ha l'etichetta sopra ("ELETTO" e il nome); durante lo
-              // scrutinio la riga grande è chi è in testa e sotto quanto manca.
-              if (outcome) ...[
-                detailText,
-                headlineText,
-              ] else ...[
-                headlineText,
-                detailText,
-              ],
-              const SizedBox(height: AppSpacing.m),
-              _StackedBar(provider: provider),
-              const SizedBox(height: AppSpacing.s),
-              ConstrainedBox(
-                constraints: const BoxConstraints(
-                  minHeight: AppDimensions.summaryNumbersRow,
-                ),
-                // Una riga sola anche col testo grande: se andasse a capo il
-                // riepilogo cambierebbe altezza a ogni voto.
-                child: LayoutBuilder(
-                  builder: (context, constraints) => Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Flexible(
-                        child: Text.rich(
-                          TextSpan(
-                            children: [
+      child: Stack(
+        children: [
+          Padding(
+            padding: const EdgeInsets.all(AppSpacing.l),
+            child: Semantics(
+              liveRegion: true,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  // L'esito ha l'etichetta sopra ("ELETTO" e il nome); durante lo
+                  // scrutinio la riga grande è chi è in testa e sotto quanto manca.
+                  if (outcome) ...[
+                    detailText,
+                    headlineText,
+                  ] else ...[
+                    headlineText,
+                    detailText,
+                  ],
+                  const SizedBox(height: AppSpacing.m),
+                  _StackedBar(provider: provider),
+                  const SizedBox(height: AppSpacing.s),
+                  ConstrainedBox(
+                    constraints: const BoxConstraints(
+                      minHeight: AppDimensions.summaryNumbersRow,
+                    ),
+                    // Una riga sola anche col testo grande: se andasse a capo il
+                    // riepilogo cambierebbe altezza a ogni voto.
+                    child: LayoutBuilder(
+                      builder: (context, constraints) => Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Flexible(
+                            child: Text.rich(
                               TextSpan(
-                                text: '${provider.totalVotesAssigned} ',
-                                style: tt.headlineSmall?.copyWith(
-                                  color: onBackground,
-                                  fontWeight: FontWeight.bold,
-                                  fontFeatures: _tabular,
-                                ),
+                                children: [
+                                  TextSpan(
+                                    text: '${provider.totalVotesAssigned} ',
+                                    style: tt.displaySmall?.copyWith(
+                                      color: onBackground,
+                                      fontWeight: FontWeight.bold,
+                                      fontFeatures: _tabular,
+                                    ),
+                                  ),
+                                  TextSpan(
+                                    text: l10n.summaryOfTotal(
+                                      provider.settings.totalVoters,
+                                    ),
+                                    style: tt.bodyLarge?.copyWith(
+                                      color: secondary,
+                                    ),
+                                  ),
+                                ],
                               ),
-                              TextSpan(
-                                text: l10n.summaryOfTotal(
-                                  provider.settings.totalVoters,
-                                ),
-                                style: tt.bodyLarge?.copyWith(color: secondary),
-                              ),
-                            ],
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                            ),
                           ),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                        ),
+                          const SizedBox(width: AppSpacing.s),
+                          ConstrainedBox(
+                            constraints: BoxConstraints(
+                              maxWidth: constraints.maxWidth * 0.55,
+                            ),
+                            child: completed
+                                ? FilledButton.icon(
+                                    style: FilledButton.styleFrom(
+                                      backgroundColor: cs.surface,
+                                      foregroundColor: cs.primary,
+                                    ),
+                                    onPressed: () => showExportSheet(context),
+                                    icon: const Icon(Icons.ios_share),
+                                    label: Text(
+                                      l10n.shareResults,
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                    ),
+                                  )
+                                : Text(
+                                    l10n.summaryRemaining(
+                                      provider.remainingVotes,
+                                    ),
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: tt.bodyLarge?.copyWith(
+                                      color: secondary,
+                                      fontFeatures: _tabular,
+                                    ),
+                                  ),
+                          ),
+                        ],
                       ),
-                      const SizedBox(width: AppSpacing.s),
-                      ConstrainedBox(
-                        constraints: BoxConstraints(
-                          maxWidth: constraints.maxWidth * 0.55,
-                        ),
-                        child: completed
-                            ? FilledButton.icon(
-                                style: FilledButton.styleFrom(
-                                  backgroundColor: cs.surface,
-                                  foregroundColor: cs.primary,
-                                ),
-                                onPressed: () => showExportSheet(context),
-                                icon: const Icon(Icons.ios_share),
-                                label: Text(
-                                  l10n.shareResults,
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                ),
-                              )
-                            : Text(
-                                l10n.summaryRemaining(provider.remainingVotes),
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: tt.bodyLarge?.copyWith(
-                                  color: secondary,
-                                  fontFeatures: _tabular,
-                                ),
-                              ),
-                      ),
-                    ],
+                    ),
                   ),
-                ),
+                ],
               ),
-            ],
+            ),
           ),
-        ),
+          if (winner != null)
+            PositionedDirectional(
+              top: AppSpacing.l,
+              end: AppSpacing.l,
+              child: WinnerSeal(color: winner.color, ring: onBackground),
+            ),
+        ],
       ),
     );
   }

@@ -1,30 +1,36 @@
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:voto_tracker/theme/trend_colors.dart';
+import 'package:voto_tracker/utils/app_constants.dart';
 
+/// Identità "Scheda" (UI-012): carta calda e grafite, come il verbale dello
+/// scrutatore. Il colore resta ai candidati: l'interfaccia è solo carta,
+/// inchiostro e un'ocra per gli esiti senza vincitore.
 class AppTheme {
-  // Seed Color - Primary
-  static const Color primarySeed = Color(0xFF6366F1); // Indigo
+  /// Grafite del brand: seed dei ruoli che lo schema carta non ridefinisce.
+  static const Color primarySeed = Color(0xFF33353A);
 
-  /// Temi con il seed del brand: usati quando il colore di sistema non c'è
-  /// (iOS, desktop, Android < 12) o è disattivato, e per l'immagine social.
+  /// Carattere di titoli e numeri (asset in `assets/fonts`, licenza OFL).
+  static const String displayFont = 'Bitter';
+
+  /// Temi del brand: usati quando il colore di sistema è spento (default) o
+  /// non c'è (iOS, desktop, Android < 12), e per l'immagine social.
   static final ThemeData lightTheme = build(Brightness.light);
   static final ThemeData darkTheme = build(Brightness.dark);
 
-  /// Costruisce il tema. Con [systemPrimary] (colore dinamico del sistema) lo
-  /// schema nasce da quel colore con la variante `tonalSpot`, la stessa di
-  /// Material You; senza, dal seed indigo con la variante `fidelity`.
-  /// In entrambi i casi tutti i ruoli M3 (surfaceContainer*, ecc.) sono
-  /// generati da `fromSeed`, così i widget non dipendono da cosa fornisce
-  /// il sistema.
+  /// Costruisce il tema. Con [systemPrimary] (colore dinamico del sistema,
+  /// solo se l'utente lo attiva) lo schema nasce da quel colore con la
+  /// variante `tonalSpot` di Material You; senza, è lo schema carta e grafite
+  /// di [brandScheme]. Carattere e forme sono gli stessi nei due casi.
   static ThemeData build(Brightness brightness, {Color? systemPrimary}) {
-    final colorScheme = ColorScheme.fromSeed(
-      seedColor: systemPrimary ?? primarySeed,
-      brightness: brightness,
-      dynamicSchemeVariant: systemPrimary != null
-          ? DynamicSchemeVariant.tonalSpot
-          : DynamicSchemeVariant.fidelity,
-    );
+    final colorScheme = systemPrimary == null
+        ? brandScheme(brightness)
+        : ColorScheme.fromSeed(
+            seedColor: systemPrimary,
+            brightness: brightness,
+            dynamicSchemeVariant: DynamicSchemeVariant.tonalSpot,
+          );
+    final textTheme = _textTheme(brightness, colorScheme);
 
     return ThemeData(
       useMaterial3: true,
@@ -33,10 +39,7 @@ class AppTheme {
       colorScheme: colorScheme,
       scaffoldBackgroundColor: colorScheme.surface,
 
-      // M3 Typography
-      textTheme: (brightness == Brightness.light
-          ? Typography.material2021().black
-          : Typography.material2021().white),
+      textTheme: textTheme,
 
       // App Bar - Center Aligned, Surface Color
       appBarTheme: AppBarTheme(
@@ -57,22 +60,20 @@ class AppTheme {
         foregroundColor: colorScheme.onSurface,
         centerTitle: true,
         elevation: 0,
-        titleTextStyle: TextStyle(
+        titleTextStyle: textTheme.titleLarge?.copyWith(
           color: colorScheme.onSurface,
-          fontSize: 22,
-          fontWeight: FontWeight.w600, // Regular/Medium for M3
         ),
         iconTheme: IconThemeData(color: colorScheme.onSurface),
       ),
 
-      // Cards - Expressive Shapes (More rounded)
+      // Card: fogli con bordo sottile e angoli più asciutti delle pillole M3.
       cardTheme: CardThemeData(
-        color: colorScheme.surfaceContainerLow, // Slightly distinct from bg
+        color: colorScheme.surfaceContainerLow,
         surfaceTintColor: Colors.transparent,
         elevation: 0,
         margin: EdgeInsets.zero, // Handle margins in layout
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(24), // Expressive Large Shape
+          borderRadius: BorderRadius.circular(AppShapes.large),
           side: BorderSide(color: colorScheme.outlineVariant, width: 1),
         ),
       ),
@@ -82,9 +83,7 @@ class AppTheme {
         backgroundColor: colorScheme.surfaceContainerHigh,
         surfaceTintColor: Colors.transparent,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(28)),
-        titleTextStyle: TextStyle(
-          fontSize: 24,
-          fontWeight: FontWeight.w600,
+        titleTextStyle: textTheme.headlineSmall?.copyWith(
           color: colorScheme.onSurface,
         ),
       ),
@@ -95,7 +94,7 @@ class AppTheme {
           elevation: 0,
           padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(20), // Stadium-like or rounded
+            borderRadius: BorderRadius.circular(AppShapes.medium),
           ),
           backgroundColor: colorScheme.primary,
           foregroundColor: colorScheme.onPrimary,
@@ -104,21 +103,21 @@ class AppTheme {
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(20),
+            borderRadius: BorderRadius.circular(AppShapes.medium),
           ),
         ),
       ),
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(20),
+            borderRadius: BorderRadius.circular(AppShapes.medium),
           ),
         ),
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(20),
+            borderRadius: BorderRadius.circular(AppShapes.medium),
           ),
           side: BorderSide(color: colorScheme.outline),
         ),
@@ -195,6 +194,83 @@ class AppTheme {
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
         behavior: SnackBarBehavior.floating,
       ),
+    );
+  }
+
+  /// Schema carta e grafite. I ruoli non elencati vengono dal seed grafite.
+  static ColorScheme brandScheme(Brightness brightness) {
+    final base = ColorScheme.fromSeed(
+      seedColor: primarySeed,
+      brightness: brightness,
+      dynamicSchemeVariant: DynamicSchemeVariant.neutral,
+    );
+    if (brightness == Brightness.light) {
+      return base.copyWith(
+        surface: const Color(0xFFF6F1E6),
+        surfaceContainerLowest: const Color(0xFFFFFDF8),
+        surfaceContainerLow: const Color(0xFFF1EBDD),
+        surfaceContainer: const Color(0xFFECE5D6),
+        surfaceContainerHigh: const Color(0xFFE6DECD),
+        surfaceContainerHighest: const Color(0xFFDFD6C3),
+        onSurface: const Color(0xFF23211C),
+        onSurfaceVariant: const Color(0xFF59544A),
+        outline: const Color(0xFF8A8272),
+        outlineVariant: const Color(0xFFD3C9B4),
+        primary: const Color(0xFF33353A),
+        onPrimary: const Color(0xFFF6F1E6),
+        primaryContainer: const Color(0xFF33353A),
+        onPrimaryContainer: const Color(0xFFF6F1E6),
+        secondaryContainer: const Color(0xFFDDD3BC),
+        onSecondaryContainer: const Color(0xFF2E2A22),
+        tertiary: const Color(0xFF6B5A2E),
+        tertiaryContainer: const Color(0xFFE8D9B5),
+        onTertiaryContainer: const Color(0xFF3D3216),
+        inverseSurface: const Color(0xFF33353A),
+        onInverseSurface: const Color(0xFFF6F1E6),
+      );
+    }
+    return base.copyWith(
+      surface: const Color(0xFF1B1A17),
+      surfaceContainerLowest: const Color(0xFF151412),
+      surfaceContainerLow: const Color(0xFF22211D),
+      surfaceContainer: const Color(0xFF282622),
+      surfaceContainerHigh: const Color(0xFF312F2A),
+      surfaceContainerHighest: const Color(0xFF3B3833),
+      onSurface: const Color(0xFFECE6DA),
+      onSurfaceVariant: const Color(0xFFBDB5A6),
+      outline: const Color(0xFF8F8778),
+      outlineVariant: const Color(0xFF48443C),
+      primary: const Color(0xFFECE6DA),
+      onPrimary: const Color(0xFF23211C),
+      primaryContainer: const Color(0xFFECE6DA),
+      onPrimaryContainer: const Color(0xFF23211C),
+      secondaryContainer: const Color(0xFF3A372F),
+      onSecondaryContainer: const Color(0xFFE8E1D0),
+      tertiary: const Color(0xFFD9C48F),
+      tertiaryContainer: const Color(0xFF4A3F22),
+      onTertiaryContainer: const Color(0xFFEFE0BC),
+      inverseSurface: const Color(0xFFECE6DA),
+      onInverseSurface: const Color(0xFF23211C),
+    );
+  }
+
+  /// Testo M3 di sistema; titoli e numeri grandi in [displayFont].
+  static TextTheme _textTheme(Brightness brightness, ColorScheme scheme) {
+    final base =
+        (brightness == Brightness.light
+                ? Typography.material2021().black
+                : Typography.material2021().white)
+            .apply(bodyColor: scheme.onSurface, displayColor: scheme.onSurface);
+    TextStyle? display(TextStyle? style) =>
+        style?.copyWith(fontFamily: displayFont, fontWeight: FontWeight.w700);
+    return base.copyWith(
+      displayLarge: display(base.displayLarge),
+      displayMedium: display(base.displayMedium),
+      displaySmall: display(base.displaySmall),
+      headlineLarge: display(base.headlineLarge),
+      headlineMedium: display(base.headlineMedium),
+      headlineSmall: display(base.headlineSmall),
+      titleLarge: display(base.titleLarge),
     );
   }
 }

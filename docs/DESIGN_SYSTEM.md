@@ -13,12 +13,18 @@ Fonte tecnica: `lib/theme/app_theme.dart` e `AppDimensions` in
 
 ## 1. Colore
 
-- **Material 3** con `ColorScheme.fromSeed`, light e dark, `ThemeMode.system`.
-- **Colore dinamico** (`dynamic_color`, default attivo): su Android 12+ il seed è
-  il colore primario dello sfondo, variante `tonalSpot` (come Material You).
-  Senza colore di sistema o con l'interruttore spento: seed indigo
-  `0xFF6366F1` (`AppTheme.primarySeed`), variante `fidelity`. I temi si leggono
-  con `context.read<AppThemes>()` (es. il proiettore usa sempre `dark`).
+- **Identità "Scheda" (UI-012):** carta calda e grafite, come il verbale dello
+  scrutatore. `AppTheme.brandScheme` (light e dark, `ThemeMode.system`) parte
+  dal seed grafite `0xFF33353A` (variante `neutral`) e ridefinisce superfici
+  carta (`0xFFF6F1E6` in chiaro, `0xFF1B1A17` in scuro), primario grafite
+  (carta `0xFFECE6DA` in scuro), `primaryContainer` grafite per l'esito come un
+  timbro, `tertiaryContainer` ocra per gli esiti senza vincitore. Il colore
+  saturo resta **solo ai candidati**: niente rossi, blu o viola d'interfaccia.
+- **Colore dinamico** (`dynamic_color`, **default spento** da UI-012): se
+  l'utente lo accende, su Android 12+ lo schema nasce dal primario dello sfondo
+  con la variante `tonalSpot`; carattere e forme restano quelli del brand. I
+  temi si leggono con `context.read<AppThemes>()` (es. il proiettore usa
+  sempre `dark`).
 - Usa **sempre** i ruoli del `ColorScheme`: `surface*`, `onSurface*`,
   `outline*`, `primary*`, `secondaryContainer`, `error*`.
 - **Candidati:** `CandidatePalette` (`lib/theme/candidate_palette.dart`), 8 colori
@@ -34,9 +40,9 @@ Fonte tecnica: `lib/theme/app_theme.dart` e `AppDimensions` in
 | `extraSmall` | 4 | barre di avanzamento |
 | `small` | 8 | badge, chip dei grafici |
 | `medium` | 12 | pill del rank, box informativi |
-| `large` | 16 | pulsanti della lettura schede |
+| `large` | 16 | card (UI-012), pulsanti della lettura schede |
 | `largeIncreased` | 20 | indicatore delle tab |
-| `extraLargeCard` | 24 | card, barra delle tab |
+| `extraLargeCard` | 24 | barra delle tab |
 | `extraLarge` | 28 | dialog |
 
 ## 3. Spaziatura e dimensioni — `AppSpacing`, `AppTouch`
@@ -59,8 +65,12 @@ restano in `AppDimensions`.
 
 ## 4. Tipografia
 
-`Typography.material2021()` (black per light, white per dark). Titolo AppBar 22 /
-`w600`, titoli dialog 24 / `w600`. Non impostare `fontSize` arbitrari: parti dal
+`Typography.material2021()` (black per light, white per dark). **Bitter**
+(`AppTheme.displayFont`, asset in `assets/fonts`, licenza OFL registrata nella
+pagina delle licenze) per `display*`, `headline*` e `titleLarge`, peso 700:
+titoli, nomi nelle tessere e numeri grandi. Il resto (corpo, etichette, nomi
+nelle righe) resta il carattere di sistema. Titolo AppBar `titleLarge`, titoli
+dialog `headlineSmall`. Non impostare `fontSize` arbitrari: parti dal
 `textTheme` del contesto.
 
 ## 5. Componenti (override nel tema)
@@ -78,7 +88,19 @@ SnackBar (floating, `inverseSurface`).
   (`IconButton.filled`), − standard con area da 48 dp, voti in cifre
   tabellari in un riquadro da 48 dp.
 - Il + è l'unico elemento pieno della riga; bianche e nulle usano il +
-  tonale. L'ordine delle righe non cambia mai: la classifica sta nel pallino.
+  tonale. Il + dei candidati usa la variante **Material 3 Expressive**
+  (`IconButtonTheme` con `StyleVariant.material3Expressive` solo attorno al +,
+  `ButtonSizeVariant.medium`, `ButtonShapeVariant.square`): quadrato morbido
+  che cambia forma alla pressione senza cambiare posto (UI-012).
+- Sotto percentuale e tendenza, le **stanghette** a gruppi di cinque
+  (`TallyMarks`, 14 dp, colore del candidato) al posto della barretta della
+  quota: altezza fissa per qualunque numero di voti, tremolio fisso per
+  posizione, puntini quando i gruppi non entrano (il numero è sempre accanto).
+- Con un eletto il riepilogo mostra il **bollino a biscotto** (`WinnerSeal`,
+  `MaterialShapes.cookie12Sided`, 56 dp) nel colore del vincitore con la
+  spunta e un anello del colore del testo; le due righe di testo gli lasciano
+  posto in larghezza, l'altezza non cambia. Numero delle schede in
+  `displaySmall`. L'ordine delle righe non cambia mai: la classifica sta nel pallino.
 - Riepilogo su `surfaceContainerHigh`; esito su `primaryContainer`
   (`tertiaryContainer` se senza vincitore) con tutto il testo `on*Container`.
 - Barra Annulla fissa in fondo al conteggio su `surfaceContainer` (come la barra di navigazione), alta 48 dp, sempre presente; Annulla e Ripeti a sinistra, lontani dai +.
@@ -95,8 +117,8 @@ SnackBar (floating, `inverseSurface`).
   finestra da 560 dp sopra. Salva pieno; diventa "Salva e azzera" su `error`
   quando si perderebbero voti.
 - Lettura schede: tessere 88–300 dp, nome `headlineSmall` (`headlineMedium`
-  da 160 dp), voti in un riquadro piccolo nell'angolo; bianche e nulle
-  `OutlinedButton` da 72 dp.
+  da 160 dp), voti in un riquadro piccolo nell'angolo e stanghette da 24 dp in
+  fondo (UI-012); bianche e nulle `OutlinedButton` da 72 dp.
 - Proiettore: tema scuro, righe 56–160 dp su `surfaceContainer` con la quota
   in colore al 45%; primo posto su `primary`.
 - Colori dei candidati scelti solo da `CandidatePalette.candidates`, cerchi

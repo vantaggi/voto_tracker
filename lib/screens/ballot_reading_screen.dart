@@ -8,6 +8,7 @@ import 'package:voto_tracker/models/candidate.dart';
 import 'package:voto_tracker/providers/scrutiny_provider.dart';
 import 'package:voto_tracker/theme/candidate_palette.dart';
 import 'package:voto_tracker/utils/app_constants.dart';
+import 'package:voto_tracker/widgets/tally_marks.dart';
 import 'package:voto_tracker/widgets/keep_screen_on.dart';
 import 'package:voto_tracker/widgets/undo_bar.dart';
 import 'package:voto_tracker/widgets/vote_stacked_bar.dart';
@@ -309,6 +310,17 @@ class _CandidateTileState extends State<_CandidateTile> {
                 top: AppSpacing.s,
                 right: AppSpacing.s,
                 child: _CountChip(votes: c.votes, color: onColor),
+              ),
+              // Le stesse stanghette della Home, più grandi (UI-012).
+              PositionedDirectional(
+                start: AppSpacing.l,
+                end: AppSpacing.l,
+                bottom: AppSpacing.m,
+                child: TallyMarks(
+                  votes: c.votes,
+                  color: onColor,
+                  height: AppDimensions.tallyHeightLarge,
+                ),
               ),
               IgnorePointer(
                 child: AnimatedOpacity(

@@ -19,6 +19,14 @@ class AppDimensions {
   /// schede rimanenti.
   static const double summaryNumbersRow = 48;
 
+  /// Stanghette dei voti (UI-012): sotto il nome nelle righe della Home e,
+  /// più alte, in fondo alle tessere della Lettura schede.
+  static const double tallyHeight = 14;
+  static const double tallyHeightLarge = 24;
+
+  /// Bollino a biscotto del vincitore nel riepilogo (UI-012).
+  static const double winnerSealSize = 56;
+
   static const double paddingAll = 16.0;
   static const double paddingIconText = 12.0;
   static const double paddingAppBarIcon = 8.0;

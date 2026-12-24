@@ -8,6 +8,7 @@ import 'package:voto_tracker/theme/candidate_palette.dart';
 import 'package:voto_tracker/theme/trend_colors.dart';
 import 'package:voto_tracker/utils/app_constants.dart';
 import 'package:voto_tracker/widgets/edit_candidate_dialog.dart';
+import 'package:voto_tracker/widgets/tally_marks.dart';
 
 const _tabular = [FontFeature.tabularFigures()];
 
@@ -144,7 +145,6 @@ class CandidateRow extends StatelessWidget {
                       candidate: c,
                       name: name,
                       percent: percent,
-                      share: pct / 100,
                       showTrend: total > 0,
                       compact: compact,
                     ),
@@ -178,13 +178,25 @@ class CandidateRow extends StatelessWidget {
                     ),
                     icon: Icon(Icons.add, semanticLabel: l10n.addVoteFor(name)),
                   )
-                : IconButton.filled(
-                    onPressed: canAdd ? () => vote(true) : null,
-                    iconSize: 28,
-                    style: IconButton.styleFrom(
-                      minimumSize: const Size.square(56),
+                // + Material 3 Expressive (UI-012): quadrato morbido da 56 dp
+                // che cambia forma alla pressione, senza cambiare posto.
+                : IconButtonTheme(
+                    data: const IconButtonThemeData(
+                      variant: StyleVariant.material3Expressive,
                     ),
-                    icon: Icon(Icons.add, semanticLabel: l10n.addVoteFor(name)),
+                    child: IconButton.filled(
+                      onPressed: canAdd ? () => vote(true) : null,
+                      iconSize: 28,
+                      style: IconButton.styleFrom(
+                        sizeVariant: ButtonSizeVariant.medium,
+                        shapeVariant: ButtonShapeVariant.square,
+                        minimumSize: const Size.square(56),
+                      ),
+                      icon: Icon(
+                        Icons.add,
+                        semanticLabel: l10n.addVoteFor(name),
+                      ),
+                    ),
                   ),
           ],
         ),
@@ -225,7 +237,6 @@ class _NameAndShare extends StatelessWidget {
     required this.candidate,
     required this.name,
     required this.percent,
-    required this.share,
     required this.showTrend,
     required this.compact,
   });
@@ -233,7 +244,6 @@ class _NameAndShare extends StatelessWidget {
   final Candidate candidate;
   final String name;
   final String percent;
-  final double share;
   final bool showTrend;
   final bool compact;
 
@@ -287,22 +297,11 @@ class _NameAndShare extends StatelessWidget {
               ],
             ],
           ),
+          // Le stanghette dello scrutatore al posto della barretta della
+          // quota (UI-012): stessa altezza per qualunque numero di voti.
           if (!compact) ...[
             const SizedBox(height: AppSpacing.xs),
-            ClipRRect(
-              borderRadius: BorderRadius.circular(AppShapes.extraSmall),
-              child: SizedBox(
-                height: 4,
-                child: ColoredBox(
-                  color: cs.surfaceContainerHighest,
-                  child: FractionallySizedBox(
-                    alignment: AlignmentDirectional.centerStart,
-                    widthFactor: share.clamp(0.0, 1.0),
-                    child: ColoredBox(color: candidate.color),
-                  ),
-                ),
-              ),
-            ),
+            TallyMarks(votes: candidate.votes, color: candidate.color),
           ],
         ],
       ),
