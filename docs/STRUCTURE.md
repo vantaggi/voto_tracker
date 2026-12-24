@@ -133,6 +133,7 @@ scripts/
 ├── make_icons.py               # Icona e splash: genera vettoriali Android e PNG (Android, web, iOS, Play Store)
 └── make_store_assets.py        # Screenshot senza alpha + feature graphic per il Play Store
 assets/icon/                    # SVG dell'icona (release e debug) e PNG 512 per il Play Store (non nel bundle)
+assets/brand/                   # Marchio Mad Town Apps (chiaro e su scuro, 1x/2x/3x) per le Impostazioni
 assets/fonts/                   # Bitter (Regular, SemiBold, Bold) e la sua licenza OFL
 l10n.yaml                       # Config gen-l10n (arb-dir, classe, output)
 ```
