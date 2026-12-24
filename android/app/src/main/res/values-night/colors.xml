@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- surface e primary scuri dell'app -->
-    <color name="splash_background">#13131B</color>
-    <color name="splash_icon_background">#C0C1FF</color>
+    <!-- surface scuro dell'app; cerchio grafite come l'icona toccata -->
+    <color name="splash_background">#1B1A17</color>
+    <color name="splash_icon_background">#33353A</color>
 </resources>

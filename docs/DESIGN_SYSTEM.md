@@ -140,15 +140,15 @@ SnackBar (floating, `inverseSurface`).
 
 ## 5.4 Icona e splash (I1-I5)
 
-- Icona "Stanghette": quattro stanghette bianche e la diagonale corallo
-  `#FF8F80` su indaco `#4648D4` (primary chiaro), nel quadro da 108 dp con
-  tutto dentro la zona sicura (raggio 33). Livello monocromatico per le icone a
-  tema. Geometria e colori solo in `scripts/make_icons.py`.
+- Icona "Stanghette": quattro stanghette carta `#F6F1E6` e la diagonale ocra
+  `#B08A2E` su grafite `#33353A` (primary chiaro dell'identità "Scheda",
+  UI-012), nel quadro da 108 dp con tutto dentro la zona sicura (raggio 33).
+  Livello monocromatico per le icone a tema. Geometria e colori solo in
+  `scripts/make_icons.py`.
 - Debug: banda ambra `#FFC857` con "DEBUG" in basso.
-- Splash: fondo `surface` (`#FCF8FF` / `#13131B`), disegno su cerchio
-  `primary` (indaco in chiaro, lilla `#C0C1FF` con stanghette `#1000A9` in
-  scuro). Niente animazione né logo in basso; la finestra dietro Flutter ha lo
-  stesso fondo.
+- Splash: fondo `surface` (carta `#F6F1E6` / `#1B1A17`), uguale alla finestra e
+  all'app, quindi nessun salto di colore all'avvio. Al centro la stessa icona
+  su cerchio grafite in chiaro e in scuro. Niente animazione né logo in basso.
 
 ## 6. Regole pratiche
 

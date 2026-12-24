@@ -24,6 +24,10 @@ Le sezioni sono generate dai commit convenzionali (vedi
   vincitore sull'esito. Il colore di sistema (Material You) ora è spento di
   default, si riaccende dalle impostazioni. È stata scelta fra tre direzioni
   dopo tre giri difesa/accusa (UI-012).
+- **Icona e splash in grafite e ocra.** Stesso disegno delle stanghette, ora
+  su grafite con stanghette color carta e diagonale ocra, come il + dell'app.
+  Lo splash chiaro passa dal lilla chiaro alla carta: niente più salto di
+  colore all'avvio; quello scuro mostra la stessa icona toccata (UI-012).
 - **Barra Annulla fissa al posto della pillola.** La pillola scura "Annulla
   Nome" galleggiava in mezzo allo schermo e copriva le ultime righe. Ora c'è
   una barra sottile sempre presente sopra Scrutinio/Archivio (e in fondo a

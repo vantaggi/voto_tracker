@@ -17,14 +17,13 @@ import zlib
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-# Colori (vedi docs/DESIGN_SYSTEM.md, sezione Icona e splash).
-INDIGO = "#4648D4"  # primary chiaro dell'app
-WHITE = "#FFFFFF"
-CORAL = "#FF8F80"
-LILAC = "#C0C1FF"  # primary scuro
-ON_LILAC = "#1000A9"  # onPrimary scuro
-SURFACE_LIGHT = "#FCF8FF"
-SURFACE_DARK = "#13131B"
+# Colori dell'identità "Scheda" (UI-012, vedi docs/DESIGN_SYSTEM.md, sezione
+# Icona e splash): fondo grafite, stanghette carta, diagonale ocra.
+GRAPHITE = "#33353A"  # primary chiaro dell'app
+PAPER = "#F6F1E6"  # surface chiaro dell'app
+OCHRE = "#B08A2E"  # diagonale: ~4:1 sulla grafite, distinta dalle stanghette
+SURFACE_LIGHT = PAPER
+SURFACE_DARK = "#1B1A17"
 AMBER = "#FFC857"  # banda DEBUG
 INK = "#1B1B23"
 
@@ -63,7 +62,7 @@ def debug_letters():
     return cells
 
 
-def foreground(bars=WHITE, diagonal=CORAL, debug=False):
+def foreground(bars=PAPER, diagonal=OCHRE, debug=False):
     shapes = [("capsule", b, STROKE, bars) for b in BARS]
     shapes.append(("capsule", DIAGONAL, STROKE, diagonal))
     if debug:
@@ -251,38 +250,38 @@ def main():
     normal = foreground()
     debug = foreground(debug=True)
     mono = foreground(bars="#000000", diagonal="#000000")
-    night = foreground(bars=ON_LILAC, diagonal=ON_LILAC)
     res = "android/app/src/main/res"
     dres = "android/app/src/debug/res"
 
     # Sorgenti leggibili.
-    write("assets/icon/icon.svg", svg(normal, INDIGO))
-    write("assets/icon/icon_debug.svg", svg(debug, INDIGO))
+    write("assets/icon/icon.svg", svg(normal, GRAPHITE))
+    write("assets/icon/icon_debug.svg", svg(debug, GRAPHITE))
 
     # Android 8+: icona adaptive con livello monocromatico (icone a tema).
     write(f"{res}/drawable/ic_launcher_foreground.xml", vector_xml(normal))
     write(f"{res}/drawable/ic_launcher_monochrome.xml", vector_xml(mono))
-    write(f"{res}/drawable/ic_splash_night.xml", vector_xml(night))
+    # Splash scuro: la stessa icona che si è toccata, sul fondo scuro.
+    write(f"{res}/drawable/ic_splash_night.xml", vector_xml(normal))
     write(f"{dres}/drawable/ic_launcher_foreground.xml", vector_xml(debug))
 
     # Android 7: PNG con angoli arrotondati; splash prima di Android 12.
     for name, k in DENSITIES.items():
         n = round(48 * k)
-        write(f"{res}/mipmap-{name}/ic_launcher.png", render(n, normal, INDIGO, clip=("round", 14)))
-        write(f"{dres}/mipmap-{name}/ic_launcher.png", render(n, debug, INDIGO, clip=("round", 14)))
+        write(f"{res}/mipmap-{name}/ic_launcher.png", render(n, normal, GRAPHITE, clip=("round", 14)))
+        write(f"{dres}/mipmap-{name}/ic_launcher.png", render(n, debug, GRAPHITE, clip=("round", 14)))
         s = round(128 * k)
-        write(f"{res}/drawable-{name}/splash_icon.png", render(s, normal, INDIGO, clip=("circle",)))
-        write(f"{res}/drawable-night-{name}/splash_icon.png", render(s, night, LILAC, clip=("circle",)))
+        write(f"{res}/drawable-{name}/splash_icon.png", render(s, normal, GRAPHITE, clip=("circle",)))
+        write(f"{res}/drawable-night-{name}/splash_icon.png", render(s, normal, GRAPHITE, clip=("circle",)))
 
     # Play Store: 512 px pieno, PNG a 32 bit (la forma la mette lo Store).
-    write("assets/icon/play_store_512.png", render(512, normal, INDIGO, alpha=True))
+    write("assets/icon/play_store_512.png", render(512, normal, GRAPHITE, alpha=True))
 
     # Web.
-    write("web/icons/Icon-192.png", render(192, normal, INDIGO, clip=("round", 14)))
-    write("web/icons/Icon-512.png", render(512, normal, INDIGO, clip=("round", 14)))
-    write("web/icons/Icon-maskable-192.png", render(192, normal, INDIGO, view=(0, 0, 108)))
-    write("web/icons/Icon-maskable-512.png", render(512, normal, INDIGO, view=(0, 0, 108)))
-    write("web/favicon.png", render(32, normal, INDIGO, clip=("round", 14)))
+    write("web/icons/Icon-192.png", render(192, normal, GRAPHITE, clip=("round", 14)))
+    write("web/icons/Icon-512.png", render(512, normal, GRAPHITE, clip=("round", 14)))
+    write("web/icons/Icon-maskable-192.png", render(192, normal, GRAPHITE, view=(0, 0, 108)))
+    write("web/icons/Icon-maskable-512.png", render(512, normal, GRAPHITE, view=(0, 0, 108)))
+    write("web/favicon.png", render(32, normal, GRAPHITE, clip=("round", 14)))
 
     # iOS: quadrato pieno senza trasparenza; la forma la mette il sistema.
     ios = "ios/Runner/Assets.xcassets/AppIcon.appiconset"
@@ -291,7 +290,7 @@ def main():
         for sc in scales:
             n = round(base * sc)
             label = f"{base:g}x{base:g}"
-            write(f"{ios}/Icon-App-{label}@{sc}x.png", render(n, normal, INDIGO))
+            write(f"{ios}/Icon-App-{label}@{sc}x.png", render(n, normal, GRAPHITE))
 
 
 if __name__ == "__main__":
