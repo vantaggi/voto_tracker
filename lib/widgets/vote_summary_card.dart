@@ -113,29 +113,34 @@ class _CountingSummary extends StatelessWidget {
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           Flexible(
-                            child: Text.rich(
-                              TextSpan(
-                                children: [
-                                  TextSpan(
-                                    text: '${provider.totalVotesAssigned} ',
-                                    style: tt.displaySmall?.copyWith(
-                                      color: onBackground,
-                                      fontWeight: FontWeight.bold,
-                                      fontFeatures: _tabular,
+                            // Su schermi stretti il testo si rimpicciolisce
+                            // invece di diventare "/ 300 sche…" (BUG-023).
+                            child: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              alignment: AlignmentDirectional.centerStart,
+                              child: Text.rich(
+                                TextSpan(
+                                  children: [
+                                    TextSpan(
+                                      text: '${provider.totalVotesAssigned} ',
+                                      style: tt.displaySmall?.copyWith(
+                                        color: onBackground,
+                                        fontWeight: FontWeight.bold,
+                                        fontFeatures: _tabular,
+                                      ),
                                     ),
-                                  ),
-                                  TextSpan(
-                                    text: l10n.summaryOfTotal(
-                                      provider.settings.totalVoters,
+                                    TextSpan(
+                                      text: l10n.summaryOfTotal(
+                                        provider.settings.totalVoters,
+                                      ),
+                                      style: tt.bodyLarge?.copyWith(
+                                        color: secondary,
+                                      ),
                                     ),
-                                    style: tt.bodyLarge?.copyWith(
-                                      color: secondary,
-                                    ),
-                                  ),
-                                ],
+                                  ],
+                                ),
+                                maxLines: 1,
                               ),
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
                             ),
                           ),
                           const SizedBox(width: AppSpacing.s),

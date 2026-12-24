@@ -13,6 +13,23 @@ Le sezioni sono generate dai commit convenzionali (vedi
 
 ## [Unreleased]
 
+### 🐛 Correzioni (caccia ai bug, 24/12)
+- **Nessun "Eletto" con 0 voti.** Se tutte le schede erano bianche o nulle,
+  a scrutinio chiuso risultava eletto il primo candidato in lista. Ora
+  l'esito è "Pareggio" (BUG-019).
+- **Ripeti non supera più le schede attese** se nel frattempo sono state
+  ridotte (BUG-020).
+- **Le schede attese non scendono sotto quelle già contate**: prima si
+  poteva salvare "13 di 10" con rimanenti negativi (BUG-021).
+- **Esporta e importa candidati**: bianche e nulle non diventano più
+  candidati al reimport (anche dai file vecchi), un file non valido mostra
+  un messaggio invece di non fare nulla, e le impostazioni restano allineate
+  (BUG-022).
+- **Nomi su una riga**: a 360 dp "Giulia Rossi" non va più a capo, e il
+  totale del riepilogo non si tronca sugli schermi stretti (BUG-023).
+- **+ a scrutinio completo**: un contorno vuoto al posto del blocco grigio
+  che sembrava rotto (BUG-024).
+
 ### 💄 Interfaccia
 - **Nuova identità "Scheda": carta, grafite e stanghette.** L'app aveva
   l'aspetto di serie di Android (viola su lilla). Ora ha superfici color
