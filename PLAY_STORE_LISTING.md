@@ -37,39 +37,61 @@ Monitora scrutini elettorali in tempo reale con grafici, statistiche e proiezion
 - CSV per Excel e JSON.
 
 **Fatta per il tuo telefono**
-- Colori dinamici di Android, tema chiaro e scuro, icona a tema.
+- Tema chiaro e scuro, icona a tema e, se vuoi, i colori del tuo sfondo (Android 12+).
 - Italiano e inglese, TalkBack e testo grande.
 
+**Gratis e senza pubblicità**
+Tutte le funzioni sono gratuite: niente pubblicità, niente acquisti in-app.
+
 **Privacy totale**
-Voto Tracker funziona offline. I dati restano sul tuo dispositivo: nessun account, nessun cloud, nessuna pubblicità.
+Voto Tracker funziona offline. I dati restano sul tuo dispositivo: nessun account, nessun cloud.
 
-## Novità della versione 2.0.0 (Max 500 caratteri)
+## Novità della versione 2.1.0 (Max 500 caratteri)
 
-Nuova versione, ridisegnata da capo:
-• Archivio con più scrutini e liste di candidati
-• Maggioranza assoluta, quorum e ballottaggio
-• Lettura schede una alla volta
-• Nuovi grafici e modalità proiettore
-• Immagine, PDF verbale, CSV per Excel
+Prima versione sul Play Store:
+• Conteggio schede con + che non si sposta sotto il dito
+• Archivio di scrutini e liste di candidati
+• Maggioranza relativa o assoluta, quorum, ballottaggio
+• Lettura schede una alla volta e modalità proiettore
+• Immagine, PDF verbale, CSV e JSON dei risultati
 • Backup dell'archivio in un file
-• Nuova icona, colori dinamici e tema scuro
+• Grafica nuova, tema chiaro e scuro
 
-## Parole Chiave (Tags)
+## Parole chiave
 
-elezioni, scrutinio, voti, politica, rappresentante di lista, conteggio, statistiche, sondaggi, seggio
+Il Play Store non ha un campo per i tag: queste parole vanno usate nel testo della descrizione.
+
+elezioni, scrutinio, voti, rappresentante di classe, rappresentante di lista, conteggio schede, seggio, assemblea
 
 ## Requisiti Grafici
 
 - **Icona App**: 512px x 512px (PNG, 32-bit): `assets/icon/play_store_512.png`, generata da `scripts/make_icons.py` (icona "Stanghette").
-- **Immagine in Evidenza (Feature Graphic)**: 1024px x 500px (JPG o PNG, nessun canale alpha). "Voto Tracker" al centro, sfondo scuro/tech.
-- **Screenshot Telefono**: Rapporto 16:9 o 9:16 (Min 2 lati > 320px, Max < 3840px). Consigliati almeno 4 screenshot della 2.0: Home durante lo scrutinio, esito "Eletto", Archivio, Condividi (immagine o PDF), più uno in tema scuro.
+- **Immagine in Evidenza (Feature Graphic)**: 1024px x 500px (PNG senza canale alpha): `store/feature_graphic.png`, generata da `scripts/make_store_assets.py`.
+- **Screenshot Telefono**: 1080 x 2340 (9:19,5), generati dai test con la grafica attuale: `store/screenshots/` (rigenera con `flutter test --update-goldens test/store_screenshots_test.dart`). Ordine consigliato: Home in corso, esito "Eletto", lettura schede, archivio, condividi, tema scuro.
 
 ## Note per la Pubblicazione
 
-1. La versione è in `pubspec.yaml` (`2.0.0+6`: il numero dopo `+` è il `versionCode`, deve crescere a ogni caricamento). Build: `flutter build appbundle --release` con `android/key.properties`.
+1. La versione è in `pubspec.yaml` (`2.1.0+7`: il numero dopo `+` è il `versionCode`, deve crescere a ogni caricamento). Build: `flutter build appbundle --release` con `android/key.properties`.
 2. La chiave di upload esiste già: vedi "Chiave di firma" qui sotto. Non generarne un'altra.
-3. Compilare la scheda "Sicurezza dei dati" nella Console Google Play indicando che l'app non raccoglie dati.
+3. Compilare i questionari della Console con le risposte della sezione "Risposte per la Console" qui sotto.
 4. Alla prima pubblicazione scegliere la **firma dell'app gestita da Google** (Play App Signing): se la chiave di upload si perde, si chiede a Google di sostituirla.
+
+## Risposte per la Console
+
+| Voce | Risposta |
+| --- | --- |
+| Norme sulla privacy (URL) | `https://github.com/vantaggi/voto_tracker/blob/master/PRIVACY_POLICY.md` |
+| Accesso all'app | Tutte le funzioni sono disponibili senza restrizioni (nessun login) |
+| Annunci | No, l'app non contiene annunci |
+| Classificazione dei contenuti | Categoria "Utilità, produttività, comunicazione o altro"; nessuna violenza, nessun contenuto sessuale, nessuna interazione tra utenti, nessun acquisto |
+| Pubblico di destinazione | 13-15, 16-17, 18+ (non sotto i 13: così non si applicano le norme Famiglie) |
+| App di notizie | No |
+| Sicurezza dei dati | L'app non raccoglie né condivide dati; nessun dato in transito, quindi niente crittografia da dichiarare; nessuna richiesta di eliminazione perché non ci sono account |
+| App governative | No |
+| Funzionalità finanziarie | Nessuna |
+| Salute | Nessuna |
+| Categoria | Produttività (in alternativa Strumenti) |
+| Stato di commerciante | Non commerciante (finché l'app è gratuita e senza acquisti) |
 
 ## Chiave di firma
 
