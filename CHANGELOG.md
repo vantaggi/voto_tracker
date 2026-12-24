@@ -13,6 +13,16 @@ Le sezioni sono generate dai commit convenzionali (vedi
 
 ## [Unreleased]
 
+## [2.1.0] - da pubblicare (prima uscita sul Play Store)
+
+### 🏪 Play Store
+- **Prima versione per il Play Store**, gratuita, senza pubblicità né acquisti.
+- Scheda store aggiornata e risposte per i questionari della Console in
+  `PLAY_STORE_LISTING.md`; informativa privacy riscritta (nessun dato
+  raccolto, autorizzazioni reali dell'app).
+- Screenshot 1080×2340 con la nuova grafica e feature graphic 1024×500 in
+  `store/` (`test/store_screenshots_test.dart`, `scripts/make_store_assets.py`).
+
 ### 🐛 Correzioni (caccia ai bug, 24/12)
 - **Nessun "Eletto" con 0 voti.** Se tutte le schede erano bianche o nulle,
   a scrutinio chiuso risultava eletto il primo candidato in lista. Ora

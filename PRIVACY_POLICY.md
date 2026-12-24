@@ -1,32 +1,54 @@
-# Informativa sulla Privacy (Privacy Policy)
+# Informativa sulla Privacy di Voto Tracker
 
-**Ultimo aggiornamento: 26 Dicembre 2025**
+**Ultimo aggiornamento: 24 dicembre 2026**
 
-Questa Informativa sulla Privacy descrive come **Voto Tracker** ("noi", "ci" o "nostro") gestisce i tuoi dati.
+Questa informativa descrive come l'app Android **Voto Tracker** tratta i tuoi dati.
+In breve: l'app non raccoglie e non invia nessun dato. Tutto resta sul tuo telefono.
 
-## 1. Raccolta dei Dati
+## 1. Dati raccolti
 
-**Voto Tracker** è un'applicazione progettata per funzionare interamente in locale sul tuo dispositivo.
-**Non raccogliamo, trasmettiamo o conserviamo alcun dato personale, dato di utilizzo o informazione sensibile sui nostri server.**
+Voto Tracker funziona interamente sul tuo dispositivo, anche senza connessione.
+**Non raccogliamo, non trasmettiamo e non conserviamo su nostri server alcun dato**:
+né dati personali, né dati di utilizzo, né identificativi del dispositivo.
 
-Tutti i dati inseriti nell'app (nomi dei candidati, voti, impostazioni) rimangono esclusivamente sul tuo dispositivo.
+Quello che scrivi nell'app (nomi dei candidati, voti, scrutini, liste, impostazioni)
+viene salvato solo nella memoria dell'app sul tuo telefono. Se disinstalli l'app,
+questi dati vengono cancellati.
 
-## 2. Permessi Richiesti
+## 2. File che crei tu
 
-L'applicazione potrebbe richiedere i seguenti permessi per il corretto funzionamento delle funzionalità locali:
+Quando scegli di condividere o esportare (immagine, PDF, CSV, JSON, backup dell'archivio),
+l'app crea il file e lo passa al menu Condividi di Android. Sei tu a decidere dove
+mandarlo (per esempio WhatsApp, email o la memoria del telefono); da quel momento
+il file segue le regole dell'app o del servizio che hai scelto. Allo stesso modo,
+quando importi un backup l'app legge solo il file che selezioni tu.
 
-- **Accesso alla Memoria (Storage)**: Necessario solo se decidi di esportare i resoconti (PDF, CSV, JSON) o salvare screenshot dei grafici sul tuo dispositivo.
-- **Vibrazione**: Utilizzato per il feedback aptico durante l'interazione con i pulsanti.
-- **Wakelock (Schermo Attivo)**: Utilizzato per mantenere lo schermo acceso durante le sessioni di scrutinio.
+## 3. Autorizzazioni
 
-## 3. Servizi di Terze Parti
+L'app non chiede accesso a contatti, posizione, fotocamera, microfono o file personali.
+Usa solo funzioni del sistema che non richiedono il tuo permesso:
 
-Poiché l'app non utilizza servizi di analisi, pubblicità o database cloud, non ci sono terze parti che hanno accesso ai tuoi dati attraverso questa applicazione.
+- **Schermo acceso**: mentre conti le schede o usi la modalità proiettore lo schermo
+  non si spegne da solo.
+- **Vibrazione leggera**: un breve feedback al tocco dei pulsanti.
 
-## 4. Modifiche a questa Informativa
+## 4. Servizi di terze parti
 
-Potremmo aggiornare la nostra Informativa sulla Privacy di tanto in tanto. Ti consigliamo di rivedere periodicamente questa pagina per eventuali modifiche. Le modifiche sono efficaci immediatamente dopo la pubblicazione su questa pagina.
+L'app non contiene pubblicità, strumenti di analisi, account o servizi cloud.
+Nessuna terza parte riceve dati attraverso l'app. Il download e gli aggiornamenti
+passano dal Google Play Store, che applica la propria informativa sulla privacy.
 
-## 5. Contatti
+## 5. Minori
 
-Se hai domande o suggerimenti sulla nostra Informativa sulla Privacy, non esitare a contattarci tramite la pagina del repository GitHub o via email (se fornita nello store).
+L'app non raccoglie dati di nessuno, quindi nemmeno di minori.
+
+## 6. Modifiche
+
+Se l'informativa cambia, la nuova versione viene pubblicata a questo stesso indirizzo
+con la data di aggiornamento in cima.
+
+## 7. Contatti
+
+Per domande sulla privacy puoi aprire una segnalazione su
+<https://github.com/vantaggi/voto_tracker/issues> oppure scrivere all'indirizzo email
+indicato nella scheda dell'app sul Google Play Store.

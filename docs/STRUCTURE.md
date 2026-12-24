@@ -105,7 +105,10 @@ CLAUDE.md                       # Comandi, definizione di fatto, trappole note (
 specs/                          # Spec delle fasi (fase-1-fondamenta, notte-2026-11-11)
 CHANGELOG.md                    # Storico per versione (Keep a Changelog + semver)
 PRIVACY_POLICY.md               # Informativa privacy (store)
-PLAY_STORE_LISTING.md           # Testi per la scheda Play Store
+PLAY_STORE_LISTING.md           # Testi per la scheda Play Store e risposte per la Console
+store/                          # Materiale per il Play Store (non nel bundle)
+├── screenshots/                # 6 screenshot 1080x2340 da test/store_screenshots_test.dart
+└── feature_graphic.png         # 1024x500, da scripts/make_store_assets.py
 docs/
 ├── STRUCTURE.md                # Questo file
 ├── BOARD.md                    # Source of truth dei task (Wave)
@@ -127,7 +130,8 @@ docs/
 
 scripts/
 ├── bump_version.py             # Bump MANUALE di pubspec.yaml + rigenera CHANGELOG (alla release)
-└── make_icons.py               # Icona e splash: genera vettoriali Android e PNG (Android, web, iOS, Play Store)
+├── make_icons.py               # Icona e splash: genera vettoriali Android e PNG (Android, web, iOS, Play Store)
+└── make_store_assets.py        # Screenshot senza alpha + feature graphic per il Play Store
 assets/icon/                    # SVG dell'icona (release e debug) e PNG 512 per il Play Store (non nel bundle)
 assets/fonts/                   # Bitter (Regular, SemiBold, Bold) e la sua licenza OFL
 l10n.yaml                       # Config gen-l10n (arb-dir, classe, output)
