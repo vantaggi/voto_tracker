@@ -108,6 +108,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get configLoaded => 'Configuration loaded successfully';
 
   @override
+  String get configImportInvalid =>
+      'This file isn\'t a valid candidate configuration';
+
+  @override
   String get language => 'Language';
 
   @override
@@ -425,6 +429,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsVotersHint => 'Ballots expected in total';
+
+  @override
+  String settingsVotersMin(int count) {
+    return 'At least $count: the ballots already counted';
+  }
 
   @override
   String get settingsCandidates => 'Candidates';

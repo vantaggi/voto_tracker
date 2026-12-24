@@ -532,7 +532,9 @@ class ScrutinyProvider extends ChangeNotifier {
   }
 
   void redo() {
-    if (_redoStack.isEmpty) return;
+    // Se nel frattempo le schede attese sono calate, il voto ripristinato
+    // supererebbe il totale (BUG-020).
+    if (_redoStack.isEmpty || _remainingVotes <= 0) return;
     final restored = _redoStack
         .removeLast(); // riapplica l'ultima azione annullata
     _voteLog.add(restored);
@@ -553,29 +555,24 @@ class ScrutinyProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Carica i candidati di un file di configurazione: voti azzerati e
+  /// impostazioni allineate alle righe del file (BUG-022).
   void loadConfiguration(List<Candidate> newCandidates) {
     _candidates = newCandidates;
-    // Ensure votes are 0 if it's just a config load
-    for (var c in _candidates) {
+    for (final c in _candidates) {
       c.votes = 0;
     }
-
-    // Update settings participant count if needed
-    final validCount = _candidates
-        .where((c) => c.type == CandidateType.normal)
-        .length;
-    if (validCount != _settings.participantsCount) {
-      _settings = Settings(
-        totalVoters: _settings.totalVoters,
-        participantsCount: validCount,
-        showBlankVotes: _candidates.any((c) => c.type == CandidateType.blank),
-        showNullVotes: _candidates.any((c) => c.type == CandidateType.spoiled),
-        victoryRule: _settings.victoryRule,
-        eligibleVoters: _settings.eligibleVoters,
-        quorumPercent: _settings.quorumPercent,
-      );
-    }
-
+    _settings = Settings(
+      totalVoters: _settings.totalVoters,
+      participantsCount: _candidates
+          .where((c) => c.type == CandidateType.normal)
+          .length,
+      showBlankVotes: _candidates.any((c) => c.type == CandidateType.blank),
+      showNullVotes: _candidates.any((c) => c.type == CandidateType.spoiled),
+      victoryRule: _settings.victoryRule,
+      eligibleVoters: _settings.eligibleVoters,
+      quorumPercent: _settings.quorumPercent,
+    );
     _voteLog.clear();
     _redoStack.clear();
     _recalculateState();
@@ -602,6 +599,11 @@ class ScrutinyProvider extends ChangeNotifier {
   /// primi candidati tengono nome, colore e percentuale precedente (D1).
   void updateSettings(Settings newSettings) {
     final changesRows = _changesRows(newSettings);
+    // Le schede attese non scendono mai sotto quelle già contate (BUG-021):
+    // "13 di 10 schede" non ha senso e il conteggio andrebbe in negativo.
+    if (!changesRows && newSettings.totalVoters < _totalVotesAssigned) {
+      newSettings.updateTotalVoters(_totalVotesAssigned);
+    }
     _settings = newSettings;
     if (!changesRows) {
       _calculateResults();

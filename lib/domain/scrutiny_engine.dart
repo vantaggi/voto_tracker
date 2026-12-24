@@ -120,7 +120,9 @@ class ScrutinyEngine {
     if (valid.isNotEmpty) {
       final first = votes[valid[0]];
       final second = valid.length >= 2 ? votes[valid[1]] : null;
-      final tieAtTop = second != null && first == second && first > 0;
+      // Usato solo a scrutinio chiuso: anche lo 0 a 0 (tutte schede bianche
+      // o nulle) è un pareggio, non l'elezione del primo in lista (BUG-019).
+      final tieAtTop = second != null && first == second;
       // Più della metà delle schede attese.
       final majority = (totalVoters / 2).floor() + 1;
 

@@ -2,6 +2,7 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:voto_tracker/l10n/l10n_ext.dart';
+import 'package:voto_tracker/models/candidate.dart';
 import 'package:voto_tracker/models/settings.dart';
 import 'package:voto_tracker/providers/scrutiny_provider.dart';
 import 'package:voto_tracker/screens/app_settings_page.dart';
@@ -70,9 +71,17 @@ class _SettingsPageState extends State<SettingsPage> {
     super.dispose();
   }
 
+  /// Le schede attese non scendono sotto quelle già contate, a meno che il
+  /// salvataggio azzeri comunque i voti (BUG-021).
+  int get _minVoters {
+    final provider = context.read<ScrutinyProvider>();
+    final lost = provider.ballotsLostWith(_pendingSettings(voters: 1));
+    return lost > 0 ? 1 : provider.totalVotesAssigned.clamp(1, _maxVoters);
+  }
+
   int get _voters =>
       (int.tryParse(_votersController.text) ?? _initial.totalVoters).clamp(
-        1,
+        _minVoters,
         _maxVoters,
       );
 
@@ -81,8 +90,8 @@ class _SettingsPageState extends State<SettingsPage> {
           .clamp(AppStrings.minParticipants, AppStrings.maxParticipants);
 
   /// Le impostazioni come sono ora nel modulo.
-  Settings _pendingSettings() => Settings(
-    totalVoters: _voters,
+  Settings _pendingSettings({int? voters}) => Settings(
+    totalVoters: voters ?? _voters,
     participantsCount: _candidates,
     showBlankVotes: _showBlankVotes,
     showNullVotes: _showNullVotes,
@@ -125,6 +134,7 @@ class _SettingsPageState extends State<SettingsPage> {
     final lost = context.watch<ScrutinyProvider>().ballotsLostWith(
       _pendingSettings(),
     );
+    final minVoters = _minVoters;
     return Scaffold(
       appBar: AppBar(
         leading: const CloseButton(),
@@ -154,9 +164,11 @@ class _SettingsPageState extends State<SettingsPage> {
             _NumberStepper(
               key: const ValueKey('votersStepper'),
               label: l10n.settingsVoters,
-              hint: l10n.settingsVotersHint,
+              hint: minVoters > 1
+                  ? l10n.settingsVotersMin(minVoters)
+                  : l10n.settingsVotersHint,
               controller: _votersController,
-              min: 1,
+              min: minVoters,
               max: _maxVoters,
               onChanged: () => setState(() {}),
             ),
@@ -238,8 +250,15 @@ class _SettingsPageState extends State<SettingsPage> {
                 final scrutiny = context.read<ScrutinyProvider>();
                 final messenger = ScaffoldMessenger.of(context);
                 final loadedMsg = l10n.configLoaded;
-                final candidates =
-                    await ConfigurationService.importConfiguration();
+                final invalidMsg = l10n.configImportInvalid;
+                final List<Candidate>? candidates;
+                try {
+                  candidates = await ConfigurationService.importConfiguration();
+                } catch (e) {
+                  debugPrint('Configurazione non valida: $e');
+                  messenger.showSnackBar(SnackBar(content: Text(invalidMsg)));
+                  return;
+                }
                 if (candidates != null && context.mounted) {
                   Navigator.pop(context);
                   scrutiny.loadConfiguration(candidates);
