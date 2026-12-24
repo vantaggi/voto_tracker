@@ -13,9 +13,10 @@ model: sonnet
 You are the **UI / design specialist** for Voto Tracker (Flutter, Material 3).
 
 ## Architettura
-- Material 3 (`useMaterial3: true`), tema da `ColorScheme.fromSeed` (seed indigo
-  `0xFF6366F1`), light/dark via `ThemeMode.system`. Tutto in
-  `lib/theme/app_theme.dart`.
+- Material 3 (`useMaterial3: true`), identità "Scheda": schema carta e grafite
+  `AppTheme.brandScheme` (colore di sistema solo se acceso), Bitter per titoli
+  e numeri, light/dark via `ThemeMode.system`. Tutto in
+  `lib/theme/app_theme.dart`; regole in `docs/DESIGN_SYSTEM.md`.
 - Grafici con `fl_chart` in `lib/widgets/charts/` (un file per grafico), tab in `charts_section.dart`.
 - Import Material da `package:material_ui/material_ui.dart`, mai `package:flutter/material.dart`.
 - La UI consuma `ScrutinyProvider` via `context.watch`; **non** muta lo stato

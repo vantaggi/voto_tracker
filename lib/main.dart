@@ -1,4 +1,5 @@
 import 'package:dynamic_color/dynamic_color.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
@@ -20,6 +21,11 @@ void main() {
   // Edge-to-edge (obbligatorio da Android 15): l'app disegna sotto le barre di
   // sistema, che restano trasparenti; gli inset li gestiscono AppBar e SafeArea.
   SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
+  // Licenza del carattere Bitter nella pagina delle licenze (UI-012).
+  LicenseRegistry.addLicense(() async* {
+    final text = await rootBundle.loadString('assets/fonts/OFL-Bitter.txt');
+    yield LicenseEntryWithLineBreaks(const ['Bitter'], text);
+  });
   runApp(const VotoTrackerApp());
 }
 

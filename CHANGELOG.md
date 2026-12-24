@@ -14,6 +14,16 @@ Le sezioni sono generate dai commit convenzionali (vedi
 ## [Unreleased]
 
 ### 💄 Interfaccia
+- **Nuova identità "Scheda": carta, grafite e stanghette.** L'app aveva
+  l'aspetto di serie di Android (viola su lilla). Ora ha superfici color
+  carta, + in grafite (color carta nel tema scuro) e titoli e numeri in
+  Bitter. Sotto ogni candidato ci sono le stanghette a gruppi di cinque, come
+  sul foglio dello scrutatore, anche nelle tessere della Lettura schede. Il
+  colore resta solo ai candidati. Da Material 3 Expressive vengono il + che
+  cambia forma alla pressione e il bollino a biscotto col colore del
+  vincitore sull'esito. Il colore di sistema (Material You) ora è spento di
+  default, si riaccende dalle impostazioni. È stata scelta fra tre direzioni
+  dopo tre giri difesa/accusa (UI-012).
 - **Barra Annulla fissa al posto della pillola.** La pillola scura "Annulla
   Nome" galleggiava in mezzo allo schermo e copriva le ultime righe. Ora c'è
   una barra sottile sempre presente sopra Scrutinio/Archivio (e in fondo a

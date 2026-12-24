@@ -187,6 +187,10 @@ void main() {
       200,
       scrollable: find.byType(Scrollable).first,
     );
+    // Le righe con le stanghette sono più alte: porta il titolo lontano dal
+    // bordo, dove lo coprirebbe la barra Annulla.
+    await tester.ensureVisible(find.text('Andamento e grafici'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Andamento e grafici'));
     await tester.pumpAndSettle();
     expect(find.byType(TrendChart), findsOneWidget);

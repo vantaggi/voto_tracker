@@ -65,7 +65,7 @@ Leggi questi file in QUEST'ORDINE prima di iniziare un task:
 | `lib/services/pdf_export_service.dart` | Report PDF |
 | `lib/services/social_share_service.dart` | Immagine condivisibile |
 | `lib/services/configuration_service.dart` | Import/export configurazione JSON |
-| `lib/theme/app_theme.dart` | Tema Material 3 (seed indigo) |
+| `lib/theme/app_theme.dart` | Tema Material 3, identità "Scheda" (carta e grafite, Bitter) |
 | `lib/utils/app_constants.dart` | `AppStrings` + `AppDimensions` |
 
 ---

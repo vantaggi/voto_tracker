@@ -25,11 +25,12 @@ void main() {
     expect(hue, inInclusiveRange(90, 160));
   });
 
-  test('AppearanceProvider: default attivo, persiste la scelta', () async {
+  test('AppearanceProvider: default spento, persiste la scelta', () async {
     SharedPreferences.setMockInitialValues({});
     final p = AppearanceProvider();
     await Future<void>.delayed(Duration.zero);
-    expect(p.useSystemColors, isTrue);
+    expect(p.useSystemColors, isFalse);
+    await p.setUseSystemColors(true);
     await p.setUseSystemColors(false);
     final prefs = await SharedPreferences.getInstance();
     expect(prefs.getBool('use_system_colors'), isFalse);

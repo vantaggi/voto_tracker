@@ -2,12 +2,14 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// Preferenze di aspetto. `useSystemColors`: usa il colore dinamico del
-/// sistema (Material You su Android 12+) quando disponibile, altrimenti il
-/// seed indigo del brand. Persistito su `shared_preferences`.
+/// sistema (Material You su Android 12+) quando disponibile al posto dello
+/// schema carta e grafite del brand. Spento di default (UI-012): acceso,
+/// copre l'identità dell'app con i colori dello sfondo. Persistito su
+/// `shared_preferences`.
 class AppearanceProvider extends ChangeNotifier {
   static const String _key = 'use_system_colors';
 
-  bool _useSystemColors = true;
+  bool _useSystemColors = false;
   bool get useSystemColors => _useSystemColors;
 
   AppearanceProvider() {
