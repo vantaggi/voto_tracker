@@ -43,6 +43,7 @@
 
   "participantsCount": "Number of candidates",
   "configLoaded": "Configuration loaded successfully",
+  "configImportInvalid": "This file isn't a valid candidate configuration",
 
   "language": "Language",
   "languageSystem": "System",
@@ -154,6 +155,8 @@
   "settingsGroupLists": "Candidate lists",
   "settingsVoters": "Voters",
   "settingsVotersHint": "Ballots expected in total",
+  "settingsVotersMin": "At least {count}: the ballots already counted",
+  "@settingsVotersMin": {"placeholders": {"count": {"type": "int"}}},
   "settingsCandidates": "Candidates",
   "settingsCandidatesHint": "From {min} to {max}",
   "@settingsCandidatesHint": {"placeholders": {"min": {"type": "int"}, "max": {"type": "int"}}},

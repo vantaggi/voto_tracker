@@ -12,6 +12,13 @@ import 'package:voto_tracker/widgets/tally_marks.dart';
 
 const _tabular = [FontFeature.tabularFigures()];
 
+// Misure orizzontali della riga, strette quanto basta perché un nome e
+// cognome stia su una riga a 360 dp (BUG-023): margini e spazio dopo il
+// pallino da 12, pallino da 32, + da 56.
+const double _rowPadding = AppSpacing.m;
+const double _dotSize = 32;
+const double _nameStart = _rowPadding + _dotSize + AppSpacing.m;
+
 /// Candidati reali in una sola card, una riga ciascuno (R3). L'ordine resta
 /// quello di inserimento: il + non si sposta sotto il dito dopo un voto, la
 /// posizione in classifica è nel pallino.
@@ -82,7 +89,7 @@ class _RowsCard extends StatelessWidget {
       child: Column(
         children: [
           for (var k = 0; k < indexes.length; k++) ...[
-            if (k > 0) Divider(indent: compact ? 64 : 72),
+            if (k > 0) const Divider(indent: _nameStart),
             CandidateRow(index: indexes[k], compact: compact),
           ],
         ],
@@ -124,13 +131,13 @@ class CandidateRow extends StatelessWidget {
       constraints: BoxConstraints(minHeight: compact ? 64 : 84),
       child: Padding(
         padding: const EdgeInsets.symmetric(
-          horizontal: AppSpacing.l,
+          horizontal: _rowPadding,
           vertical: AppSpacing.s,
         ),
         child: Row(
           children: [
             _RankDot(candidate: c, compact: compact),
-            const SizedBox(width: AppSpacing.l),
+            const SizedBox(width: AppSpacing.m),
             Expanded(
               child: Tooltip(
                 message: l10n.editName,
@@ -157,7 +164,7 @@ class CandidateRow extends StatelessWidget {
               icon: Icon(Icons.remove, semanticLabel: l10n.removeVoteFor(name)),
             ),
             SizedBox(
-              width: 48,
+              width: 44,
               child: ExcludeSemantics(
                 child: Text(
                   '${c.votes}',
@@ -191,7 +198,8 @@ class CandidateRow extends StatelessWidget {
                         sizeVariant: ButtonSizeVariant.medium,
                         shapeVariant: ButtonShapeVariant.square,
                         minimumSize: const Size.square(56),
-                      ),
+                        fixedSize: const Size.square(56),
+                      ).merge(_disabledPlus(theme.colorScheme)),
                       icon: Icon(
                         Icons.add,
                         semanticLabel: l10n.addVoteFor(name),
@@ -205,6 +213,20 @@ class CandidateRow extends StatelessWidget {
   }
 }
 
+/// A scrutinio completo il + resta al suo posto ma diventa un contorno vuoto:
+/// il blocco grigio pieno del disabilitato standard sembrava un tasto rotto
+/// e nel tema scuro uno ancora attivo (BUG-024).
+ButtonStyle _disabledPlus(ColorScheme cs) => ButtonStyle(
+  backgroundColor: WidgetStateProperty.resolveWith(
+    (s) => s.contains(WidgetState.disabled) ? Colors.transparent : null,
+  ),
+  side: WidgetStateProperty.resolveWith(
+    (s) => s.contains(WidgetState.disabled)
+        ? BorderSide(color: cs.onSurface.withValues(alpha: 0.12))
+        : null,
+  ),
+);
+
 class _RankDot extends StatelessWidget {
   const _RankDot({required this.candidate, required this.compact});
 
@@ -216,7 +238,7 @@ class _RankDot extends StatelessWidget {
     final showRank = !compact && candidate.rank > 0 && candidate.votes > 0;
     return ExcludeSemantics(
       child: CircleAvatar(
-        radius: compact ? 16 : 20,
+        radius: _dotSize / 2,
         backgroundColor: candidate.color,
         child: showRank
             ? Text(

@@ -108,6 +108,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get configLoaded => 'Configurazione caricata con successo';
 
   @override
+  String get configImportInvalid =>
+      'Il file non è una configurazione di candidati valida';
+
+  @override
   String get language => 'Lingua';
 
   @override
@@ -427,6 +431,11 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get settingsVotersHint => 'Schede attese in tutto';
+
+  @override
+  String settingsVotersMin(int count) {
+    return 'Almeno $count: le schede già contate';
+  }
 
   @override
   String get settingsCandidates => 'Candidati';

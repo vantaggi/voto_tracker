@@ -43,6 +43,7 @@
 
   "participantsCount": "Numero Candidati",
   "configLoaded": "Configurazione caricata con successo",
+  "configImportInvalid": "Il file non è una configurazione di candidati valida",
 
   "language": "Lingua",
   "languageSystem": "Sistema",
@@ -153,6 +154,7 @@
   "settingsGroupLists": "Liste di candidati",
   "settingsVoters": "Votanti",
   "settingsVotersHint": "Schede attese in tutto",
+  "settingsVotersMin": "Almeno {count}: le schede già contate",
   "settingsCandidates": "Candidati",
   "settingsCandidatesHint": "Da {min} a {max}",
   "stepperDecrease": "Diminuisci {label}",
