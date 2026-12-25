@@ -64,6 +64,7 @@ lib/
 ├── services/
 │   ├── export_controller.dart         # Prepara lo stato per PNG/PDF/CSV/JSON (un solo punto)
 │   ├── results_snapshot.dart          # Fotografia dei risultati comune a tutti gli export
+│   ├── cast_view.dart                 # Messaggio JSON per la pagina TV su Chromecast (premium, FEAT-013)
 │   ├── archive_transfer_service.dart  # Esporta/importa l'archivio in un file JSON (backup, cambio telefono)
 │   ├── pdf_palette.dart               # Colori del PDF dallo schema chiaro dell'app
 │   ├── wakelock_service.dart          # Wakelock con conteggio delle richieste
@@ -102,7 +103,8 @@ La versione canonica dell'app vive in `pubspec.yaml` (`version: X.Y.Z+build`).
 ```
 README.md                       # Master Brain Index + AI Guide + Regole Assolute
 CLAUDE.md                       # Comandi, definizione di fatto, trappole note (per Claude)
-specs/                          # Spec delle fasi (fase-1-fondamenta, notte-2026-11-11)
+specs/                          # Spec delle fasi e delle feature (fase-1-fondamenta, notte-2026-11-11, chromecast)
+cast_receiver/v1/               # Pagina TV per Chromecast (index.html, font Bitter, fixtures/ generate dai test)
 CHANGELOG.md                    # Storico per versione (Keep a Changelog + semver)
 PRIVACY_POLICY.md               # Informativa privacy (store)
 PLAY_STORE_LISTING.md           # Testi per la scheda Play Store e risposte per la Console
@@ -130,6 +132,7 @@ docs/
 
 scripts/
 ├── bump_version.py             # Bump MANUALE di pubspec.yaml + rigenera CHANGELOG (alla release)
+├── cast_receiver_check.js      # Playwright: stati della pagina TV dentro l'area sicura
 ├── make_icons.py               # Icona e splash: genera vettoriali Android e PNG (Android, web, iOS, Play Store)
 └── make_store_assets.py        # Screenshot senza alpha + feature graphic per il Play Store
 assets/icon/                    # SVG dell'icona (release e debug) e PNG 512 per il Play Store (non nel bundle)

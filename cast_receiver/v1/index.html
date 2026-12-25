@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280">
+<title>Voto Tracker · TV</title>
+<!--
+  Schermata TV di Voto Tracker (FEAT-013, passo C2): Custom Web Receiver per
+  Chromecast. Non calcola niente: disegna lo stato che il telefono manda sul
+  canale urn:x-cast:com.cioti.voto_tracker (schema in specs/chromecast.md,
+  costruito da lib/services/cast_view.dart).
+
+  Modi:
+    index.html            receiver vero (sul Chromecast carica il Cast SDK)
+    index.html?demo       dimostrazione: uno scrutinio che si conta da solo,
+                          da aprire in Chrome e trasmettere alla TV (gratis)
+    index.html?f=corso    uno stato fisso di fixtures/ (per gli screenshot)
+    index.html?s=attesa   schermate senza dati: attesa, perso, aggiorna
+-->
+<style>
+@font-face{font-family:Bitter;font-weight:400;src:url(fonts/Bitter-Regular.ttf)}
+@font-face{font-family:Bitter;font-weight:600;src:url(fonts/Bitter-SemiBold.ttf)}
+@font-face{font-family:Bitter;font-weight:700;src:url(fonts/Bitter-Bold.ttf)}
+/* Tema scuro del Proiettore (lib/theme/app_theme.dart). */
+:root{--bg:#1B1A17;--card:#22211D;--hi:#312F2A;--on:#ECE6DA;--sub:#BDB5A6;--line:#48443C;--ter:#D9C48F}
+*{box-sizing:border-box;margin:0}
+html,body{width:1280px;height:720px;background:var(--bg);color:var(--on);font-family:Roboto,"Google Sans",system-ui,sans-serif;overflow:hidden}
+/* 5% di margine: molte TV tagliano i bordi (overscan). */
+#app{position:absolute;inset:36px 64px;display:flex;flex-direction:column;gap:18px}
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
+header>div:first-child{min-width:0}
+.title{font:600 22px Bitter,serif;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.count{font:700 34px Bitter,serif;margin-top:4px;white-space:nowrap}
+.count small{font:400 22px Roboto,sans-serif;color:var(--sub)}
+.pill{font:700 26px Bitter,serif;padding:10px 20px;border-radius:999px;background:var(--hi);white-space:nowrap;max-width:620px;overflow:hidden;text-overflow:ellipsis;flex-shrink:0}
+.pill.win{background:var(--on);color:var(--bg)}
+.pill.end{background:var(--ter);color:var(--bg)}
+.pill.stale{background:var(--ter);color:var(--bg);font-size:22px}
+.stack{display:flex;height:14px;border-radius:7px;overflow:hidden;background:var(--hi);flex-shrink:0}
+.stack i{display:block;height:100%}
+main{flex:1;display:grid;grid-template-columns:1.35fr 1fr;gap:28px;min-height:0}
+.panel{background:var(--card);border-radius:24px;padding:20px 24px;display:flex;flex-direction:column;min-height:0;min-width:0}
+.panel h2{font:600 16px Roboto,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--sub);margin-bottom:12px}
+#rank{flex:1;display:flex;flex-direction:column;justify-content:space-around;min-height:0}
+.row{display:grid;grid-template-columns:var(--pw,34px) minmax(0,1fr) auto;align-items:center;column-gap:14px}
+.pos{font:700 calc(var(--fs)*.8) Bitter,serif;color:var(--sub);text-align:right}
+.name{font:600 var(--fs) Bitter,serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.num{font:700 var(--fs) Bitter,serif;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.num small{font:400 calc(var(--fs)*.7) Roboto,sans-serif;color:var(--sub);margin-left:8px}
+.bar{grid-column:2/4;height:var(--bh);background:var(--hi);border-radius:6px;overflow:hidden;margin-top:calc(var(--bh)/3)}
+.bar i{display:block;height:100%;border-radius:6px;transition:width .45s ease}
+.cols{display:grid;grid-template-columns:1fr 1fr;column-gap:28px;flex:1;min-height:0}
+.cols>div{display:flex;flex-direction:column;justify-content:space-around;min-width:0}
+footer{display:flex;gap:28px;font-size:20px;color:var(--sub);flex-shrink:0}
+footer b{color:var(--on);font-family:Bitter,serif}
+.dot{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:8px;vertical-align:middle}
+.brand{margin-left:auto}
+svg{width:100%;flex:1;min-height:0}
+svg text{font-family:Roboto,sans-serif;fill:var(--sub);font-size:14px}
+.empty{flex:1;display:flex;align-items:center;justify-content:center;color:var(--sub);font-size:22px;text-align:center}
+.full{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;padding:0 120px}
+.full h1{font:700 44px Bitter,serif}
+.full p{font-size:24px;color:var(--sub);line-height:1.5;white-space:pre-line}
+.demo{color:var(--ter)}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+'use strict';
+const NAMESPACE = 'urn:x-cast:com.cioti.voto_tracker';
+const SCHEMA = 1;
+const CAST_SDK = '//www.gstatic.com/cast/sdk/libs/caf_receiver/v3/cast_receiver_framework.js';
+
+// Testi della pagina stessa (quelli dello scrutinio arrivano già tradotti).
+const T = {
+  it: {
+    wait: 'In attesa del telefono…',
+    waitHint: 'Apri uno scrutinio in Voto Tracker e tocca Trasmetti.',
+    stale: at => 'Collegamento perso · dati delle ' + at,
+    update: 'Aggiorna Voto Tracker',
+    updateHint: 'Questa schermata è più vecchia dell\'app sul telefono, o viceversa. Aggiorna l\'app dal Play Store.',
+    noData: 'I grafici compaiono dal primo voto',
+    demo: 'Dimostrazione · dati simulati',
+  },
+  en: {
+    wait: 'Waiting for the phone…',
+    waitHint: 'Open a count in Voto Tracker and tap Cast.',
+    stale: at => 'Connection lost · data from ' + at,
+    update: 'Update Voto Tracker',
+    updateHint: 'This screen and the app on the phone do not match. Update the app from the Play Store.',
+    noData: 'Charts appear with the first vote',
+    demo: 'Demo · simulated data',
+  },
+};
+const t = T[(navigator.language || 'it').slice(0, 2)] || T.it;
+
+const $app = document.getElementById('app');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const color = c => /^#[0-9A-Fa-f]{6}$/.test(c) ? c : '#8B8B8B';
+const pct = w => Math.max(0, Math.min(1, +w || 0)) * 100;
+
+let last = null;      // ultimo stato disegnato
+let stale = false;    // il telefono si è scollegato
+let demo = false;
+
+function full(title, text) {
+  $app.innerHTML = `<div class="full"><h1>${esc(title)}</h1><p>${esc(text)}</p></div>`;
+}
+
+/** Accetta un messaggio del telefono: scarta i vecchi, ridisegna. */
+function accept(m) {
+  if (!m || typeof m !== 'object') return;
+  if (m.v !== SCHEMA) { last = null; full(t.update, t.updateHint); return; }
+  if (last && m.id === last.id && m.seq <= last.seq) return;
+  last = m;
+  stale = false;
+  draw();
+}
+
+function draw() {
+  const d = last;
+  if (!d) { full('Voto Tracker', t.wait + '\n' + t.waitHint); return; }
+  const rows = d.rows || [], tech = d.tech || [];
+  const o = d.outcome || {};
+  const pill = stale
+    ? `<div class="pill stale">${esc(t.stale(d.at || ''))}</div>`
+    : o.t ? `<div class="pill ${o.k === 'win' || o.k === 'math' ? 'win' : o.k === 'end' || o.k === 'lead_tie' ? 'end' : ''}">${esc(o.t)}</div>` : '';
+  const counted = rows.some(r => r.v > 0) || tech.some(r => r.v > 0);
+  $app.innerHTML = `
+    <header>
+      <div><div class="title">${esc(d.title || '')}</div>
+      <div class="count">${esc(d.count || '')} <small>· ${esc(d.rest || '')}</small></div></div>
+      ${pill}
+    </header>
+    <div class="stack">${(d.stack || []).map(s => `<i style="width:${pct(s.w)}%;background:${color(s.c)}"></i>`).join('')}</div>
+    <main>
+      <section class="panel"><h2>${esc(d.labels?.ranking || '')}</h2>${ranking(rows)}</section>
+      <section class="panel"><h2>${esc(d.labels?.trend || '')}</h2>${counted ? trend(d.hist || [], rows, d.labels?.axis || '') : `<div class="empty">${esc(t.noData)}</div>`}</section>
+    </main>
+    <footer>${tech.map(r => `<span><i class="dot" style="background:${color(r.c)}"></i>${esc(r.n)} <b>${r.v}</b></span>`).join('')}
+      ${demo ? `<span class="demo">${esc(t.demo)}</span>` : ''}
+      <span class="brand">Voto Tracker · Mad Town Apps</span></footer>`;
+}
+
+/** Classifica: una colonna fino a 10 candidati, due colonne oltre. */
+function ranking(rows) {
+  const n = rows.length;
+  const two = n > 10;
+  const per = two ? Math.ceil(n / 2) : n;
+  const fs = per <= 4 ? 34 : per <= 6 ? 28 : per <= 8 ? 24 : 20;
+  const bh = per <= 4 ? 18 : per <= 8 ? 12 : 8;
+  const html = r => `<div class="row" style="--fs:${fs}px;--bh:${bh}px;--pw:${fs * 1.1}px">
+      <div class="pos">${r.r ?? ''}</div><div class="name">${esc(r.n)}</div>
+      <div class="num">${r.v}<small>${esc(r.p)}</small></div>
+      <div class="bar"><i style="width:${pct(r.w)}%;background:${color(r.c)}"></i></div></div>`;
+  if (!two) return `<div id="rank">${rows.map(html).join('')}</div>`;
+  return `<div class="cols"><div>${rows.slice(0, per).map(html).join('')}</div><div>${rows.slice(per).map(html).join('')}</div></div>`;
+}
+
+/** Andamento a gradini: hist[k][j] = voti della riga j dopo il punto k. */
+function trend(h, rows, axis) {
+  const W = 430, H = 440, p = 40;
+  const steps = Math.max(1, h.length - 1);
+  const max = Math.max(1, ...h.flat());
+  const x = i => p + i / steps * (W - p - 8);
+  const y = v => H - p - v / max * (H - p - 10);
+  const grid = [0, 0.5, 1].map(f => {
+    const v = Math.round(max * f);
+    return `<line x1="${p}" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="#48443C"/><text x="${p - 8}" y="${y(v) + 5}" text-anchor="end">${v}</text>`;
+  }).join('');
+  // Dall'ultimo al primo, così il primo in classifica resta sopra.
+  const lines = rows.map((r, j) => {
+    if (!h.length) return '';
+    let s = `M${x(0)},${y(h[0][j] || 0)}`;
+    for (let i = 1; i < h.length; i++) s += `H${x(i)}V${y(h[i][j] || 0)}`;
+    return `<path d="${s}" fill="none" stroke="${color(r.c)}" stroke-width="3.5" stroke-linejoin="round"/>`;
+  }).reverse().join('');
+  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">${grid}${lines}<text x="${W}" y="${H - 8}" text-anchor="end">${esc(axis)} →</text></svg>`;
+}
+
+/** Dimostrazione: uno stato ogni 1,2 s, poi ricomincia dopo 8 s. */
+async function runDemo() {
+  demo = true;
+  const states = await (await fetch('fixtures/demo.json')).json();
+  let k = 0;
+  const tick = () => {
+    last = null;
+    accept(states[k]);
+    const end = k === states.length - 1;
+    k = end ? 0 : k + 1;
+    setTimeout(tick, end ? 8000 : 1200);
+  };
+  tick();
+}
+
+/** Receiver vero sul Chromecast. */
+function startReceiver() {
+  draw();
+  const s = document.createElement('script');
+  s.src = CAST_SDK;
+  s.onload = () => {
+    const ctx = cast.framework.CastReceiverContext.getInstance();
+    ctx.addCustomMessageListener(NAMESPACE, e => accept(e.data));
+    ctx.addEventListener(cast.framework.system.EventType.SENDER_DISCONNECTED, () => {
+      // A fine sessione la TV torna neutra: niente nomi su uno schermo pubblico.
+      if (ctx.getSenders().length === 0) { last = null; stale = false; draw(); }
+    });
+    const opts = new cast.framework.CastReceiverOptions();
+    opts.customNamespaces = {[NAMESPACE]: cast.framework.system.MessageType.JSON};
+    opts.disableIdleTimeout = true;   // niente media: senza questo la TV si chiude
+    opts.skipPlayersLoad = true;
+    ctx.start(opts);
+  };
+  document.head.appendChild(s);
+}
+
+const q = new URLSearchParams(location.search);
+if (q.has('demo')) {
+  runDemo();
+} else if (q.get('f')) {
+  fetch('fixtures/' + encodeURIComponent(q.get('f')) + '.json')
+    .then(r => r.json()).then(m => { accept(m); if (q.has('stale')) { stale = true; draw(); } });
+} else if (q.get('s') === 'aggiorna') {
+  accept({v: SCHEMA + 1});
+} else if (q.get('s') === 'attesa') {
+  draw();
+} else {
+  startReceiver();
+}
+</script>
+</body>
+</html>

@@ -223,6 +223,7 @@
   "csvTypeCandidate": "candidato",
   "csvTypeBlank": "bianca",
   "csvTypeSpoiled": "nulla",
+  "castRanking": "Classifica",
   "chartTrend": "Andamento",
   "chartCompare": "Confronto",
   "chartBallotsAxis": "Schede contate",
