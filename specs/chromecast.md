@@ -73,7 +73,17 @@ TV: `UPDATE_CAST_FIXTURES=true flutter test test/cast_view_test.dart`.
 - [x] Receiver vero (senza parametri): carica il Cast SDK di Google solo lì,
       `disableIdleTimeout`, a fine sessione torna alla schermata neutra.
 
-### C0 — Prova sul Chromecast vero (da fare, con Cioti, 5 $)
+### Stato: sospeso (25/12/2026)
+
+Cioti non paga la registrazione Cast. Fatti C1 e C2 (su master, demo su
+https://vantaggi.github.io/voto_tracker/cast_receiver/v1/?demo). L'app di prova
+per C0 è sul branch `claude/cast-prova-c0`, non unito: ponte nativo solo nella
+build di debug, campo per l'ID del receiver, 2 test verdi, **APK mai compilato**
+(429 di Maven Central). Per riprendere: registrazione da 5 $ con receiver
+`https://vantaggi.github.io/voto_tracker/cast_receiver/v1/`, numero di serie
+della TV fra i dispositivi di prova, compilare e provare l'APK di debug.
+
+### C0 — Prova sul Chromecast vero (sospeso, serve la registrazione da 5 $)
 
 - [ ] Console registrata, numero di serie della TV come dispositivo di prova.
 - [ ] La classifica compare sulla TV entro 2 s dal voto in almeno 2 di 3 reti
