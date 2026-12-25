@@ -13,6 +13,14 @@ Le sezioni sono generate dai commit convenzionali (vedi
 
 ## [Unreleased]
 
+### 📺 Premium in preparazione (non attivo nell'app)
+- **Grafici su Chromecast, primi due passi (FEAT-013).** `CastView`
+  (`lib/services/cast_view.dart`) trasforma i risultati nel messaggio per la TV;
+  la pagina TV `cast_receiver/v1/index.html` lo disegna (classifica e andamento,
+  palette Proiettore, area sicura del 5%). Con `?demo` mostra uno scrutinio
+  simulato che avanza da solo, da aprire in Chrome e trasmettere alla TV.
+  Spec in `specs/chromecast.md`. Nessun cambio alla build Android.
+
 ## [2.1.0] - da pubblicare (prima uscita sul Play Store)
 
 ### 🏪 Play Store

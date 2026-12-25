@@ -679,6 +679,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get csvTypeSpoiled => 'nulla';
 
   @override
+  String get castRanking => 'Classifica';
+
+  @override
   String get chartTrend => 'Andamento';
 
   @override

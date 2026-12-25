@@ -1,0 +1,102 @@
+{
+  "v": 1,
+  "id": "abc",
+  "seq": 6,
+  "at": "21:14",
+  "title": "Elezione del rappresentante di classe 3ª B",
+  "count": "0 di 180 schede",
+  "rest": "180 rimanenti",
+  "outcome": {
+    "k": "none",
+    "t": ""
+  },
+  "labels": {
+    "ranking": "Classifica",
+    "trend": "Andamento",
+    "axis": "Schede contate"
+  },
+  "rows": [
+    {
+      "n": "Giulia Rossi",
+      "v": 0,
+      "p": "0,0%",
+      "w": 0.0,
+      "c": "#D84B41",
+      "r": 1
+    },
+    {
+      "n": "Marco Bianchi",
+      "v": 0,
+      "p": "0,0%",
+      "w": 0.0,
+      "c": "#007FD7",
+      "r": 2
+    },
+    {
+      "n": "Sara Verdi",
+      "v": 0,
+      "p": "0,0%",
+      "w": 0.0,
+      "c": "#049023",
+      "r": 3
+    },
+    {
+      "n": "Luca Neri",
+      "v": 0,
+      "p": "0,0%",
+      "w": 0.0,
+      "c": "#BA6700",
+      "r": 4
+    }
+  ],
+  "tech": [
+    {
+      "n": "Schede bianche",
+      "v": 0,
+      "p": "0,0%",
+      "w": 0.0,
+      "c": "#8B8B8B"
+    },
+    {
+      "n": "Schede nulle",
+      "v": 0,
+      "p": "0,0%",
+      "w": 0.0,
+      "c": "#6A6A6A"
+    }
+  ],
+  "stack": [
+    {
+      "w": 0.0,
+      "c": "#D84B41"
+    },
+    {
+      "w": 0.0,
+      "c": "#007FD7"
+    },
+    {
+      "w": 0.0,
+      "c": "#049023"
+    },
+    {
+      "w": 0.0,
+      "c": "#BA6700"
+    },
+    {
+      "w": 0.0,
+      "c": "#8B8B8B"
+    },
+    {
+      "w": 0.0,
+      "c": "#6A6A6A"
+    }
+  ],
+  "hist": [
+    [
+      0,
+      0,
+      0,
+      0
+    ]
+  ]
+}

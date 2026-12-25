@@ -279,6 +279,7 @@
   "csvTypeCandidate": "candidate",
   "csvTypeBlank": "blank",
   "csvTypeSpoiled": "spoiled",
+  "castRanking": "Ranking",
   "chartTrend": "Trend",
   "chartCompare": "Comparison",
   "chartBallotsAxis": "Ballots counted",

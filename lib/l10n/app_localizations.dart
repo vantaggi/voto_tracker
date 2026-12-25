@@ -1210,6 +1210,12 @@ abstract class AppLocalizations {
   /// **'spoiled'**
   String get csvTypeSpoiled;
 
+  /// No description provided for @castRanking.
+  ///
+  /// In en, this message translates to:
+  /// **'Ranking'**
+  String get castRanking;
+
   /// No description provided for @chartTrend.
   ///
   /// In en, this message translates to:
