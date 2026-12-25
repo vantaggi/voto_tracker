@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import 'package:voto_tracker/l10n/l10n_ext.dart';
 import 'package:voto_tracker/providers/scrutiny_provider.dart';
 import 'package:voto_tracker/screens/home_actions.dart';
+import 'package:voto_tracker/services/cast_service.dart';
 import 'package:voto_tracker/utils/app_constants.dart';
 import 'package:voto_tracker/widgets/candidate_row.dart';
 import 'package:voto_tracker/widgets/charts_card.dart';
@@ -154,7 +155,7 @@ class _WithUndoBar extends StatelessWidget {
   }
 }
 
-enum _MenuAction { projector, settings, reset }
+enum _MenuAction { projector, cast, settings, reset }
 
 class _HomeAppBar extends StatelessWidget implements PreferredSizeWidget {
   const _HomeAppBar();
@@ -209,6 +210,8 @@ class _HomeAppBar extends StatelessWidget implements PreferredSizeWidget {
             switch (action) {
               case _MenuAction.projector:
                 HomeActions.openProjector(context);
+              case _MenuAction.cast:
+                HomeActions.openCast(context);
               case _MenuAction.settings:
                 HomeActions.openSettings(context);
               case _MenuAction.reset:
@@ -223,6 +226,15 @@ class _HomeAppBar extends StatelessWidget implements PreferredSizeWidget {
                 title: Text(l10n.projectorMode),
               ),
             ),
+            // Solo nella build di prova con il Chromecast (FEAT-013, C0).
+            if (CastService.instance.available)
+              const PopupMenuItem(
+                value: _MenuAction.cast,
+                child: ListTile(
+                  leading: Icon(Icons.cast),
+                  title: Text('Trasmetti alla TV (prova)'),
+                ),
+              ),
             PopupMenuItem(
               value: _MenuAction.settings,
               child: ListTile(

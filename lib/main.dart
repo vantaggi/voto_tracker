@@ -9,6 +9,7 @@ import 'package:voto_tracker/providers/appearance_provider.dart';
 import 'package:voto_tracker/providers/locale_provider.dart';
 import 'package:voto_tracker/providers/scrutiny_provider.dart';
 import 'package:voto_tracker/screens/app_shell.dart';
+import 'package:voto_tracker/services/cast_service.dart';
 import 'package:voto_tracker/theme/app_theme.dart';
 
 /// Chiave stabile del Navigator: sopravvive ai rebuild di `MaterialApp` causati
@@ -27,6 +28,8 @@ void main() {
     yield LicenseEntryWithLineBreaks(const ['Bitter'], text);
   });
   runApp(const VotoTrackerApp());
+  // Chromecast: risponde solo nella build di prova (FEAT-013, C0).
+  CastService.instance.init();
 }
 
 class VotoTrackerApp extends StatelessWidget {

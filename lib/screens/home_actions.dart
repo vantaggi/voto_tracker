@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import 'package:voto_tracker/l10n/l10n_ext.dart';
 import 'package:voto_tracker/providers/scrutiny_provider.dart';
 import 'package:voto_tracker/screens/ballot_reading_screen.dart';
+import 'package:voto_tracker/screens/cast_screen.dart';
 import 'package:voto_tracker/screens/projector_mode_screen.dart';
 import 'package:voto_tracker/screens/settings_page.dart';
 
@@ -48,6 +49,11 @@ abstract final class HomeActions {
   static Future<void> openBallotReading(BuildContext context) => Navigator.push(
     context,
     MaterialPageRoute<void>(builder: (_) => const BallotReadingScreen()),
+  );
+
+  static Future<void> openCast(BuildContext context) => Navigator.push(
+    context,
+    MaterialPageRoute<void>(builder: (_) => const CastScreen()),
   );
 
   static Future<void> openProjector(BuildContext context) => Navigator.push(

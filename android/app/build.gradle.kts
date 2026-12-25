@@ -68,3 +68,9 @@ kotlin {
 flutter {
     source = "../.."
 }
+
+// Chromecast solo nella build di prova (FEAT-013, passo C0): la release del
+// Play Store non contiene il Cast SDK.
+dependencies {
+    debugImplementation("com.google.android.gms:play-services-cast-framework:23.0.0")
+}
