@@ -13,6 +13,11 @@ Le sezioni sono generate dai commit convenzionali (vedi
 
 ## [Unreleased]
 
+### 📝 Documentazione
+- `PLAY_STORE_LISTING.md` allineato alla scheda salvata in Play Console il 29/12:
+  descrizione breve di 78 caratteri (era 82, oltre il limite di 80), categoria
+  Produttività, email di contatto pubblica, questionario IARC e asset IA.
+
 ### 📺 Premium in preparazione (non attivo nell'app)
 - **Grafici su Chromecast, primi due passi (FEAT-013).** `CastView`
   (`lib/services/cast_view.dart`) trasforma i risultati nel messaggio per la TV;

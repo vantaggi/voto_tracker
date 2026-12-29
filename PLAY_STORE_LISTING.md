@@ -6,7 +6,7 @@ Voto Tracker - Scrutini Live
 
 ## Descrizione Breve (Max 80 caratteri)
 
-Monitora scrutini elettorali in tempo reale con grafici, statistiche e proiezioni.
+Monitora scrutini elettorali in tempo reale con grafici, statistiche ed esiti.
 
 ## Descrizione Completa (Max 4000 caratteri)
 
@@ -91,7 +91,10 @@ elezioni, scrutinio, voti, rappresentante di classe, rappresentante di lista, co
 | App governative | No |
 | Funzionalità finanziarie | Nessuna |
 | Salute | Nessuna |
-| Categoria | Produttività (in alternativa Strumenti) |
+| Categoria | Produttività |
+| Email di contatto (pubblica) | madtown.gubbio@gmail.com, la stessa per tutti i progetti Mad Town; mai l'indirizzo personale |
+| Questionario IARC | Tutte le risposte "No", con la stessa email di contatto |
+| Asset creati con l'IA | Non etichettare |
 | Stato di commerciante | Non commerciante (finché l'app è gratuita e senza acquisti) |
 
 ## Chiave di firma
