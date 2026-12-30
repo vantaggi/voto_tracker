@@ -3,8 +3,8 @@
 
   "appTitle": "Voto Tracker",
   "settingsTooltip": "Settings",
-  "exportShareTooltip": "Export / Share",
-  "projectorMode": "Projector Mode",
+  "exportShareTooltip": "Export or share",
+  "projectorMode": "Projector mode",
 
   "shareImageTitle": "Image",
   "shareImageSubtitle": "For WhatsApp and social media",
@@ -39,7 +39,7 @@
   "save": "Save",
 
   "undoTooltip": "Undo last action",
-  "redoTooltip": "Redo action",
+  "redoTooltip": "Redo last action",
 
   "participantsCount": "Number of candidates",
   "configLoaded": "Configuration loaded successfully",
@@ -141,6 +141,8 @@
   "@candidateRowSemantics": {"placeholders": {"name": {"type": "String"}, "votes": {"type": "int"}, "percent": {"type": "String"}}},
   "chartsTitle": "Trend and charts",
   "chartsSubtitle": "Trend and comparison",
+  "redoLastVote": "Redo {name}",
+  "@redoLastVote": {"placeholders": {"name": {"type": "String"}}},
   "undoLastVote": "Undo {name}",
   "@undoLastVote": {"placeholders": {"name": {"type": "String"}}},
   "moreActions": "More actions",
@@ -298,6 +300,7 @@
       "values": { "type": "String" }
     }
   },
+  "chartTrendTooFew": "The trend appears from the third ballot",
   "chartEmpty": "Charts appear from the first vote",
   "chartLegendNow": "Now",
   "chartLegendPrevious": "Previous result",

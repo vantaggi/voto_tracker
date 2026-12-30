@@ -11,6 +11,47 @@ Fonte tecnica: `lib/theme/app_theme.dart` e `AppDimensions` in
 > compaiono `Colors.*` (tranne `transparent`), `fontSize`, `EdgeInsets`,
 > `SizedBox` o `BorderRadius.circular` con numeri.
 
+## 0. UI Constitution: identità ed eccezioni
+
+L'app segue la UI Constitution di Mad Town (vedi `CLAUDE.md`). Qui le nove righe
+d'identità, ricavate dalle scelte già fatte (UI-012, FIX-015, FIX-017), e le
+deroghe dichiarate. Verifica del 30/12/2026: tredici punti confrontati, esito in
+UI-013 sulla board.
+
+```text
+Product character: il verbale dello scrutatore, carta e grafite, preciso e calmo
+Density: balanced
+Geometry: soft (rettangoli morbidi, nessuna pillola dove non serve)
+Accent behavior: restrained (grafite; il colore saturo è solo dei candidati)
+Motion character: precise
+Primary domain pattern: CounterRow + UndoBar (righe di conteggio con + pieno da 56 dp)
+Identity face: Bitter, 600/700, per titoli e numeri focali
+Identity field: il riepilogo in cima alla Home (primaryContainer grafite, ocra senza vincitore)
+Signature gesture: il + che segna una stanghetta, come sul foglio dello scrutatore
+Distinctive visual behavior: l'esito come un timbro sul verbale
+Tones and accent: background-canvas = surface carta 0xFFF6F1E6 (scuro 0xFF1B1A17),
+  background-surface = card, accent-default = primary grafite, field-default = primaryContainer
+```
+
+Eccezioni dichiarate (decisioni di Cioti, non da correggere):
+
+- **Barra Annulla sempre presente** (FIX-017): la Constitution la fa comparire col
+  primo voto; qui resta ferma e disattivata, così non sposta niente.
+- **Timbro in maiuscolo spaziato** ("ELETTO", "VITTORIA MATEMATICA") nel riepilogo,
+  nell'immagine e nel proiettore: è il timbro di UI-012. Altrove sentence case.
+- **Pressione**: inchiostro Material al posto della scala 0,97, perché i + non devono
+  muoversi sotto il dito (FIX-015).
+- **Icone**: Material Symbols a contorno, come la Constitution chiede su Android;
+  la tabella `icone.md` decide il concetto (Condividi = share, Esporta = download,
+  Importa = upload, Elimina = delete_outline).
+- **Riordino del proiettore** con curva `easeInOutCubic` sulla durata
+  `AppMotion.surface` invece di una molla.
+
+Movimento: durate solo da `AppMotion` (`lib/theme/app_motion.dart`) e sempre con
+`AppMotion.of(context, …)`, che le azzera con "Rimuovi animazioni". Vibrazione: un
+impulso breve sul +, mai su −, Annulla, Ripeti. Il PDF usa solo caratteri nel
+pacchetto (`test/offline_test.dart`). Il grafico Andamento compare dalla terza scheda.
+
 ## 1. Colore
 
 - **Identità "Scheda" (UI-012):** carta calda e grafite, come il verbale dello

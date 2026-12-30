@@ -155,7 +155,7 @@ class _CountingSummary extends StatelessWidget {
                                       foregroundColor: cs.primary,
                                     ),
                                     onPressed: () => showExportSheet(context),
-                                    icon: const Icon(Icons.ios_share),
+                                    icon: const Icon(Icons.share),
                                     label: Text(
                                       l10n.shareResults,
                                       maxLines: 1,

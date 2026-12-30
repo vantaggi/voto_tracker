@@ -61,7 +61,7 @@ class _ArchivePageState extends State<ArchivePage> {
               PopupMenuItem(
                 value: _ArchiveMenu.export,
                 child: ListTile(
-                  leading: const Icon(Icons.upload_file),
+                  leading: const Icon(Icons.download),
                   title: Text(l10n.archiveExport),
                   contentPadding: EdgeInsets.zero,
                 ),
@@ -69,7 +69,7 @@ class _ArchivePageState extends State<ArchivePage> {
               PopupMenuItem(
                 value: _ArchiveMenu.import,
                 child: ListTile(
-                  leading: const Icon(Icons.download),
+                  leading: const Icon(Icons.upload),
                   title: Text(l10n.archiveImport),
                   contentPadding: EdgeInsets.zero,
                 ),
@@ -461,7 +461,7 @@ Future<bool> _confirmDelete(BuildContext context, String title) async {
   final ok = await showDialog<bool>(
     context: context,
     builder: (context) => AlertDialog(
-      icon: const Icon(Icons.delete_forever),
+      icon: const Icon(Icons.delete_outline),
       title: Text(l10n.archiveDeleteTitle),
       content: Text(l10n.archiveDeleteBody(title)),
       actions: [
@@ -537,7 +537,7 @@ Future<void> _import(
   final ok = await showDialog<bool>(
     context: context,
     builder: (context) => AlertDialog(
-      icon: const Icon(Icons.download),
+      icon: const Icon(Icons.upload),
       title: Text(l10n.archiveImportTitle),
       content: Text(l10n.archiveImportBody(items!.length)),
       actions: [
@@ -738,7 +738,7 @@ class _ArchiveDetail extends StatelessWidget {
             ),
             OutlinedButton.icon(
               onPressed: () => _exportOne(context, scrutiny),
-              icon: const Icon(Icons.ios_share),
+              icon: const Icon(Icons.share),
               label: Text(l10n.archiveExportOne),
             ),
           ],

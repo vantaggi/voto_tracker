@@ -17,7 +17,7 @@ Future<void> openHomeSettings(WidgetTester tester) =>
 
 /// Modalità proiettore dal menu ⋮ della Home.
 Future<void> openHomeProjector(WidgetTester tester) =>
-    tapHomeMenuItem(tester, Icons.tv);
+    tapHomeMenuItem(tester, Icons.tv_outlined);
 
 /// La lista che scorre delle impostazioni (non quella interna di un campo).
 Finder get settingsScrollable => find

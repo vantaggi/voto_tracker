@@ -19,6 +19,9 @@ class TrendChart extends StatefulWidget {
   /// Linee accese all'inizio al massimo (le altre si accendono dai chip).
   static const int maxInitialLines = 8;
 
+  /// Schede contate da cui la linea ha una forma (prima, solo i numeri).
+  static const int minBallots = 3;
+
   @override
   State<TrendChart> createState() => _TrendChartState();
 }
@@ -47,6 +50,11 @@ class _TrendChartState extends State<TrendChart> {
     final counted = history.length - 1;
     if (counted == 0) {
       return EmptyChartMessage(text: l10n.chartEmpty);
+    }
+    // Una linea con una o due schede non ha ancora una forma: fino ad allora
+    // bastano i numeri delle righe (UI Constitution, Essential information).
+    if (counted < TrendChart.minBallots) {
+      return EmptyChartMessage(text: l10n.chartTrendTooFew);
     }
     final ranked = [
       for (final c in provider.sortedCandidates) candidates.indexOf(c),

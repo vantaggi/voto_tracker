@@ -1,4 +1,3 @@
-import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:voto_tracker/l10n/l10n_ext.dart';
@@ -28,6 +27,7 @@ class UndoBar extends StatelessWidget {
     final l10n = context.l10n;
     final cs = Theme.of(context).colorScheme;
     final last = provider.lastVotedIndex;
+    final redo = provider.nextRedoIndex;
     final label = last == null
         ? l10n.cancel
         : l10n.undoLastVote(
@@ -56,12 +56,7 @@ class UndoBar extends StatelessWidget {
                           style: TextButton.styleFrom(
                             minimumSize: const Size(height, height),
                           ),
-                          onPressed: provider.canUndo
-                              ? () {
-                                  HapticFeedback.mediumImpact();
-                                  provider.undo();
-                                }
-                              : null,
+                          onPressed: provider.canUndo ? provider.undo : null,
                           icon: const Icon(Icons.undo),
                           label: Text(
                             label,
@@ -73,13 +68,16 @@ class UndoBar extends StatelessWidget {
                     ),
                   ),
                   IconButton(
-                    tooltip: l10n.redoTooltip,
-                    onPressed: provider.canRedo
-                        ? () {
-                            HapticFeedback.mediumImpact();
-                            provider.redo();
-                          }
-                        : null,
+                    // Ripeti dice cosa ripete, come Annulla (UndoBar).
+                    tooltip: redo == null || redo >= provider.candidates.length
+                        ? l10n.redoTooltip
+                        : l10n.redoLastVote(
+                            localizedCandidateName(
+                              l10n,
+                              provider.candidates[redo],
+                            ),
+                          ),
+                    onPressed: provider.canRedo ? provider.redo : null,
                     icon: const Icon(Icons.redo),
                   ),
                   // Sotto la colonna dei + non c'è nessun comando.

@@ -110,13 +110,13 @@ abstract class AppLocalizations {
   /// No description provided for @exportShareTooltip.
   ///
   /// In en, this message translates to:
-  /// **'Export / Share'**
+  /// **'Export or share'**
   String get exportShareTooltip;
 
   /// No description provided for @projectorMode.
   ///
   /// In en, this message translates to:
-  /// **'Projector Mode'**
+  /// **'Projector mode'**
   String get projectorMode;
 
   /// No description provided for @shareImageTitle.
@@ -260,7 +260,7 @@ abstract class AppLocalizations {
   /// No description provided for @redoTooltip.
   ///
   /// In en, this message translates to:
-  /// **'Redo action'**
+  /// **'Redo last action'**
   String get redoTooltip;
 
   /// No description provided for @participantsCount.
@@ -729,6 +729,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Trend and comparison'**
   String get chartsSubtitle;
+
+  /// No description provided for @redoLastVote.
+  ///
+  /// In en, this message translates to:
+  /// **'Redo {name}'**
+  String redoLastVote(String name);
 
   /// No description provided for @undoLastVote.
   ///
@@ -1251,6 +1257,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'After {n} ballots: {values}'**
   String chartAfter(String n, String values);
+
+  /// No description provided for @chartTrendTooFew.
+  ///
+  /// In en, this message translates to:
+  /// **'The trend appears from the third ballot'**
+  String get chartTrendTooFew;
 
   /// No description provided for @chartEmpty.
   ///

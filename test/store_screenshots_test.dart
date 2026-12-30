@@ -152,7 +152,7 @@ void main() {
   testWidgets('05_condividi', skip: skip, (tester) async {
     final p = await _start(tester, brightness: Brightness.light);
     await _fill(tester, p, total: 12, votes: _eletto);
-    await tester.tap(find.byIcon(Icons.ios_share).first);
+    await tester.tap(find.byIcon(Icons.share).first);
     await tester.pumpAndSettle();
     await _shot(tester, '05_condividi');
   });

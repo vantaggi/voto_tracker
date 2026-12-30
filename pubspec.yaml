@@ -74,6 +74,11 @@ flutter:
 
   assets:
     - assets/fonts/OFL-Bitter.txt
+    # Roboto (licenza OFL) per il PDF: nel pacchetto, così il PDF si crea
+    # anche senza rete (UI Constitution, 06-states Offline).
+    - assets/fonts/Roboto-Regular.ttf
+    - assets/fonts/Roboto-Bold.ttf
+    - assets/fonts/OFL-Roboto.txt
     # Marchio dello studio (kit "Marchio Mad Town"), in fondo alle Impostazioni.
     - assets/brand/mad_town_apps.png
     - assets/brand/mad_town_apps_su_scuro.png

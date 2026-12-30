@@ -1,6 +1,6 @@
 import 'dart:math' as math;
-import 'dart:typed_data';
 
+import 'package:flutter/services.dart';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 import 'package:printing/printing.dart';
@@ -34,14 +34,20 @@ class PdfExportService {
       l10n: l10n,
       format: format,
       palette: palette,
-      base: await PdfGoogleFonts.robotoRegular(),
-      bold: await PdfGoogleFonts.robotoBold(),
+      base: await _bundledFont('Roboto-Regular.ttf'),
+      bold: await _bundledFont('Roboto-Bold.ttf'),
     );
     return Printing.sharePdf(
       bytes: bytes,
       filename: ExportFormat.fileName(snapshot.title, snapshot.at, 'pdf'),
     );
   }
+
+  /// Caratteri dal pacchetto dell'app, mai dalla rete: la release non ha il
+  /// permesso INTERNET e senza rete il PDF ripiegava in silenzio su
+  /// Helvetica (UI Constitution, 06-states Offline).
+  static Future<pw.Font> _bundledFont(String file) async =>
+      pw.Font.ttf(await rootBundle.load('assets/fonts/$file'));
 
   /// Il documento. Separato da [share] per i test (caratteri locali).
   static Future<Uint8List> build({

@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:voto_tracker/l10n/l10n_ext.dart';
+import 'package:voto_tracker/theme/app_motion.dart';
 import 'package:voto_tracker/utils/app_constants.dart';
 import 'package:voto_tracker/widgets/charts/compare_chart.dart';
 import 'package:voto_tracker/widgets/charts/trend_chart.dart';
@@ -59,7 +60,7 @@ class _ChartsCardState extends State<ChartsCard> {
                     ),
                     AnimatedRotation(
                       turns: _expanded ? 0.5 : 0,
-                      duration: const Duration(milliseconds: 200),
+                      duration: AppMotion.of(context, AppMotion.fast),
                       child: Icon(
                         Icons.expand_more,
                         color: cs.onSurfaceVariant,

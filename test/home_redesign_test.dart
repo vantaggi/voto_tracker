@@ -125,6 +125,8 @@ void main() {
     await tester.tap(find.text('Annulla Bianchi'));
     await tester.pumpAndSettle();
     expect(p.totalVotesAssigned, 0);
+    // Ripeti dice cosa ripete (UI Constitution, UndoBar).
+    expect(find.byTooltip('Ripeti Bianchi'), findsOneWidget);
     await tester.tap(find.byIcon(Icons.redo));
     await tester.pumpAndSettle();
     expect(p.candidates[1].votes, 1);
@@ -202,5 +204,18 @@ void main() {
 
     await pumpHome(tester, const Size(1280, 800));
     expect(find.byType(TrendChart), findsOneWidget);
+  });
+
+  testWidgets('andamento: la linea compare dalla terza scheda', (tester) async {
+    final p = await pumpHome(tester, const Size(1280, 800));
+    expect(find.text('I grafici compaiono dal primo voto'), findsOneWidget);
+    p.vote(0);
+    p.vote(1);
+    await tester.pumpAndSettle();
+    expect(find.text("L'andamento compare dalla terza scheda"), findsOneWidget);
+    p.vote(0);
+    await tester.pumpAndSettle();
+    expect(find.text("L'andamento compare dalla terza scheda"), findsNothing);
+    expect(find.text('I grafici compaiono dal primo voto'), findsNothing);
   });
 }

@@ -3,8 +3,8 @@
 
   "appTitle": "Voto Tracker",
   "settingsTooltip": "Impostazioni",
-  "exportShareTooltip": "Esporta / Condividi",
-  "projectorMode": "Modalità Proiettore",
+  "exportShareTooltip": "Esporta o condividi",
+  "projectorMode": "Modalità proiettore",
 
   "shareImageTitle": "Immagine",
   "shareImageSubtitle": "Per WhatsApp e social",
@@ -39,9 +39,9 @@
   "save": "Salva",
 
   "undoTooltip": "Annulla ultima azione",
-  "redoTooltip": "Ripristina azione",
+  "redoTooltip": "Ripeti ultima azione",
 
-  "participantsCount": "Numero Candidati",
+  "participantsCount": "Numero candidati",
   "configLoaded": "Configurazione caricata con successo",
   "configImportInvalid": "Il file non è una configurazione di candidati valida",
 
@@ -141,6 +141,8 @@
   "@candidateRowSemantics": {"placeholders": {"name": {"type": "String"}, "votes": {"type": "int"}, "percent": {"type": "String"}}},
   "chartsTitle": "Andamento e grafici",
   "chartsSubtitle": "Andamento e confronto",
+  "redoLastVote": "Ripeti {name}",
+  "@redoLastVote": {"placeholders": {"name": {"type": "String"}}},
   "undoLastVote": "Annulla {name}",
   "@undoLastVote": {"placeholders": {"name": {"type": "String"}}},
   "moreActions": "Altre azioni",
@@ -230,6 +232,7 @@
   "chartTechnicalChip": "Bianche e nulle",
   "chartAtBallot": "Alla scheda {n}: {values}",
   "chartAfter": "Dopo {n} schede: {values}",
+  "chartTrendTooFew": "L'andamento compare dalla terza scheda",
   "chartEmpty": "I grafici compaiono dal primo voto",
   "chartLegendNow": "Ora",
   "chartLegendPrevious": "Risultato precedente",

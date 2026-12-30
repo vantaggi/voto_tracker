@@ -13,7 +13,22 @@ Le sezioni sono generate dai commit convenzionali (vedi
 
 ## [Unreleased]
 
+### 🐛 Correzioni (verifica con la UI Constitution, UI-013)
+- **PDF anche senza rete.** I caratteri Roboto erano scaricati da internet, ma la
+  release non ha il permesso INTERNET: il PDF usciva in Helvetica, in silenzio.
+  Ora Roboto è nel pacchetto (licenza OFL nella pagina delle licenze).
+- **Vibrazione solo quando si dà un voto**: niente su −, Annulla e Ripeti.
+- **Ripeti dice cosa ripete** ("Ripeti Bianchi"); maiuscole sistemate in
+  "Modalità proiettore", "Numero candidati", "Esporta o condividi".
+- **Icone**: Condividi con l'icona di Android, una sola icona per Elimina,
+  Esporta e Importa non più invertite, icone a contorno.
+- **Andamento dalla terza scheda**: prima la linea non diceva niente.
+- **"Rimuovi animazioni" rispettato**: proiettore, lettura schede, grafici e
+  dialogo cambiano subito; durate da `AppMotion`.
+
 ### 📝 Documentazione
+- `CLAUDE.md` rimanda alla UI Constitution; `docs/DESIGN_SYSTEM.md` § 0 con le
+  nove righe d'identità e le eccezioni dichiarate.
 - `PLAY_STORE_LISTING.md` allineato alla scheda salvata in Play Console il 29/12:
   descrizione breve di 78 caratteri (era 82, oltre il limite di 80), categoria
   Produttività, email di contatto pubblica, questionario IARC e asset IA.

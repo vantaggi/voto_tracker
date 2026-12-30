@@ -199,7 +199,7 @@ class _HomeAppBar extends StatelessWidget implements PreferredSizeWidget {
           onPressed: () => HomeActions.openBallotReading(context),
         ),
         IconButton(
-          icon: const Icon(Icons.ios_share),
+          icon: const Icon(Icons.share),
           tooltip: l10n.exportShareTooltip,
           onPressed: () => showExportSheet(context),
         ),
@@ -219,7 +219,7 @@ class _HomeAppBar extends StatelessWidget implements PreferredSizeWidget {
             PopupMenuItem(
               value: _MenuAction.projector,
               child: ListTile(
-                leading: const Icon(Icons.tv),
+                leading: const Icon(Icons.tv_outlined),
                 title: Text(l10n.projectorMode),
               ),
             ),
