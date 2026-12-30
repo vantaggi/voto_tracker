@@ -123,7 +123,9 @@ class CandidateRow extends StatelessWidget {
     final canAdd = provider.remainingVotes > 0;
 
     void vote(bool increment) {
-      HapticFeedback.selectionClick();
+      // Un impulso breve solo sul voto dato; niente sul − e sull'annulla,
+      // che correggono (UI Constitution, 05-motion Haptics).
+      if (increment) HapticFeedback.selectionClick();
       context.read<ScrutinyProvider>().vote(index, increment: increment);
     }
 

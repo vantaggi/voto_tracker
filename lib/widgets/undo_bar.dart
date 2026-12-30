@@ -1,4 +1,3 @@
-import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:voto_tracker/l10n/l10n_ext.dart';
@@ -56,12 +55,7 @@ class UndoBar extends StatelessWidget {
                           style: TextButton.styleFrom(
                             minimumSize: const Size(height, height),
                           ),
-                          onPressed: provider.canUndo
-                              ? () {
-                                  HapticFeedback.mediumImpact();
-                                  provider.undo();
-                                }
-                              : null,
+                          onPressed: provider.canUndo ? provider.undo : null,
                           icon: const Icon(Icons.undo),
                           label: Text(
                             label,
@@ -74,12 +68,7 @@ class UndoBar extends StatelessWidget {
                   ),
                   IconButton(
                     tooltip: l10n.redoTooltip,
-                    onPressed: provider.canRedo
-                        ? () {
-                            HapticFeedback.mediumImpact();
-                            provider.redo();
-                          }
-                        : null,
+                    onPressed: provider.canRedo ? provider.redo : null,
                     icon: const Icon(Icons.redo),
                   ),
                   // Sotto la colonna dei + non c'è nessun comando.
