@@ -707,6 +707,9 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get chartTrendTooFew => 'The trend appears from the third ballot';
+
+  @override
   String get chartEmpty => 'Charts appear from the first vote';
 
   @override

@@ -1258,6 +1258,12 @@ abstract class AppLocalizations {
   /// **'After {n} ballots: {values}'**
   String chartAfter(String n, String values);
 
+  /// No description provided for @chartTrendTooFew.
+  ///
+  /// In en, this message translates to:
+  /// **'The trend appears from the third ballot'**
+  String get chartTrendTooFew;
+
   /// No description provided for @chartEmpty.
   ///
   /// In en, this message translates to:

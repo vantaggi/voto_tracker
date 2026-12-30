@@ -709,6 +709,9 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get chartTrendTooFew => 'L\'andamento compare dalla terza scheda';
+
+  @override
   String get chartEmpty => 'I grafici compaiono dal primo voto';
 
   @override

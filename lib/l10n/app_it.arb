@@ -232,6 +232,7 @@
   "chartTechnicalChip": "Bianche e nulle",
   "chartAtBallot": "Alla scheda {n}: {values}",
   "chartAfter": "Dopo {n} schede: {values}",
+  "chartTrendTooFew": "L'andamento compare dalla terza scheda",
   "chartEmpty": "I grafici compaiono dal primo voto",
   "chartLegendNow": "Ora",
   "chartLegendPrevious": "Risultato precedente",

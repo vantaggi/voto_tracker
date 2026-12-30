@@ -300,6 +300,7 @@
       "values": { "type": "String" }
     }
   },
+  "chartTrendTooFew": "The trend appears from the third ballot",
   "chartEmpty": "Charts appear from the first vote",
   "chartLegendNow": "Now",
   "chartLegendPrevious": "Previous result",

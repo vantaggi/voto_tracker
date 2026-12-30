@@ -205,4 +205,17 @@ void main() {
     await pumpHome(tester, const Size(1280, 800));
     expect(find.byType(TrendChart), findsOneWidget);
   });
+
+  testWidgets('andamento: la linea compare dalla terza scheda', (tester) async {
+    final p = await pumpHome(tester, const Size(1280, 800));
+    expect(find.text('I grafici compaiono dal primo voto'), findsOneWidget);
+    p.vote(0);
+    p.vote(1);
+    await tester.pumpAndSettle();
+    expect(find.text("L'andamento compare dalla terza scheda"), findsOneWidget);
+    p.vote(0);
+    await tester.pumpAndSettle();
+    expect(find.text("L'andamento compare dalla terza scheda"), findsNothing);
+    expect(find.text('I grafici compaiono dal primo voto'), findsNothing);
+  });
 }
