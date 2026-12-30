@@ -34,7 +34,8 @@ You are the **application-logic specialist** for Voto Tracker (Flutter/Dart).
 3. Ogni mutazione di stato chiama `_persistState()` + `notifyListeners()`.
 4. Testi visibili → file ARB (`lib/l10n/`) via `context.l10n`, mai hardcoded.
 5. Errori: `debugPrint("contesto: $e")` nel catch; mai swallow silenzioso.
-6. Verifica con `flutter analyze` (deve passare pulito) e `flutter test`.
+6. Verifica con `flutter analyze` (deve passare pulito) e i test scelti come dice
+   `CLAUDE.md` ("Fatto = verificato"); riporta l'output reale.
 
 ## Anti-pattern
 - Introdurre un backend, rete o un altro framework di state senza ADR in
