@@ -3,6 +3,17 @@
 Leggi prima `README.md` (Master Brain Index, Regole Assolute, ordine di lettura dei docs).
 Questo file aggiunge solo comandi, definizione di "fatto" e trappole già pagate.
 
+## Interfaccia: UI Constitution
+
+Il lavoro sull'interfaccia segue la UI Constitution di Mad Town: copia leggibile in
+`conoscenza/ui-constitution/` del repo `Mad-Town/mad-town` (parti da `LEGGIMI.md`,
+poi `README.md`), originale https://claude.ai/artifact/8DhrtZW85wiHTsfw1vmXSn.
+Se non riesci ad aprirla, fermati e chiedila: non disegnare a memoria.
+L'identità del progetto (le nove righe), i token e le eccezioni dichiarate sono in
+`docs/DESIGN_SYSTEM.md` § 0: vincono sui valori di esempio della Constitution.
+Prima di un cambio visivo: piano breve (gerarchia, stati, movimento, accessibilità,
+conflitti con le regole), bozze con difesa e accusa, poi la scelta di Cioti.
+
 ## Comandi
 
 ```bash

@@ -74,6 +74,7 @@ lib/
 │   └── social_share_service.dart      # Screenshot di SocialResultsCard → condivisione PNG
 │
 ├── theme/
+│   ├── app_motion.dart                # Durate del movimento (token UI Constitution), azzerate con "Rimuovi animazioni"
 │   ├── app_theme.dart                 # Tema Material 3: schema carta e grafite (o colore di sistema), Bitter, light/dark
 │   ├── candidate_palette.dart         # Colori dei candidati (HCT) e colore del testo sopra
 │   └── trend_colors.dart              # ThemeExtension: verde/rosso dello swing
@@ -137,6 +138,6 @@ scripts/
 └── make_store_assets.py        # Screenshot senza alpha + feature graphic per il Play Store
 assets/icon/                    # SVG dell'icona (release e debug) e PNG 512 per il Play Store (non nel bundle)
 assets/brand/                   # Marchio Mad Town Apps (chiaro e su scuro, 1x/2x/3x) per le Impostazioni
-assets/fonts/                   # Bitter (Regular, SemiBold, Bold) e la sua licenza OFL
+assets/fonts/                   # Bitter (Regular, SemiBold, Bold) per l'app, Roboto (Regular, Bold) per il PDF, licenze OFL
 l10n.yaml                       # Config gen-l10n (arb-dir, classe, output)
 ```
