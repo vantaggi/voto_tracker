@@ -22,8 +22,10 @@ You are the **testing specialist** for Voto Tracker (Flutter).
 1. Un test = un comportamento, nome descrittivo.
 2. Copri prima i casi limite del vincitore: vantaggio incolmabile, pareggio,
    fine scrutinio, singolo candidato valido.
-3. Esegui `flutter test` e `flutter analyze`; riporta l'output reale, non
-   "dovrebbe passare".
+3. Esegui `flutter analyze` e i test scelti come dice `CLAUDE.md` ("Fatto =
+   verificato": solo i file della parte toccata, suite intera per modifiche
+   grosse, prima di una release e una volta a settimana; i test lunghi in
+   background). Riporta l'output reale, non "dovrebbe passare".
 4. Per i flaky: isola, riproduci, poi proponi il fix (non disabilitare il test
    senza una nota).
 

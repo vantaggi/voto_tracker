@@ -13,6 +13,11 @@ Le sezioni sono generate dai commit convenzionali (vedi
 
 ## [Unreleased]
 
+### 🧪 Regola sui test (DOC-007)
+- Le modifiche piccole si provano una volta, solo con i test della parte toccata;
+  la suite intera gira per le modifiche grosse o che toccano tutta l'app, prima
+  di una release e una volta a settimana. I test lunghi girano in background.
+
 ### 🗳️ Casi di vittoria (WIN-001..005)
 - **Maggioranza assoluta sui voti validi**: nelle impostazioni si sceglie se la
   metà più uno si conta su tutte le schede (come prima) o solo sui voti validi,

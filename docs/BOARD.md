@@ -138,6 +138,7 @@ tutto") il 12/11.
 | WIN-002 | **Candidato unico con 0 voti "Eletto"** | ✅ Fatto | 🟢 Bassa | 🟢 Basso | - | Latente (servono almeno 2 candidati), corretto nel motore con un test |
 | WIN-003 | **40-40-20 con maggioranza assoluta diceva "Pareggio"** | ✅ Fatto | 🔴 Alta | 🟢 Basso | - | Ora "Ballottaggio"; pareggio solo se tutti i votati sono pari in testa (5-5, 0-0) |
 | WIN-004 | **Chi va al ballottaggio** | ✅ Fatto | 🟡 Media | 🟢 Basso | - | Riga sopra "Ballottaggio": i due nomi, o "Parità per il secondo posto". Solo nella Home (non in PDF, immagine, TV) |
+| DOC-007 | **Regola sui test più leggera** | ✅ Fatto | 🟢 Bassa | 🟢 Basso | - | Modifiche piccole: solo i test della parte toccata, una volta. Suite intera per modifiche grosse o comuni, prima di una release e una volta a settimana. Test lunghi in background |
 | WIN-005 | **Chiudi scrutinio** con meno schede delle attese | ✅ Fatto | 🟡 Media | 🟢 Basso | - | Menu ⋮; le attese diventano le contate, la conferma avvisa se il quorum non regge più |
 
 P1 e P2 fatti: PR #3 unita il 2026-11-12. P12 saltato: non ci sono ancora dati

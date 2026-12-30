@@ -31,7 +31,17 @@ Nel cloud Flutter non è preinstallato: scarica lo stable da
 
 ## Fatto = verificato
 
-- `flutter analyze` pulito e `flutter test` verde, con comando ed esito scritti nel commit o nella PR.
+- `flutter analyze` pulito, sempre.
+- I test sono grandi quanto la modifica. Le modifiche piccole chieste insieme si fanno tutte e si
+  provano una volta sola, con i soli file di test della parte toccata
+  (`flutter test test/nome_test.dart ...`).
+- `flutter test` intero quando la modifica è grossa, quando cambia qualcosa che usano tutti
+  (forma dei dati salvati, motore dello scrutinio, librerie, token e componenti comuni),
+  sempre prima di una release e almeno una volta a settimana (se l'ultimo giro intero scritto in
+  `CHANGELOG.md`, nel commit o in una PR ha più di 7 giorni, il prossimo lavoro lo fa).
+- I test lunghi (suite intera, golden, `integration_test` sul telefono o sull'emulatore) girano in
+  background mentre si va avanti con altro; prima di dire "fatto" se ne legge l'esito.
+- Nel commit o nella PR: comando, esito e cosa non è stato provato.
 - Cambi visivi: golden rigenerati e guardati, non solo aggiornati.
 - `docs/BOARD.md`, `CHANGELOG.md` e, se sposti file, `docs/STRUCTURE.md` aggiornati nella stessa PR.
 - Quello che serve provare a mano sul telefono va elencato nella PR.
