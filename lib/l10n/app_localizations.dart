@@ -946,6 +946,30 @@ abstract class AppLocalizations {
   /// **'Back to the count'**
   String get ballotBackToCount;
 
+  /// No description provided for @ballotAlreadyCounted.
+  ///
+  /// In en, this message translates to:
+  /// **'Already counted'**
+  String get ballotAlreadyCounted;
+
+  /// No description provided for @ballotNotCounted.
+  ///
+  /// In en, this message translates to:
+  /// **'Not counted'**
+  String get ballotNotCounted;
+
+  /// No description provided for @ballotAlreadyCountedAnnounce.
+  ///
+  /// In en, this message translates to:
+  /// **'Already counted: one vote only for {name}'**
+  String ballotAlreadyCountedAnnounce(String name);
+
+  /// No description provided for @ballotNotCountedAnnounce.
+  ///
+  /// In en, this message translates to:
+  /// **'Not counted: {name}, tap too close to the previous one'**
+  String ballotNotCountedAnnounce(String name);
+
   /// No description provided for @ballotTileSemantics.
   ///
   /// In en, this message translates to:

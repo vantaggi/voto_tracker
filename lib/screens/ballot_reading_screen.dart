@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
@@ -24,6 +25,12 @@ const double _largeNameFrom = 160;
 /// Altezza delle tessere di bianche e nulle.
 const double _technicalTileHeight = 72;
 
+/// Scala massima del testo nelle tessere: i nomi dei candidati sono già
+/// grandi (24-28 sp) e restano fissi come su un tabellone; bianche e nulle
+/// crescono fino a 1,3 volte.
+const double _tileNameMaxScale = 1.0;
+const double _technicalNameMaxScale = 1.3;
+
 /// Durata del lampo sulla tessera toccata.
 
 /// Modalità "lettura scheda" (FEAT-006, ridisegno S4): una tessera grande per
@@ -42,6 +49,7 @@ class BallotReadingScreen extends StatefulWidget {
 
 class _BallotReadingScreenState extends State<BallotReadingScreen> {
   Timer? _guard;
+  int? _guardIndex;
 
   @override
   void dispose() {
@@ -49,14 +57,19 @@ class _BallotReadingScreenState extends State<BallotReadingScreen> {
     super.dispose();
   }
 
-  /// Registra la scheda; false se ignorata (doppio tocco o scrutinio pieno).
-  bool _record(ScrutinyProvider provider, int index) {
-    if (_guard?.isActive ?? false) return false;
-    if (provider.remainingVotes <= 0) return false;
+  /// Registra la scheda; se la ignora (tocco troppo ravvicinato o scrutinio
+  /// pieno) dice perché, per il segno sul riquadro.
+  /// null se contata, altrimenti il motivo da mostrare sul riquadro.
+  _Rejection? _record(ScrutinyProvider provider, int index) {
+    if (_guard?.isActive ?? false) {
+      return _guardIndex == index ? _Rejection.same : _Rejection.other;
+    }
+    if (provider.remainingVotes <= 0) return _Rejection.other;
+    _guardIndex = index;
     _guard = Timer(BallotReadingScreen.tapGuard, () {});
     HapticFeedback.mediumImpact();
     provider.vote(index);
-    return true;
+    return null;
   }
 
   @override
@@ -193,7 +206,7 @@ class _CandidateGrid extends StatelessWidget {
   const _CandidateGrid({required this.indexes, required this.onTap});
 
   final List<int> indexes;
-  final bool Function(int index) onTap;
+  final _Rejection? Function(int index) onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -246,7 +259,7 @@ class _CandidateTile extends StatefulWidget {
 
   final Candidate candidate;
   final bool large;
-  final bool Function() onPressed;
+  final _Rejection? Function() onPressed;
 
   @override
   State<_CandidateTile> createState() => _CandidateTileState();
@@ -254,6 +267,7 @@ class _CandidateTile extends StatefulWidget {
 
 class _CandidateTileState extends State<_CandidateTile> {
   bool _flash = false;
+  _Rejection? _rejected;
   Timer? _timer;
 
   @override
@@ -263,7 +277,17 @@ class _CandidateTileState extends State<_CandidateTile> {
   }
 
   void _tap() {
-    if (!widget.onPressed()) return;
+    final rejection = widget.onPressed();
+    if (rejection != null) {
+      _announceRejection(context, rejection, widget.candidate);
+      setState(() => _rejected = rejection);
+      _timer?.cancel();
+      _timer = Timer(_rejectionShown, () {
+        if (mounted) setState(() => _rejected = null);
+      });
+      return;
+    }
+    _rejected = null;
     setState(() => _flash = true);
     _timer?.cancel();
     _timer = Timer(AppMotion.fast, () {
@@ -295,33 +319,55 @@ class _CandidateTileState extends State<_CandidateTile> {
             children: [
               Padding(
                 padding: const EdgeInsets.all(AppSpacing.l),
+                // Il nome è già grande (24-28 sp): ingrandito, le parole non
+                // stanno più nella tessera e si spezzano a metà. Come sui
+                // display da guardare di sfuggita resta fisso (UI
+                // Constitution, Typography); il resto della pagina scala.
                 child: Center(
-                  child: Text(
-                    name,
-                    maxLines: 3,
-                    overflow: TextOverflow.ellipsis,
-                    textAlign: TextAlign.center,
-                    style: (widget.large ? tt.headlineMedium : tt.headlineSmall)
-                        ?.copyWith(color: onColor, fontWeight: FontWeight.bold),
+                  child: MediaQuery.withClampedTextScaling(
+                    maxScaleFactor: _tileNameMaxScale,
+                    child: Text(
+                      name,
+                      maxLines: 3,
+                      overflow: TextOverflow.ellipsis,
+                      textAlign: TextAlign.center,
+                      style:
+                          (widget.large ? tt.headlineMedium : tt.headlineSmall)
+                              ?.copyWith(
+                                color: onColor,
+                                fontWeight: FontWeight.bold,
+                              ),
+                    ),
                   ),
                 ),
               ),
               Positioned(
                 top: AppSpacing.s,
                 right: AppSpacing.s,
-                child: _CountChip(votes: c.votes, color: onColor),
-              ),
-              // Le stesse stanghette della Home, più grandi (UI-012).
-              PositionedDirectional(
-                start: AppSpacing.l,
-                end: AppSpacing.l,
-                bottom: AppSpacing.m,
-                child: TallyMarks(
-                  votes: c.votes,
-                  color: onColor,
-                  height: AppDimensions.tallyHeightLarge,
+                child: MediaQuery.withClampedTextScaling(
+                  maxScaleFactor: _tileNameMaxScale,
+                  child: _CountChip(votes: c.votes, color: onColor),
                 ),
               ),
+              if (_rejected case final rejection?)
+                PositionedDirectional(
+                  start: AppSpacing.s,
+                  end: AppSpacing.s,
+                  bottom: AppSpacing.s,
+                  child: _RejectionChip(rejection: rejection),
+                )
+              else
+                // Le stesse stanghette della Home, più grandi (UI-012).
+                PositionedDirectional(
+                  start: AppSpacing.l,
+                  end: AppSpacing.l,
+                  bottom: AppSpacing.m,
+                  child: TallyMarks(
+                    votes: c.votes,
+                    color: onColor,
+                    height: AppDimensions.tallyHeightLarge,
+                  ),
+                ),
               IgnorePointer(
                 child: AnimatedOpacity(
                   opacity: _flash ? 0.35 : 0,
@@ -369,7 +415,7 @@ class _CountChip extends StatelessWidget {
 }
 
 /// Bianche e nulle: tessere basse con bordo, in fondo.
-class _TechnicalTile extends StatelessWidget {
+class _TechnicalTile extends StatefulWidget {
   const _TechnicalTile({
     super.key,
     required this.candidate,
@@ -377,20 +423,52 @@ class _TechnicalTile extends StatelessWidget {
   });
 
   final Candidate candidate;
-  final bool Function() onPressed;
+  final _Rejection? Function() onPressed;
+
+  @override
+  State<_TechnicalTile> createState() => _TechnicalTileState();
+}
+
+class _TechnicalTileState extends State<_TechnicalTile> {
+  _Rejection? _rejected;
+  Timer? _timer;
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
+  }
+
+  void _tap() {
+    final rejection = widget.onPressed();
+    _timer?.cancel();
+    if (rejection != null) {
+      _announceRejection(context, rejection, widget.candidate);
+      _timer = Timer(_rejectionShown, () {
+        if (mounted) setState(() => _rejected = null);
+      });
+    }
+    setState(() => _rejected = rejection);
+  }
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final tt = Theme.of(context).textTheme;
     final cs = Theme.of(context).colorScheme;
+    final candidate = widget.candidate;
     final name = localizedCandidateName(l10n, candidate);
-    return SizedBox(
-      height: _technicalTileHeight,
+    // Altezza minima, non fissa: col testo grande la tessera cresce invece
+    // di tagliare il nome.
+    return ConstrainedBox(
+      constraints: const BoxConstraints(minHeight: _technicalTileHeight),
       child: OutlinedButton(
-        onPressed: onPressed,
+        onPressed: _tap,
         style: OutlinedButton.styleFrom(
-          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.m),
+          padding: const EdgeInsets.symmetric(
+            horizontal: AppSpacing.m,
+            vertical: AppSpacing.s,
+          ),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(AppShapes.large),
           ),
@@ -403,12 +481,20 @@ class _TechnicalTile extends StatelessWidget {
             ),
             const SizedBox(width: AppSpacing.s),
             Expanded(
-              child: Text(
-                name,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: tt.titleMedium?.copyWith(color: cs.onSurface),
-              ),
+              child: _rejected != null
+                  ? Align(
+                      alignment: AlignmentDirectional.centerStart,
+                      child: _RejectionChip(rejection: _rejected!),
+                    )
+                  : MediaQuery.withClampedTextScaling(
+                      maxScaleFactor: _technicalNameMaxScale,
+                      child: Text(
+                        name,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: tt.titleMedium?.copyWith(color: cs.onSurface),
+                      ),
+                    ),
             ),
             Text(
               '${candidate.votes}',
@@ -474,6 +560,84 @@ class _DonePanel extends StatelessWidget {
               ),
             ],
           ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Perché un tocco non è stato contato (UI Constitution: un input non si
+/// scarta mai in silenzio): secondo tocco sullo stesso riquadro, quindi il
+/// voto c'è già, o tocco su un altro riquadro troppo presto (o a scrutinio
+/// pieno). Il blocco vale per tutti i riquadri: nessuno legge due schede in
+/// 350 ms, quindi un secondo tocco così veloce è un errore.
+enum _Rejection { same, other }
+
+/// Quanto resta visibile il segno sul riquadro: abbastanza per l'occhiata di
+/// ritorno dal foglio.
+const Duration _rejectionShown = Duration(seconds: 2);
+
+/// Lo dice anche al lettore di schermo, che non vede la targhetta.
+void _announceRejection(
+  BuildContext context,
+  _Rejection rejection,
+  Candidate candidate,
+) {
+  final l10n = context.l10n;
+  final name = localizedCandidateName(l10n, candidate);
+  SemanticsService.sendAnnouncement(
+    View.of(context),
+    rejection == _Rejection.same
+        ? l10n.ballotAlreadyCountedAnnounce(name)
+        : l10n.ballotNotCountedAnnounce(name),
+    Directionality.of(context),
+  );
+}
+
+/// Targhetta sul riquadro toccato: "Già contata" (neutra, il voto c'è) o
+/// "Non contata" (colore d'errore). Niente "ritocca": spingerebbe a contare
+/// due volte. Va a capo invece di troncarsi.
+class _RejectionChip extends StatelessWidget {
+  const _RejectionChip({required this.rejection});
+
+  final _Rejection rejection;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final cs = Theme.of(context).colorScheme;
+    final same = rejection == _Rejection.same;
+    final fg = same ? cs.onSurface : cs.onErrorContainer;
+    return ExcludeSemantics(
+      child: Container(
+        padding: const EdgeInsets.symmetric(
+          horizontal: AppSpacing.s,
+          vertical: AppSpacing.xs,
+        ),
+        decoration: BoxDecoration(
+          color: same ? cs.surface : cs.errorContainer,
+          borderRadius: BorderRadius.circular(AppShapes.small),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(
+              same ? Icons.check : Icons.cancel_outlined,
+              size: 20,
+              color: fg,
+            ),
+            const SizedBox(width: AppSpacing.xs),
+            Flexible(
+              child: Text(
+                same ? l10n.ballotAlreadyCounted : l10n.ballotNotCounted,
+                maxLines: 2,
+                textAlign: TextAlign.center,
+                style: Theme.of(context).textTheme.titleSmall
+                    ?.copyWith(color: fg, fontWeight: FontWeight.bold),
+              ),
+            ),
+          ],
         ),
       ),
     );

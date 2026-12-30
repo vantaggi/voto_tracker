@@ -23,6 +23,10 @@ Le sezioni sono generate dai commit convenzionali (vedi
 - **Icone**: Condividi con l'icona di Android, una sola icona per Elimina,
   Esporta e Importa non più invertite, icone a contorno.
 - **Andamento dalla terza scheda**: prima la linea non diceva niente.
+- **Lettura schede: nessun tocco perso in silenzio.** Un secondo tocco entro
+  350 ms non conta (come prima) ma ora il riquadro lo dice per 2 secondi:
+  "Già contata" sullo stesso candidato, "Non contata" su un altro, anche per
+  il lettore di schermo. Col testo grande i nomi nelle tessere restano interi.
 - **"Rimuovi animazioni" rispettato**: proiettore, lettura schede, grafici e
   dialogo cambiano subito; durate da `AppMotion`.
 

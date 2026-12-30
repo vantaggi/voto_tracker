@@ -69,6 +69,41 @@ void main() {
     expect(p.candidates[0].votes, 1);
   });
 
+  // UI Constitution: un tocco non si scarta mai in silenzio. Il riquadro
+  // toccato dice cosa è successo, anche al lettore di schermo.
+  testWidgets('tocco ravvicinato: il riquadro dice se è già contata o no', (
+    tester,
+  ) async {
+    final p = await openReading(tester);
+    final tech = p.candidates.indexWhere((c) => c.isTechnical);
+    await tester.tap(find.byKey(const ValueKey('ballot-0')));
+    await tester.pump(const Duration(milliseconds: 50));
+    await tester.tap(find.byKey(const ValueKey('ballot-0')));
+    await tester.pump(const Duration(milliseconds: 50));
+    expect(find.text('Già contata'), findsOneWidget);
+    expect(tester.takeAnnouncements().map((a) => a.message), [
+      'Già contata: un solo voto a Candidato 1',
+    ]);
+    await tester.tap(find.byKey(const ValueKey('ballot-1')));
+    await tester.tap(find.byKey(ValueKey('ballot-$tech')));
+    await tester.pump(const Duration(milliseconds: 50));
+    expect(find.text('Non contata'), findsNWidgets(2));
+    expect(tester.takeAnnouncements(), hasLength(2));
+    expect(p.candidates[0].votes, 1);
+    expect(p.candidates[1].votes, 0);
+    expect(p.candidates[tech].votes, 0);
+    // Il numero della scheda resta in vista.
+    expect(find.text('Scheda 2 di 100'), findsOneWidget);
+
+    // Il segno resta due secondi, poi tornano nomi e stanghette.
+    await tester.pump(const Duration(seconds: 2));
+    await tester.pumpAndSettle();
+    expect(find.text('Già contata'), findsNothing);
+    expect(find.text('Non contata'), findsNothing);
+    await tapBallot(tester, 1);
+    expect(p.candidates[1].votes, 1);
+  });
+
   testWidgets('annulla toglie l\'ultima scheda', (tester) async {
     final p = await openReading(tester);
     await tapBallot(tester, 2);

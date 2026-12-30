@@ -517,6 +517,22 @@ class AppLocalizationsIt extends AppLocalizations {
   String get ballotBackToCount => 'Torna allo scrutinio';
 
   @override
+  String get ballotAlreadyCounted => 'Già contata';
+
+  @override
+  String get ballotNotCounted => 'Non contata';
+
+  @override
+  String ballotAlreadyCountedAnnounce(String name) {
+    return 'Già contata: un solo voto a $name';
+  }
+
+  @override
+  String ballotNotCountedAnnounce(String name) {
+    return 'Non contata: $name, tocco troppo vicino al precedente';
+  }
+
+  @override
   String ballotTileSemantics(String name, int votes) {
     String _temp0 = intl.Intl.pluralLogic(
       votes,
