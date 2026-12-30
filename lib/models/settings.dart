@@ -9,6 +9,13 @@ import 'package:voto_tracker/utils/app_constants.dart';
 ///   comprese); altrimenti il risultato è "maggioranza non raggiunta".
 enum VictoryRule { plurality, absoluteMajority }
 
+/// Su cosa si calcola la maggioranza assoluta (WIN-001).
+/// - `allBallots`: metà + 1 delle schede attese, bianche e nulle comprese
+///   (comportamento storico).
+/// - `validVotes`: metà + 1 dei voti validi, senza bianche e nulle, come
+///   chiedono molti statuti di associazioni.
+enum MajorityBase { allBallots, validVotes }
+
 class Settings {
   int _totalVoters;
   int _participantsCount;
@@ -21,6 +28,7 @@ class Settings {
     this._showBlankVotes = true,
     this._showNullVotes = true,
     this.victoryRule = VictoryRule.plurality,
+    this.majorityBase = MajorityBase.allBallots,
     this.eligibleVoters,
     this.quorumPercent,
   }) : _totalVoters = math.max(1, totalVoters),
@@ -31,6 +39,9 @@ class Settings {
 
   /// Regola di vittoria.
   VictoryRule victoryRule;
+
+  /// Base della maggioranza assoluta (conta solo con quella regola).
+  MajorityBase majorityBase;
 
   /// Aventi diritto al voto, per il quorum di affluenza (null = nessun quorum).
   int? eligibleVoters;
@@ -65,6 +76,7 @@ class Settings {
     'showBlankVotes': _showBlankVotes,
     'showNullVotes': _showNullVotes,
     'victoryRule': victoryRule.name,
+    'majorityBase': majorityBase.name,
     'eligibleVoters': eligibleVoters,
     'quorumPercent': quorumPercent,
   };
@@ -78,6 +90,10 @@ class Settings {
       victoryRule: VictoryRule.values.firstWhere(
         (r) => r.name == json['victoryRule'],
         orElse: () => VictoryRule.plurality,
+      ),
+      majorityBase: MajorityBase.values.firstWhere(
+        (b) => b.name == json['majorityBase'],
+        orElse: () => MajorityBase.allBallots,
       ),
       eligibleVoters: (json['eligibleVoters'] as num?)?.toInt(),
       quorumPercent: (json['quorumPercent'] as num?)?.toInt(),

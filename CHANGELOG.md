@@ -13,6 +13,17 @@ Le sezioni sono generate dai commit convenzionali (vedi
 
 ## [Unreleased]
 
+### 🗳️ Casi di vittoria (WIN-001..005)
+- **Maggioranza assoluta sui voti validi**: nelle impostazioni si sceglie se la
+  metà più uno si conta su tutte le schede (come prima) o solo sui voti validi,
+  senza bianche e nulle.
+- **Ballottaggio, non pareggio**: con la maggioranza assoluta un 40-40-20 a
+  scrutinio chiuso diceva "Pareggio"; ora "Ballottaggio" con i nomi di chi ci va
+  (o "Parità per il secondo posto").
+- **Chiudi scrutinio** nel menu ⋮ quando vota meno gente del previsto; avvisa
+  se il quorum non è più raggiunto.
+- Un candidato unico senza voti non risulta più "Eletto" (caso latente).
+
 ### 🐛 Correzioni (verifica con la UI Constitution, UI-013)
 - **PDF anche senza rete.** I caratteri Roboto erano scaricati da internet, ma la
   release non ha il permesso INTERNET: il PDF usciva in Helvetica, in silenzio.

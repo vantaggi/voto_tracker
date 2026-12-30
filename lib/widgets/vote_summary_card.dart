@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
+import 'package:voto_tracker/l10n/app_localizations.dart';
 import 'package:voto_tracker/l10n/l10n_ext.dart';
 import 'package:voto_tracker/models/candidate.dart';
 import 'package:voto_tracker/providers/scrutiny_provider.dart';
@@ -193,6 +194,17 @@ class _CountingSummary extends StatelessWidget {
     );
   }
 
+  /// Riga piccola sotto l'esito: chi va al ballottaggio (WIN-004), se si sa.
+  String _outcomeDetail(AppLocalizations l10n) {
+    final runoff = provider.runoffNames;
+    if (provider.winnerStatus == WinnerStatus.noMajority && runoff != null) {
+      return runoff.length == 2
+          ? l10n.runoffBetween(runoff[0], runoff[1])
+          : l10n.runoffTieForSecond;
+    }
+    return localizedWinnerLabel(l10n, provider.winnerStatus) ?? '';
+  }
+
   /// Riga grande e riga piccola del riepilogo, secondo lo stato.
   ({String headline, String detail}) _texts(BuildContext context) {
     final l10n = context.l10n;
@@ -203,7 +215,7 @@ class _CountingSummary extends StatelessWidget {
           provider.winnerStatus,
           provider.winnerName,
         ),
-        detail: localizedWinnerLabel(l10n, provider.winnerStatus) ?? '',
+        detail: _outcomeDetail(l10n),
       );
     }
     // Tutti quelli col massimo dei voti: il rank a parità segue l'ordine di

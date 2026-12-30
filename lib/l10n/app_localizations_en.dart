@@ -748,4 +748,43 @@ class AppLocalizationsEn extends AppLocalizations {
   String chartCompareRowChange(String name, String percent, String change) {
     return '$name: $percent, $change points compared to before';
   }
+
+  @override
+  String get majorityBaseTitle => 'Half plus one of';
+
+  @override
+  String get majorityBaseAllBallots => 'All ballots';
+
+  @override
+  String get majorityBaseValidVotes => 'Valid votes';
+
+  @override
+  String get ruleAbsoluteMajorityValidHint =>
+      'Wins whoever gets more than half of the valid votes: blank and spoiled don\'t count';
+
+  @override
+  String runoffBetween(String first, String second) {
+    return '$first and $second';
+  }
+
+  @override
+  String get runoffTieForSecond => 'Tie for second place';
+
+  @override
+  String get closeEarly => 'Close count';
+
+  @override
+  String get closeEarlyTitle => 'Close the count?';
+
+  @override
+  String closeEarlyBody(int counted, int expected) {
+    return 'You counted $counted of $expected expected ballots. The count closes with the ballots counted and the result becomes final.';
+  }
+
+  @override
+  String get closeEarlyQuorumWarning =>
+      'With these ballots the quorum is not reached.';
+
+  @override
+  String get closeEarlyConfirm => 'Close';
 }

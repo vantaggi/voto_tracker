@@ -42,6 +42,7 @@ class ScrutinyProvider extends ChangeNotifier {
   // Stato del vincitore tramite enum (identità stabile, non basata su stringhe).
   String? _winnerName; // nome del candidato vincente (null su pareggio/nessuno)
   WinnerStatus _winnerStatus = WinnerStatus.none;
+  List<String>? _runoffNames;
 
   // Getters - RESTORED
   List<Candidate> get candidates => _candidates;
@@ -57,6 +58,22 @@ class ScrutinyProvider extends ChangeNotifier {
   /// Esito senza vincitore (pareggio, maggioranza o quorum non raggiunti).
   bool get isInconclusive => _winnerStatus.isInconclusive;
   String? get winnerName => _winnerName;
+
+  /// Chi va al ballottaggio a scrutinio chiuso (WIN-004): due nomi, lista
+  /// vuota se c'è parità per il secondo posto, `null` se non c'è ballottaggio.
+  List<String>? get runoffNames => _runoffNames;
+
+  /// "Chiudi scrutinio" ha senso solo con schede contate ma meno delle attese.
+  bool get canCloseEarly =>
+      _totalVotesAssigned > 0 && _totalVotesAssigned < _settings.totalVoters;
+
+  /// Quorum dopo una chiusura anticipata: le schede attese scendono a quelle
+  /// contate, quindi l'affluenza può finire sotto la soglia.
+  bool get quorumReachedIfClosed {
+    final s = _settings;
+    if (!s.hasQuorum) return true;
+    return _totalVotesAssigned * 100 >= s.eligibleVoters! * s.quorumPercent!;
+  }
 
   /// Magic number: voti che mancano al primo per un vantaggio incolmabile
   /// sul secondo (vedi [ScrutinyEngine.evaluate]).
@@ -363,6 +380,7 @@ class ScrutinyProvider extends ChangeNotifier {
       showBlankVotes: s.showBlankVotes,
       showNullVotes: s.showNullVotes,
       victoryRule: s.victoryRule,
+      majorityBase: s.majorityBase,
       eligibleVoters: s.eligibleVoters,
       quorumPercent: s.quorumPercent,
     );
@@ -573,6 +591,7 @@ class ScrutinyProvider extends ChangeNotifier {
       showBlankVotes: _candidates.any((c) => c.type == CandidateType.blank),
       showNullVotes: _candidates.any((c) => c.type == CandidateType.spoiled),
       victoryRule: _settings.victoryRule,
+      majorityBase: _settings.majorityBase,
       eligibleVoters: _settings.eligibleVoters,
       quorumPercent: _settings.quorumPercent,
     );
@@ -664,6 +683,7 @@ class ScrutinyProvider extends ChangeNotifier {
       votes: [for (final c in _candidates) c.votes],
       totalVoters: _settings.totalVoters,
       rule: _settings.victoryRule,
+      majorityBase: _settings.majorityBase,
       quorumReached: _settings.quorumReached,
     );
     for (var i = 0; i < _candidates.length; i++) {
@@ -676,6 +696,19 @@ class ScrutinyProvider extends ChangeNotifier {
         ? null
         : _candidates[outcome.winnerIndex!].name;
     _votesToWin = outcome.votesToWin;
+    _runoffNames = outcome.runoff == null
+        ? null
+        : [for (final i in outcome.runoff!) _candidates[i].name];
+  }
+
+  /// Chiude lo scrutinio quando hanno votato meno persone del previsto
+  /// (WIN-005): le schede attese diventano quelle contate.
+  void closeEarly() {
+    if (!canCloseEarly) return;
+    _settings.updateTotalVoters(_totalVotesAssigned);
+    _calculateResults();
+    _scheduleSave();
+    notifyListeners();
   }
 
   /// Candidati in ordine di classifica (per grafici ed export).

@@ -1323,6 +1323,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{name}: {percent}, {change} points compared to before'**
   String chartCompareRowChange(String name, String percent, String change);
+
+  /// No description provided for @majorityBaseTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Half plus one of'**
+  String get majorityBaseTitle;
+
+  /// No description provided for @majorityBaseAllBallots.
+  ///
+  /// In en, this message translates to:
+  /// **'All ballots'**
+  String get majorityBaseAllBallots;
+
+  /// No description provided for @majorityBaseValidVotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Valid votes'**
+  String get majorityBaseValidVotes;
+
+  /// No description provided for @ruleAbsoluteMajorityValidHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Wins whoever gets more than half of the valid votes: blank and spoiled don\'t count'**
+  String get ruleAbsoluteMajorityValidHint;
+
+  /// No description provided for @runoffBetween.
+  ///
+  /// In en, this message translates to:
+  /// **'{first} and {second}'**
+  String runoffBetween(String first, String second);
+
+  /// No description provided for @runoffTieForSecond.
+  ///
+  /// In en, this message translates to:
+  /// **'Tie for second place'**
+  String get runoffTieForSecond;
+
+  /// No description provided for @closeEarly.
+  ///
+  /// In en, this message translates to:
+  /// **'Close count'**
+  String get closeEarly;
+
+  /// No description provided for @closeEarlyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Close the count?'**
+  String get closeEarlyTitle;
+
+  /// No description provided for @closeEarlyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You counted {counted} of {expected} expected ballots. The count closes with the ballots counted and the result becomes final.'**
+  String closeEarlyBody(int counted, int expected);
+
+  /// No description provided for @closeEarlyQuorumWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'With these ballots the quorum is not reached.'**
+  String get closeEarlyQuorumWarning;
+
+  /// No description provided for @closeEarlyConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get closeEarlyConfirm;
 }
 
 class _AppLocalizationsDelegate
