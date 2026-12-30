@@ -65,6 +65,7 @@ class ResultsSnapshot {
     required this.history,
     this.eligibleVoters,
     this.scrutiny,
+    this.runoff,
   });
 
   final String title;
@@ -94,6 +95,14 @@ class ResultsSnapshot {
 
   /// `history[k][i]`: voti del candidato `i` dopo `k` schede.
   final List<List<int>> history;
+
+  /// Nomi di chi va al ballottaggio, come [ScrutinyOutcome.runoff]: due nomi
+  /// se certi, lista vuota per parità al secondo posto, `null` altrimenti.
+  final List<String>? runoff;
+
+  /// Riga sotto "Ballottaggio" (WIN-007), `null` se non c'è.
+  String? runoffDetail(AppLocalizations l10n) =>
+      localizedRunoffDetail(l10n, status, runoff, remaining: remaining);
 
   /// Scrutinio completo (registro compreso) per il JSON reimportabile.
   final Scrutiny? scrutiny;
@@ -198,7 +207,26 @@ class ResultsSnapshot {
         for (var i = 0; i < candidates.length; i++)
           if (candidates[i].type == type) row(i, null),
     ];
+    // Chi va al ballottaggio: lo stesso motore della Home (WIN-007).
+    List<String>? runoff;
+    if (status == WinnerStatus.noMajority) {
+      final outcome = ScrutinyEngine.evaluate(
+        types: [for (final c in candidates) c.type],
+        votes: votes,
+        totalVoters: settings.totalVoters,
+        rule: settings.victoryRule,
+        majorityBase: settings.majorityBase,
+        quorumReached: settings.quorumReached,
+      );
+      runoff = outcome.runoff == null
+          ? null
+          : [
+              for (final i in outcome.runoff!)
+                localizedCandidateName(l10n, candidates[i]),
+            ];
+    }
     return ResultsSnapshot(
+      runoff: runoff,
       title: title,
       at: at,
       status: status,
