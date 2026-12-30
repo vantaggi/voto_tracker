@@ -234,7 +234,7 @@ class _SettingsPageState extends State<SettingsPage> {
               onTap: () => _saveAsList(context),
             ),
             ListTile(
-              leading: const Icon(Icons.upload_file),
+              leading: const Icon(Icons.download),
               title: Text(l10n.listExportFile),
               onTap: () async {
                 final provider = context.read<ScrutinyProvider>();
@@ -244,7 +244,7 @@ class _SettingsPageState extends State<SettingsPage> {
               },
             ),
             ListTile(
-              leading: const Icon(Icons.download),
+              leading: const Icon(Icons.upload),
               title: Text(l10n.listImportFile),
               onTap: () async {
                 final scrutiny = context.read<ScrutinyProvider>();

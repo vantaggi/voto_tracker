@@ -87,7 +87,7 @@ class _ExportSheet extends StatelessWidget {
                   Expanded(
                     child: _BigOption(
                       preview: _ImagePreview(provider: provider),
-                      icon: Icons.image,
+                      icon: Icons.image_outlined,
                       title: l10n.shareImageTitle,
                       subtitle: l10n.shareImageSubtitle,
                       onTap: () => run((c) => c.shareImage()),
@@ -97,7 +97,7 @@ class _ExportSheet extends StatelessWidget {
                   Expanded(
                     child: _BigOption(
                       preview: const _PdfPreview(),
-                      icon: Icons.picture_as_pdf,
+                      icon: Icons.picture_as_pdf_outlined,
                       title: l10n.exportPdfTitle,
                       subtitle: l10n.exportPdfSubtitle,
                       onTap: () => run((c) => c.exportPdf()),

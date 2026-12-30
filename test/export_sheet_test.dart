@@ -11,11 +11,11 @@ void main() {
     await tester.pumpWidget(const VotoTrackerApp());
     await tester.pumpAndSettle();
 
-    await tester.tap(find.byIcon(Icons.ios_share));
+    await tester.tap(find.byIcon(Icons.share));
     await tester.pumpAndSettle();
     for (final icon in [
-      Icons.image,
-      Icons.picture_as_pdf,
+      Icons.image_outlined,
+      Icons.picture_as_pdf_outlined,
       Icons.table_chart_outlined,
       Icons.data_object,
     ]) {
