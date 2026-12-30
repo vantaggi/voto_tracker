@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import 'package:voto_tracker/l10n/l10n_ext.dart';
 import 'package:voto_tracker/providers/scrutiny_provider.dart';
 import 'package:voto_tracker/theme/candidate_palette.dart';
+import 'package:voto_tracker/theme/app_motion.dart';
 import 'package:voto_tracker/utils/app_constants.dart';
 
 /// Diametro di un colore nella scelta.
@@ -189,7 +190,7 @@ class _Swatch extends StatelessWidget {
           dimension: AppTouch.minTarget,
           child: Center(
             child: AnimatedContainer(
-              duration: const Duration(milliseconds: 150),
+              duration: AppMotion.of(context, AppMotion.fast),
               width: _swatchSize,
               height: _swatchSize,
               decoration: BoxDecoration(

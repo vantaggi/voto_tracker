@@ -8,6 +8,7 @@ import 'package:voto_tracker/models/candidate.dart';
 import 'package:voto_tracker/providers/scrutiny_provider.dart';
 import 'package:voto_tracker/theme/app_theme.dart';
 import 'package:voto_tracker/theme/candidate_palette.dart';
+import 'package:voto_tracker/theme/app_motion.dart';
 import 'package:voto_tracker/utils/app_constants.dart';
 import 'package:voto_tracker/widgets/keep_screen_on.dart';
 import 'package:voto_tracker/widgets/vote_stacked_bar.dart';
@@ -23,7 +24,6 @@ const double _rowGap = AppSpacing.s;
 const Duration _controlsTimeout = Duration(seconds: 3);
 
 /// Durata del riordino animato delle righe.
-const Duration _reorderDuration = Duration(milliseconds: 450);
 
 /// Modalità proiettore (ridisegno S5): schermo intero senza barre di sistema,
 /// tema scuro, intestazione con titolo, schede e barra impilata, classifica
@@ -96,7 +96,7 @@ class _ProjectorModeScreenState extends State<ProjectorModeScreen> {
                         child: SafeArea(
                           child: AnimatedOpacity(
                             opacity: _controls ? 1 : 0,
-                            duration: const Duration(milliseconds: 200),
+                            duration: AppMotion.of(context, AppMotion.fast),
                             child: IgnorePointer(
                               ignoring: !_controls,
                               child: IconButton.filledTonal(
@@ -282,7 +282,7 @@ class _Ranking extends StatelessWidget {
                 for (final c in all.where((c) => !c.isTechnical))
                   AnimatedPositioned(
                     key: ValueKey(all.indexOf(c)),
-                    duration: _reorderDuration,
+                    duration: AppMotion.of(context, AppMotion.surface),
                     curve: Curves.easeInOutCubic,
                     left: 0,
                     right: 0,

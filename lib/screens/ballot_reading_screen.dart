@@ -7,6 +7,7 @@ import 'package:voto_tracker/l10n/l10n_ext.dart';
 import 'package:voto_tracker/models/candidate.dart';
 import 'package:voto_tracker/providers/scrutiny_provider.dart';
 import 'package:voto_tracker/theme/candidate_palette.dart';
+import 'package:voto_tracker/theme/app_motion.dart';
 import 'package:voto_tracker/utils/app_constants.dart';
 import 'package:voto_tracker/widgets/tally_marks.dart';
 import 'package:voto_tracker/widgets/keep_screen_on.dart';
@@ -24,7 +25,6 @@ const double _largeNameFrom = 160;
 const double _technicalTileHeight = 72;
 
 /// Durata del lampo sulla tessera toccata.
-const Duration _flashDuration = Duration(milliseconds: 180);
 
 /// Modalità "lettura scheda" (FEAT-006, ridisegno S4): una tessera grande per
 /// candidato che riempie lo schermo, bianche e nulle più piccole in fondo,
@@ -266,7 +266,7 @@ class _CandidateTileState extends State<_CandidateTile> {
     if (!widget.onPressed()) return;
     setState(() => _flash = true);
     _timer?.cancel();
-    _timer = Timer(_flashDuration, () {
+    _timer = Timer(AppMotion.fast, () {
       if (mounted) setState(() => _flash = false);
     });
   }
@@ -325,7 +325,7 @@ class _CandidateTileState extends State<_CandidateTile> {
               IgnorePointer(
                 child: AnimatedOpacity(
                   opacity: _flash ? 0.35 : 0,
-                  duration: _flashDuration,
+                  duration: AppMotion.of(context, AppMotion.fast),
                   child: ColoredBox(color: onColor),
                 ),
               ),
