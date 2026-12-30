@@ -56,6 +56,7 @@ class ResultsSnapshot {
     required this.status,
     required this.winnerName,
     required this.rule,
+    this.majorityBase = MajorityBase.allBallots,
     required this.totalVoters,
     required this.counted,
     required this.remaining,
@@ -73,6 +74,15 @@ class ResultsSnapshot {
   /// Nome del vincitore (solo eletto o vittoria matematica).
   final String? winnerName;
   final VictoryRule rule;
+
+  /// Base della maggioranza assoluta (WIN-001).
+  final MajorityBase majorityBase;
+
+  /// La maggioranza si conta sui voti validi: percentuali del vincitore e
+  /// dettagli vanno detti su quella base, non sulle schede.
+  bool get onValidVotes =>
+      rule == VictoryRule.absoluteMajority &&
+      majorityBase == MajorityBase.validVotes;
   final int totalVoters;
   final int counted;
   final int remaining;
@@ -97,6 +107,12 @@ class ResultsSnapshot {
 
   bool get isComplete => remaining <= 0 && counted > 0;
   bool get hasPrevious => candidates.any((r) => r.previous != null);
+
+  /// Percentuale del vincitore sulla base della regola: voti validi o
+  /// schede contate.
+  double leaderPercentOnBase(ResultRow leader) => onValidVotes
+      ? (validVotes == 0 ? 0 : leader.votes / validVotes * 100)
+      : leader.percent;
 
   /// Primo in classifica, se ha almeno un voto.
   ResultRow? get leader {
@@ -188,6 +204,7 @@ class ResultsSnapshot {
       status: status,
       winnerName: winnerName,
       rule: settings.victoryRule,
+      majorityBase: settings.majorityBase,
       totalVoters: settings.totalVoters,
       counted: counted,
       remaining: settings.totalVoters - counted,

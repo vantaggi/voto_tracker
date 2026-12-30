@@ -5,7 +5,6 @@ import 'package:voto_tracker/domain/scrutiny_engine.dart';
 import 'package:voto_tracker/l10n/app_localizations.dart';
 import 'package:voto_tracker/l10n/export_format.dart';
 import 'package:voto_tracker/l10n/l10n_ext.dart';
-import 'package:voto_tracker/models/settings.dart';
 import 'package:voto_tracker/services/results_snapshot.dart';
 import 'package:voto_tracker/theme/candidate_palette.dart';
 import 'package:voto_tracker/utils/app_constants.dart';
@@ -120,9 +119,7 @@ class SocialResultsCard extends StatelessWidget {
               const SizedBox(width: AppSpacing.s),
               Flexible(
                 child: Text(
-                  s.rule == VictoryRule.plurality
-                      ? l10n.rulePlurality
-                      : l10n.ruleAbsoluteMajority,
+                  localizedRuleLabel(l10n, s.rule, s.majorityBase),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   textAlign: TextAlign.right,
@@ -217,10 +214,16 @@ class _Outcome extends StatelessWidget {
             ),
             if (winner)
               Text(
-                l10n.exportVotesPercent(
-                  '${leader.votes}',
-                  format.percent(leader.percent),
-                ),
+                s.onValidVotes
+                    ? l10n.exportVotesValidPercent(
+                        '${leader.votes}',
+                        '${s.validVotes}',
+                        format.percent(s.leaderPercentOnBase(leader)),
+                      )
+                    : l10n.exportVotesPercent(
+                        '${leader.votes}',
+                        format.percent(leader.percent),
+                      ),
                 style: tt.titleMedium?.copyWith(color: fg),
               ),
           ],

@@ -257,5 +257,11 @@
   "closeEarlyBody": "Hai contato {counted} schede su {expected} attese. Lo scrutinio si chiude con quelle contate e l'esito diventa definitivo.",
   "@closeEarlyBody": {"placeholders": {"counted": {"type": "int"}, "expected": {"type": "int"}}},
   "closeEarlyQuorumWarning": "Con queste schede il quorum non è raggiunto.",
-  "closeEarlyConfirm": "Chiudi"
+  "closeEarlyConfirm": "Chiudi",
+  "ruleAbsoluteMajorityValid": "Maggioranza assoluta dei voti validi",
+  "pdfWinnerDetailValid": "{votes} su {valid} voti validi ({percent})",
+  "@pdfWinnerDetailValid": {"placeholders": {"votes": {"type": "String"}, "valid": {"type": "String"}, "percent": {"type": "String"}}},
+  "exportVotesValidPercent": "{votes} su {valid} voti validi · {percent}",
+  "@exportVotesValidPercent": {"placeholders": {"votes": {"type": "String"}, "valid": {"type": "String"}, "percent": {"type": "String"}}},
+  "runoffUndecided": "Da decidere chi va al ballottaggio"
 }

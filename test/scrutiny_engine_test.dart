@@ -188,6 +188,14 @@ void main() {
       expect(eval([4, 3, 2, 1], 10, rule: abs).runoff, [0, 1]);
       // Ordine a schermo diverso dalla classifica.
       expect(eval([2, 4, 1, 3], 10, rule: abs).runoff, [1, 3]);
+      // A scrutinio aperto, ballottaggio già certo: i nomi solo se il terzo
+      // non può più raggiungere il secondo.
+      final sure = eval([40, 35, 20], 100, rule: abs);
+      expect(sure.status, WinnerStatus.noMajority);
+      expect(sure.runoff, [0, 1]);
+      final open = eval([40, 25, 24], 95, rule: abs);
+      expect(open.status, WinnerStatus.noMajority);
+      expect(open.runoff, isNull);
       // A scrutinio aperto ancora non si sa.
       expect(eval([3, 3, 3], 10, rule: abs).runoff, isNull);
       expect(eval([7, 3], 10, rule: abs).runoff, isNull);

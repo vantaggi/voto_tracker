@@ -789,4 +789,21 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get closeEarlyConfirm => 'Chiudi';
+
+  @override
+  String get ruleAbsoluteMajorityValid =>
+      'Maggioranza assoluta dei voti validi';
+
+  @override
+  String pdfWinnerDetailValid(String votes, String valid, String percent) {
+    return '$votes su $valid voti validi ($percent)';
+  }
+
+  @override
+  String exportVotesValidPercent(String votes, String valid, String percent) {
+    return '$votes su $valid voti validi · $percent';
+  }
+
+  @override
+  String get runoffUndecided => 'Da decidere chi va al ballottaggio';
 }

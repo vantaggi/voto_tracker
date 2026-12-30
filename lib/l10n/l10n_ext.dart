@@ -3,6 +3,7 @@ import 'package:intl/intl.dart' show NumberFormat;
 import 'package:voto_tracker/l10n/app_localizations.dart';
 import 'package:voto_tracker/models/candidate.dart';
 import 'package:voto_tracker/models/scrutiny.dart';
+import 'package:voto_tracker/models/settings.dart';
 import 'package:voto_tracker/providers/scrutiny_provider.dart';
 
 /// Scorciatoia per accedere alle stringhe localizzate: `context.l10n.save`.
@@ -81,4 +82,16 @@ String formatOneDecimal(BuildContext context, double value) {
     locale: locale,
     decimalDigits: 1,
   ).format(value);
+}
+
+/// Nome della regola di vittoria, con la base se sono i voti validi.
+String localizedRuleLabel(
+  AppLocalizations l10n,
+  VictoryRule rule,
+  MajorityBase base,
+) {
+  if (rule == VictoryRule.plurality) return l10n.rulePlurality;
+  return base == MajorityBase.validVotes
+      ? l10n.ruleAbsoluteMajorityValid
+      : l10n.ruleAbsoluteMajority;
 }

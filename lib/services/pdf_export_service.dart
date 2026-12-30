@@ -8,7 +8,6 @@ import 'package:voto_tracker/domain/scrutiny_engine.dart';
 import 'package:voto_tracker/l10n/app_localizations.dart';
 import 'package:voto_tracker/l10n/export_format.dart';
 import 'package:voto_tracker/l10n/l10n_ext.dart';
-import 'package:voto_tracker/models/settings.dart';
 import 'package:voto_tracker/services/pdf_palette.dart';
 import 'package:voto_tracker/services/results_snapshot.dart';
 
@@ -150,9 +149,7 @@ class PdfExportService {
     pw.Text(
       [
         f.dateTime(s.at),
-        s.rule == VictoryRule.plurality
-            ? l10n.rulePlurality
-            : l10n.ruleAbsoluteMajority,
+        localizedRuleLabel(l10n, s.rule, s.majorityBase),
         l10n.pdfExpectedVoters('${s.totalVoters}'),
       ].join(' · '),
       style: pw.TextStyle(fontSize: 10, color: p.textVariant),
@@ -199,11 +196,17 @@ class PdfExportService {
           ),
           pw.Spacer(),
           pw.Text(
-            l10n.pdfWinnerDetail(
-              '${leader.votes}',
-              '${s.counted}',
-              f.percent(leader.percent),
-            ),
+            s.onValidVotes
+                ? l10n.pdfWinnerDetailValid(
+                    '${leader.votes}',
+                    '${s.validVotes}',
+                    f.percent(s.leaderPercentOnBase(leader)),
+                  )
+                : l10n.pdfWinnerDetail(
+                    '${leader.votes}',
+                    '${s.counted}',
+                    f.percent(leader.percent),
+                  ),
             style: pw.TextStyle(fontSize: 11, color: fg),
           ),
         ],

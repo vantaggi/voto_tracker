@@ -569,6 +569,13 @@ class ScrutinyProvider extends ChangeNotifier {
 
   /// Azzera i voti (D2): nomi, colori e percentuali precedenti restano.
   void reset() {
+    // Dopo "Chiudi scrutinio" si torna alle schede previste (WIN-005).
+    final before = _settings.expectedBeforeClose;
+    if (before != null) {
+      _settings
+        ..updateTotalVoters(before)
+        ..expectedBeforeClose = null;
+    }
     _voteLog.clear();
     _redoStack.clear();
     _recalculateState();
@@ -705,7 +712,9 @@ class ScrutinyProvider extends ChangeNotifier {
   /// (WIN-005): le schede attese diventano quelle contate.
   void closeEarly() {
     if (!canCloseEarly) return;
-    _settings.updateTotalVoters(_totalVotesAssigned);
+    _settings
+      ..expectedBeforeClose ??= _settings.totalVoters
+      ..updateTotalVoters(_totalVotesAssigned);
     _calculateResults();
     _scheduleSave();
     notifyListeners();

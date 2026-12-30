@@ -173,6 +173,10 @@ void main() {
       expect(p.remainingVotes, 0);
       expect(p.winnerStatus, WinnerStatus.elected);
       expect(p.canCloseEarly, isFalse);
+      // Azzera rimette le schede previste prima della chiusura.
+      p.reset();
+      expect(p.settings.totalVoters, 10);
+      expect(p.settings.expectedBeforeClose, isNull);
     });
 
     test('WIN-005: avvisa se chiudendo il quorum non regge', () async {

@@ -76,6 +76,7 @@ class DataExportService {
     'status': s.status.name,
     'winner': s.winnerName,
     'rule': s.rule.name,
+    'majorityBase': s.majorityBase.name,
     'expectedBallots': s.totalVoters,
     'counted': s.counted,
     'remaining': s.remaining < 0 ? 0 : s.remaining,

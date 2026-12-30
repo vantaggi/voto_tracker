@@ -49,9 +49,10 @@ class ScrutinyOutcome {
   /// incolmabile sul secondo. `null` se non ci sono candidati reali.
   final int? votesToWin;
 
-  /// A scrutinio chiuso con esito [WinnerStatus.noMajority]: indici dei due
-  /// candidati che vanno al ballottaggio. Lista vuota se c'è parità per il
-  /// secondo posto (decide il regolamento); `null` negli altri casi.
+  /// Con esito [WinnerStatus.noMajority]: indici dei due candidati che vanno
+  /// al ballottaggio. Lista vuota a scrutinio chiuso con parità per il
+  /// secondo posto (decide il regolamento); `null` se a scrutinio aperto non
+  /// è ancora certo chi ci va, e negli altri esiti.
   final List<int>? runoff;
 }
 
@@ -196,8 +197,14 @@ class ScrutinyEngine {
               runoff = clearSecond ? [valid[0], valid[1]] : const [];
             }
           } else if (!possible) {
-            // Nessuno può più arrivare alla maggioranza.
+            // Nessuno può più arrivare alla maggioranza. I due del
+            // ballottaggio si dicono solo se il terzo non può più
+            // raggiungere il secondo, anche con tutte le schede mancanti.
             status = WinnerStatus.noMajority;
+            final third = valid.length >= 3 ? votes[valid[2]] : 0;
+            if (valid.length >= 2 && votes[valid[1]] > third + r) {
+              runoff = [valid[0], valid[1]];
+            }
           }
       }
 

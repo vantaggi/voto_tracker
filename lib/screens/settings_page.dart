@@ -103,6 +103,10 @@ class _SettingsPageState extends State<SettingsPage> {
     quorumPercent: _quorumOn
         ? int.tryParse(_quorumController.text)?.clamp(1, 100)
         : null,
+    // "Azzera" rimette le schede previste solo se il numero non è cambiato.
+    expectedBeforeClose: (voters ?? _voters) == _initial.totalVoters
+        ? _initial.expectedBeforeClose
+        : null,
   );
 
   void _save() {
