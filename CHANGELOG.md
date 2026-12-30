@@ -13,6 +13,8 @@ Le sezioni sono generate dai commit convenzionali (vedi
 
 ## [Unreleased]
 
+## [2.2.0] - 2026-12-30 (test chiuso sul Play Store, codice 8)
+
 ### 🧪 Regola sui test (DOC-007)
 - Le modifiche piccole si provano una volta, solo con i test della parte toccata;
   la suite intera gira per le modifiche grosse o che toccano tutta l'app, prima
@@ -68,7 +70,7 @@ Le sezioni sono generate dai commit convenzionali (vedi
   simulato che avanza da solo, da aprire in Chrome e trasmettere alla TV.
   Spec in `specs/chromecast.md`. Nessun cambio alla build Android.
 
-## [2.1.0] - da pubblicare (prima uscita sul Play Store)
+## [2.1.0] - 2026-12-29 (test interno e chiuso sul Play Store, codice 7)
 
 ### 🏪 Play Store
 - **Prima versione per il Play Store**, gratuita, senza pubblicità né acquisti.

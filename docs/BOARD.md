@@ -4,9 +4,9 @@ Source of Truth per task, idee e avanzamento. Leggibile da umani e IA.
 Se un'informazione può stare qui, **non creare un nuovo `.md`**: il BOARD è
 l'unico posto dove vive lo stato dei task.
 
-## 🚀 Stato Corrente: v2.1.0 (prima pubblicazione sul Play Store)
+## 🚀 Stato Corrente: v2.2.0 (prima pubblicazione sul Play Store)
 
-**Versione:** `2.1.0+7`, gratuita e senza premium (decisione del 24/12) · **Scadenza:** Google chiude l'account sviluppatore il 20/2/2027 se non pubblica nulla · **Ultimo aggiornamento:** 2026-12-24
+**Versione:** `2.2.0+8` (2.1.0+7 già caricata in test interno e chiuso), gratuita e senza premium (decisione del 24/12) · **Scadenza:** Google chiude l'account sviluppatore il 20/2/2027 se non pubblica nulla · **Ultimo aggiornamento:** 2026-12-30
 
 L'app è funzionante e pubblicabile. Backlog Wave 1/1.1/2 completato: kit
 documentale, audit & bugfix, test, redo, performance e i18n IT/EN.
@@ -129,7 +129,7 @@ tutto") il 12/11.
 | BUG-021 | **Schede attese sotto le contate** | ✅ Fatto | 🟡 Media | 🟢 Basso | - | Le impostazioni accettavano 10 schede con 13 già contate (rimanenti negativi). Il minimo ora è il contato, con avviso nel campo |
 | BUG-022 | **Esporta/importa candidati: bianche e nulle diventavano candidati** | ✅ Fatto | 🟡 Media | 🟢 Basso | - | L'export perdeva il tipo; file vuoti o rotti fallivano in silenzio. Ora tipo salvato, vecchi file riconosciuti dal nome, messaggio d'errore, 2-8 candidati |
 | BUG-023 | **Nomi a capo e "/ 300 sche…"** | ✅ Fatto | 🟡 Media | 🟢 Basso | - | Il nome aveva ~84 dp: "Giulia / Rossi". Righe più strette (pallino 32, margini 12, + 56): a 360 dp nome e cognome stanno su una riga. Il totale del riepilogo si rimpicciolisce invece di troncarsi |
-| REL-001 | **Prima pubblicazione 2.1.0 sul Play Store** | 🏗️ In corso | 🔴 Alta | 🟡 Medio | - | Piano "Voto Tracker — Release sul Play Store e premium" (24/12). Fatti: versione 2.1.0+7 (target API 36 da Flutter 3.50), scheda store e risposte per la Console, privacy policy riscritta, screenshot e feature graphic in `store/`, marchio Mad Town Apps in fondo alle Impostazioni (nome sviluppatore in Console: Mad Town Apps). 29/12: test interno pubblicato (2.1.0, codice 7), scheda store e questionari salvati in Console; `PLAY_STORE_LISTING.md` allineato a quanto salvato (descrizione breve di 78 caratteri). Restano: test chiuso 12 tester × 14 giorni, revisione, produzione |
+| REL-001 | **Prima pubblicazione 2.1.0 sul Play Store** | 🏗️ In corso | 🔴 Alta | 🟡 Medio | - | Piano "Voto Tracker — Release sul Play Store e premium" (24/12). Fatti: versione 2.1.0+7 (target API 36 da Flutter 3.50), scheda store e risposte per la Console, privacy policy riscritta, screenshot e feature graphic in `store/`, marchio Mad Town Apps in fondo alle Impostazioni (nome sviluppatore in Console: Mad Town Apps). 29/12: test interno pubblicato (2.1.0, codice 7), scheda store e questionari salvati in Console; `PLAY_STORE_LISTING.md` allineato a quanto salvato (descrizione breve di 78 caratteri). 29/12: test chiuso Alpha inviato in revisione (Italia, elenco condiviso "Tester Mad Town", 14 indirizzi dal 30/12). 30/12: 2.2.0+8 per il test chiuso. Restano: approvazione, 12 tester × 14 giorni, produzione |
 | FEAT-012 | **Premium 0,99 € per un mese (PDF, CSV, JSON)** | 📅 Pianificato | 🟡 Media | 🟡 Medio | - | Rimandato il 24/12: prima uscita gratis, si valuta dopo i download e il commercialista. Progetto nel piano (prepagato 1 mese, Play Billing 8+) |
 | FEAT-013 | **Grafici in diretta su Chromecast (premium)** | ⏸️ Sospeso | 🟡 Media | 🟠 Alto | - | Sospeso il 25/12: Cioti non paga la registrazione Cast (5 $), senza la quale il Chromecast non apre la nostra pagina. Su master: CastView + pagina TV con demo (GitHub Pages). App di prova non compilata sul branch `claude/cast-prova-c0`. Per riprendere: registrazione, ID del receiver, compilare l'APK di debug. Spec: `specs/chromecast.md` |
 | BUG-024 | **+ disabilitato che sembra rotto** | ✅ Fatto | 🟡 Media | 🟢 Basso | - | A scrutinio completo il blocco grigio pieno sembrava un errore (e nel tema scuro un tasto attivo). Ora contorno vuoto, stessa forma e posto; scelto fra 4 varianti con difesa/accusa |
