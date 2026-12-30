@@ -125,6 +125,8 @@ void main() {
     await tester.tap(find.text('Annulla Bianchi'));
     await tester.pumpAndSettle();
     expect(p.totalVotesAssigned, 0);
+    // Ripeti dice cosa ripete (UI Constitution, UndoBar).
+    expect(find.byTooltip('Ripeti Bianchi'), findsOneWidget);
     await tester.tap(find.byIcon(Icons.redo));
     await tester.pumpAndSettle();
     expect(p.candidates[1].votes, 1);

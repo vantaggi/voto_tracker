@@ -33,6 +33,9 @@ class ScrutinyProvider extends ChangeNotifier {
   /// Candidato dell'ultimo voto annullabile (per "Annulla Rossi"), o null.
   int? get lastVotedIndex => _voteLog.isEmpty ? null : _voteLog.last;
 
+  /// Candidato del voto che Ripeti rimetterebbe, per dire cosa ripete.
+  int? get nextRedoIndex => _redoStack.isEmpty ? null : _redoStack.last;
+
   // Calculated values - RESTORED
   int _totalVotesAssigned = 0;
   int _remainingVotes = 0;

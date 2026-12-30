@@ -27,6 +27,7 @@ class UndoBar extends StatelessWidget {
     final l10n = context.l10n;
     final cs = Theme.of(context).colorScheme;
     final last = provider.lastVotedIndex;
+    final redo = provider.nextRedoIndex;
     final label = last == null
         ? l10n.cancel
         : l10n.undoLastVote(
@@ -67,7 +68,15 @@ class UndoBar extends StatelessWidget {
                     ),
                   ),
                   IconButton(
-                    tooltip: l10n.redoTooltip,
+                    // Ripeti dice cosa ripete, come Annulla (UndoBar).
+                    tooltip: redo == null || redo >= provider.candidates.length
+                        ? l10n.redoTooltip
+                        : l10n.redoLastVote(
+                            localizedCandidateName(
+                              l10n,
+                              provider.candidates[redo],
+                            ),
+                          ),
                     onPressed: provider.canRedo ? provider.redo : null,
                     icon: const Icon(Icons.redo),
                   ),

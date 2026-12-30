@@ -16,10 +16,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get settingsTooltip => 'Impostazioni';
 
   @override
-  String get exportShareTooltip => 'Esporta / Condividi';
+  String get exportShareTooltip => 'Esporta o condividi';
 
   @override
-  String get projectorMode => 'Modalità Proiettore';
+  String get projectorMode => 'Modalità proiettore';
 
   @override
   String get shareImageTitle => 'Immagine';
@@ -99,10 +99,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get undoTooltip => 'Annulla ultima azione';
 
   @override
-  String get redoTooltip => 'Ripristina azione';
+  String get redoTooltip => 'Ripeti ultima azione';
 
   @override
-  String get participantsCount => 'Numero Candidati';
+  String get participantsCount => 'Numero candidati';
 
   @override
   String get configLoaded => 'Configurazione caricata con successo';
@@ -384,6 +384,11 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get chartsSubtitle => 'Andamento e confronto';
+
+  @override
+  String redoLastVote(String name) {
+    return 'Ripeti $name';
+  }
 
   @override
   String undoLastVote(String name) {
