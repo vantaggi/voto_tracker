@@ -33,6 +33,8 @@ Le sezioni sono generate dai commit convenzionali (vedi
   scrutinio" torna alle schede previste; un ballottaggio già certo a scrutinio
   aperto mostra i nomi solo se sono certi, altrimenti "Da decidere chi va al
   ballottaggio".
+- PDF, immagine da condividere e TV dicono chi va al ballottaggio, con la
+  stessa regola della Home (WIN-007).
 
 ### 🐛 Correzioni (verifica con la UI Constitution, UI-013)
 - **PDF anche senza rete.** I caratteri Roboto erano scaricati da internet, ma la

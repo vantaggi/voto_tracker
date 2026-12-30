@@ -141,6 +141,7 @@ tutto") il 12/11.
 | DOC-007 | **Regola sui test più leggera** | ✅ Fatto | 🟢 Bassa | 🟢 Basso | - | Modifiche piccole: solo i test della parte toccata, una volta. Suite intera per modifiche grosse o comuni, prima di una release e una volta a settimana. Test lunghi in background |
 | WIN-005 | **Chiudi scrutinio** con meno schede delle attese | ✅ Fatto | 🟡 Media | 🟢 Basso | - | Menu ⋮; le attese diventano le contate, la conferma avvisa se il quorum non regge più. "Azzera" rimette le schede previste prima della chiusura |
 | WIN-006 | **Correzioni dalle prove sull'emulatore** | ✅ Fatto | 🟡 Media | 🟢 Basso | - | PDF e immagine con voti validi: "5 su 9 voti validi (55,6%)" e regola "Maggioranza assoluta dei voti validi" (anche `majorityBase` nel JSON); Azzera dopo Chiudi; ballottaggio a scrutinio aperto con i nomi se certi, altrimenti "Da decidere chi va al ballottaggio" |
+| WIN-007 | **Nomi del ballottaggio in PDF, immagine e TV** | ✅ Fatto | 🟡 Media | 🟢 Basso | - | Stessa regola della Home: i due nomi se certi, "Parità per il secondo posto" o "Da decidere chi va al ballottaggio" |
 
 P1 e P2 fatti: PR #3 unita il 2026-11-12. P12 saltato: non ci sono ancora dati
 veri da migrare. Restano P13 (giro sul telefono) e P14 (release 2.0.0: versione

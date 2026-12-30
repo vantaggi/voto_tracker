@@ -232,6 +232,8 @@ class PdfExportService {
               color: fg,
             ),
           ),
+          if (s.runoffDetail(l10n) case final runoff?)
+            pw.Text(runoff, style: pw.TextStyle(fontSize: 11, color: fg)),
         ],
       );
     } else {

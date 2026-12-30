@@ -12,6 +12,7 @@ import 'package:voto_tracker/models/candidate.dart';
 import 'package:voto_tracker/models/scrutiny.dart';
 import 'package:voto_tracker/models/settings.dart';
 import 'package:voto_tracker/services/archive_transfer_service.dart';
+import 'package:voto_tracker/services/cast_view.dart';
 import 'package:voto_tracker/services/data_export_service.dart';
 import 'package:voto_tracker/services/pdf_export_service.dart';
 import 'package:voto_tracker/services/results_snapshot.dart';
@@ -126,6 +127,49 @@ void main() {
       final s = snap(votes: const [5, 4], blank: 1, spoiled: 0, voters: 10);
       expect(s.onValidVotes, isFalse);
       expect(fit.percent(s.leaderPercentOnBase(s.leader!)), '50,0%');
+    });
+  });
+
+  group('WIN-007 ballottaggio negli export', () {
+    const abs = VictoryRule.absoluteMajority;
+    test('nomi certi, da decidere, nessun ballottaggio', () {
+      final closed = snap(
+        votes: const [4, 4, 2],
+        blank: 0,
+        spoiled: 0,
+        voters: 10,
+        rule: abs,
+        status: WinnerStatus.noMajority,
+      );
+      expect(closed.runoff, ['Rossi', 'Bianchi']);
+      expect(closed.runoffDetail(it), 'Rossi e Bianchi');
+      final open = snap(
+        votes: const [4, 3, 3],
+        blank: 0,
+        spoiled: 0,
+        voters: 11,
+        rule: abs,
+        status: WinnerStatus.noMajority,
+      );
+      expect(open.runoff, isNull);
+      expect(open.runoffDetail(it), 'Da decidere chi va al ballottaggio');
+      expect(snap().runoffDetail(it), isNull);
+    });
+
+    test('TV con i nomi', () {
+      final s = snap(
+        votes: const [4, 4, 2],
+        blank: 0,
+        spoiled: 0,
+        voters: 10,
+        rule: abs,
+        status: WinnerStatus.noMajority,
+      );
+      final tv = CastView.fromSnapshot(s, it, fit, scrutinyId: 'abc', seq: 1);
+      expect(tv.json['outcome'], {
+        'k': 'end',
+        't': 'Ballottaggio: Rossi e Bianchi',
+      });
     });
   });
 
@@ -309,6 +353,22 @@ void main() {
         const Size(540, 675),
       );
     }
+
+    testWidgets('WIN-007: ballottaggio con i nomi', (tester) async {
+      await pumpCard(
+        tester,
+        snap(
+          votes: const [4, 4, 2],
+          blank: 0,
+          spoiled: 0,
+          voters: 10,
+          rule: VictoryRule.absoluteMajority,
+          status: WinnerStatus.noMajority,
+        ),
+      );
+      expect(find.text('Ballottaggio'), findsOneWidget);
+      expect(find.text('Rossi e Bianchi'), findsOneWidget);
+    });
 
     testWidgets('in corso: in testa e righe con le barre', (tester) async {
       await pumpCard(tester, snap());

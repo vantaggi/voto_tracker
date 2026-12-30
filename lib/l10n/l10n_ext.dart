@@ -95,3 +95,19 @@ String localizedRuleLabel(
       ? l10n.ruleAbsoluteMajorityValid
       : l10n.ruleAbsoluteMajority;
 }
+
+/// Chi va al ballottaggio (WIN-004/007): i due nomi se sono certi, "Parità per
+/// il secondo posto" a scrutinio chiuso, "Da decidere" se non è ancora certo.
+/// `null` se l'esito non è un ballottaggio.
+String? localizedRunoffDetail(
+  AppLocalizations l10n,
+  WinnerStatus status,
+  List<String>? runoff, {
+  required int remaining,
+}) {
+  if (status != WinnerStatus.noMajority) return null;
+  if (runoff == null) return remaining > 0 ? l10n.runoffUndecided : null;
+  return runoff.length == 2
+      ? l10n.runoffBetween(runoff[0], runoff[1])
+      : l10n.runoffTieForSecond;
+}

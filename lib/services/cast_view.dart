@@ -100,8 +100,11 @@ class CastView {
           'k': 'math',
           't': '${l.winnerMathematical}: ${s.winnerName ?? ''}',
         };
-      case WinnerStatus.tie:
       case WinnerStatus.noMajority:
+        final runoff = s.runoffDetail(l);
+        final head = localizedOutcomeHeadline(l, s.status, s.winnerName);
+        return {'k': 'end', 't': runoff == null ? head : '$head: $runoff'};
+      case WinnerStatus.tie:
       case WinnerStatus.noQuorum:
         return {
           'k': 'end',

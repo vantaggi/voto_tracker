@@ -212,6 +212,13 @@ class _Outcome extends StatelessWidget {
                 fontWeight: FontWeight.bold,
               ),
             ),
+            if (!winner && s.runoffDetail(l10n) != null)
+              Text(
+                s.runoffDetail(l10n)!,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: tt.titleMedium?.copyWith(color: fg),
+              ),
             if (winner)
               Text(
                 s.onValidVotes
