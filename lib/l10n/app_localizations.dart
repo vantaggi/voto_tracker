@@ -1389,6 +1389,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Close'**
   String get closeEarlyConfirm;
+
+  /// No description provided for @ruleAbsoluteMajorityValid.
+  ///
+  /// In en, this message translates to:
+  /// **'Absolute majority of valid votes'**
+  String get ruleAbsoluteMajorityValid;
+
+  /// No description provided for @pdfWinnerDetailValid.
+  ///
+  /// In en, this message translates to:
+  /// **'{votes} of {valid} valid votes ({percent})'**
+  String pdfWinnerDetailValid(String votes, String valid, String percent);
+
+  /// No description provided for @exportVotesValidPercent.
+  ///
+  /// In en, this message translates to:
+  /// **'{votes} of {valid} valid votes · {percent}'**
+  String exportVotesValidPercent(String votes, String valid, String percent);
+
+  /// No description provided for @runoffUndecided.
+  ///
+  /// In en, this message translates to:
+  /// **'Runoff candidates not decided yet'**
+  String get runoffUndecided;
 }
 
 class _AppLocalizationsDelegate

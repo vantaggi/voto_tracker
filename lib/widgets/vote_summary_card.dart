@@ -197,10 +197,15 @@ class _CountingSummary extends StatelessWidget {
   /// Riga piccola sotto l'esito: chi va al ballottaggio (WIN-004), se si sa.
   String _outcomeDetail(AppLocalizations l10n) {
     final runoff = provider.runoffNames;
-    if (provider.winnerStatus == WinnerStatus.noMajority && runoff != null) {
-      return runoff.length == 2
-          ? l10n.runoffBetween(runoff[0], runoff[1])
-          : l10n.runoffTieForSecond;
+    if (provider.winnerStatus == WinnerStatus.noMajority) {
+      if (runoff == null) {
+        // Ballottaggio certo a scrutinio aperto, ma non ancora chi ci va.
+        if (provider.remainingVotes > 0) return l10n.runoffUndecided;
+      } else {
+        return runoff.length == 2
+            ? l10n.runoffBetween(runoff[0], runoff[1])
+            : l10n.runoffTieForSecond;
+      }
     }
     return localizedWinnerLabel(l10n, provider.winnerStatus) ?? '';
   }

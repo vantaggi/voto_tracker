@@ -28,6 +28,11 @@ Le sezioni sono generate dai commit convenzionali (vedi
 - **Chiudi scrutinio** nel menu ⋮ quando vota meno gente del previsto; avvisa
   se il quorum non è più raggiunto.
 - Un candidato unico senza voti non risulta più "Eletto" (caso latente).
+- Prove sull'emulatore (WIN-006): con i voti validi PDF e immagine scrivono
+  "5 su 9 voti validi (55,6%)" e il nome della regola; "Azzera" dopo "Chiudi
+  scrutinio" torna alle schede previste; un ballottaggio già certo a scrutinio
+  aperto mostra i nomi solo se sono certi, altrimenti "Da decidere chi va al
+  ballottaggio".
 
 ### 🐛 Correzioni (verifica con la UI Constitution, UI-013)
 - **PDF anche senza rete.** I caratteri Roboto erano scaricati da internet, ma la

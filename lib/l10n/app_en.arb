@@ -343,5 +343,11 @@
   "closeEarlyBody": "You counted {counted} of {expected} expected ballots. The count closes with the ballots counted and the result becomes final.",
   "@closeEarlyBody": {"placeholders": {"counted": {"type": "int"}, "expected": {"type": "int"}}},
   "closeEarlyQuorumWarning": "With these ballots the quorum is not reached.",
-  "closeEarlyConfirm": "Close"
+  "closeEarlyConfirm": "Close",
+  "ruleAbsoluteMajorityValid": "Absolute majority of valid votes",
+  "pdfWinnerDetailValid": "{votes} of {valid} valid votes ({percent})",
+  "@pdfWinnerDetailValid": {"placeholders": {"votes": {"type": "String"}, "valid": {"type": "String"}, "percent": {"type": "String"}}},
+  "exportVotesValidPercent": "{votes} of {valid} valid votes · {percent}",
+  "@exportVotesValidPercent": {"placeholders": {"votes": {"type": "String"}, "valid": {"type": "String"}, "percent": {"type": "String"}}},
+  "runoffUndecided": "Runoff candidates not decided yet"
 }

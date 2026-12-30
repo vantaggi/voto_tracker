@@ -31,6 +31,7 @@ class Settings {
     this.majorityBase = MajorityBase.allBallots,
     this.eligibleVoters,
     this.quorumPercent,
+    this.expectedBeforeClose,
   }) : _totalVoters = math.max(1, totalVoters),
        _participantsCount = math.max(
          AppStrings.minParticipants,
@@ -48,6 +49,10 @@ class Settings {
 
   /// Quorum di affluenza in percentuale degli aventi diritto (null = nessuno).
   int? quorumPercent;
+
+  /// Schede attese prima di "Chiudi scrutinio" (WIN-005): "Azzera" le
+  /// rimette. `null` se lo scrutinio non è stato chiuso in anticipo.
+  int? expectedBeforeClose;
 
   /// Quorum attivo solo se sono impostati sia gli aventi diritto sia la soglia.
   bool get hasQuorum =>
@@ -79,6 +84,7 @@ class Settings {
     'majorityBase': majorityBase.name,
     'eligibleVoters': eligibleVoters,
     'quorumPercent': quorumPercent,
+    'expectedBeforeClose': expectedBeforeClose,
   };
 
   factory Settings.fromJson(Map<String, dynamic> json) {
@@ -97,6 +103,7 @@ class Settings {
       ),
       eligibleVoters: (json['eligibleVoters'] as num?)?.toInt(),
       quorumPercent: (json['quorumPercent'] as num?)?.toInt(),
+      expectedBeforeClose: (json['expectedBeforeClose'] as num?)?.toInt(),
     );
   }
 }

@@ -34,6 +34,8 @@ ResultsSnapshot snap({
   WinnerStatus status = WinnerStatus.none,
   String? winner,
   AppLocalizations? l10n,
+  VictoryRule rule = VictoryRule.plurality,
+  MajorityBase base = MajorityBase.allBallots,
 }) {
   final n = names ?? ['Rossi', 'Bianchi', 'Verdi, Neri', '=SOMMA(A1)'];
   final candidates = [
@@ -64,6 +66,8 @@ ResultsSnapshot snap({
   final settings = Settings(
     totalVoters: voters,
     participantsCount: votes.length,
+    victoryRule: rule,
+    majorityBase: base,
   );
   return ResultsSnapshot.of(
     title: 'Consiglio di classe 3B',
@@ -93,6 +97,36 @@ void main() {
   setUpAll(() async {
     fit = await ExportFormat.load('it');
     fen = await ExportFormat.load('en');
+  });
+
+  group('WIN-001 base dei voti validi negli export', () {
+    test('percentuale del vincitore sui voti validi, non sulle schede', () {
+      // 5 A, 4 B, 1 bianca, 0 nulle: 5 su 9 voti validi.
+      final s = snap(
+        votes: const [5, 4],
+        blank: 1,
+        spoiled: 0,
+        voters: 10,
+        rule: VictoryRule.absoluteMajority,
+        base: MajorityBase.validVotes,
+        status: WinnerStatus.elected,
+        winner: 'Rossi',
+      );
+      expect(s.onValidVotes, isTrue);
+      expect(s.validVotes, 9);
+      expect(fit.percent(s.leaderPercentOnBase(s.leader!)), '55,6%');
+      expect(
+        it.pdfWinnerDetailValid('5', '9', '55,6%'),
+        '5 su 9 voti validi (55,6%)',
+      );
+      expect(DataExportService.results(s)['majorityBase'], 'validVotes');
+    });
+
+    test('con tutte le schede resta la percentuale sulle schede', () {
+      final s = snap(votes: const [5, 4], blank: 1, spoiled: 0, voters: 10);
+      expect(s.onValidVotes, isFalse);
+      expect(fit.percent(s.leaderPercentOnBase(s.leader!)), '50,0%');
+    });
   });
 
   group('C1 formattazione', () {
