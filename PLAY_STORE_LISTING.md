@@ -46,6 +46,14 @@ Tutte le funzioni sono gratuite: niente pubblicità, niente acquisti in-app.
 **Privacy totale**
 Voto Tracker funziona offline. I dati restano sul tuo dispositivo: nessun account, nessun cloud.
 
+## Novità della versione 2.2.0 (Max 500 caratteri)
+
+• Maggioranza assoluta anche sui soli voti validi, senza bianche e nulle
+• Ballottaggio con i nomi di chi ci va, anche in PDF, immagine e TV
+• Chiudi scrutinio quando vota meno gente del previsto
+• PDF anche senza rete
+• Lettura schede: avvisa se un tocco troppo ravvicinato non è contato
+
 ## Novità della versione 2.1.0 (Max 500 caratteri)
 
 Prima versione sul Play Store:
@@ -71,7 +79,7 @@ elezioni, scrutinio, voti, rappresentante di classe, rappresentante di lista, co
 
 ## Note per la Pubblicazione
 
-1. La versione è in `pubspec.yaml` (`2.1.0+7`: il numero dopo `+` è il `versionCode`, deve crescere a ogni caricamento). Build: `flutter build appbundle --release` con `android/key.properties`.
+1. La versione è in `pubspec.yaml` (`2.2.0+8`: il numero dopo `+` è il `versionCode`, deve crescere a ogni caricamento). Build: `flutter build appbundle --release` con `android/key.properties`.
 2. La chiave di upload esiste già: vedi "Chiave di firma" qui sotto. Non generarne un'altra.
 3. Compilare i questionari della Console con le risposte della sezione "Risposte per la Console" qui sotto.
 4. Alla prima pubblicazione scegliere la **firma dell'app gestita da Google** (Play App Signing): se la chiave di upload si perde, si chiede a Google di sostituirla.
