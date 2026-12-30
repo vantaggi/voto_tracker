@@ -21,10 +21,13 @@ void main() {
   // Edge-to-edge (obbligatorio da Android 15): l'app disegna sotto le barre di
   // sistema, che restano trasparenti; gli inset li gestiscono AppBar e SafeArea.
   SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
-  // Licenza del carattere Bitter nella pagina delle licenze (UI-012).
+  // Licenze dei caratteri nella pagina delle licenze: Bitter (UI-012) e
+  // Roboto, usato nel PDF.
   LicenseRegistry.addLicense(() async* {
     final text = await rootBundle.loadString('assets/fonts/OFL-Bitter.txt');
     yield LicenseEntryWithLineBreaks(const ['Bitter'], text);
+    final roboto = await rootBundle.loadString('assets/fonts/OFL-Roboto.txt');
+    yield LicenseEntryWithLineBreaks(const ['Roboto'], roboto);
   });
   runApp(const VotoTrackerApp());
 }
