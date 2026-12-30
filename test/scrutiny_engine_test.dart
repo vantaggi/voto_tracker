@@ -12,12 +12,14 @@ ScrutinyOutcome eval(
   int total, {
   List<CandidateType>? types,
   VictoryRule rule = VictoryRule.plurality,
+  MajorityBase base = MajorityBase.allBallots,
   bool quorum = true,
 }) => ScrutinyEngine.evaluate(
   types: types ?? List.filled(votes.length, n),
   votes: votes,
   totalVoters: total,
   rule: rule,
+  majorityBase: base,
   quorumReached: quorum,
 );
 
@@ -150,6 +152,117 @@ void main() {
 
     test('pareggio a scrutinio chiuso', () {
       expect(eval([5, 5], 10, rule: abs).status, WinnerStatus.tie);
+    });
+  });
+
+  group('casi di vittoria (WIN-001..004)', () {
+    const abs = VictoryRule.absoluteMajority;
+    const validBase = MajorityBase.validVotes;
+
+    test('WIN-002: candidato unico senza voti non è eletto', () {
+      final o = eval([0, 10], 10, types: [n, b]);
+      expect(o.status, isNot(WinnerStatus.elected));
+      expect(o.winnerIndex, isNull);
+      expect(eval([3, 7], 10, types: [n, b]).status, WinnerStatus.elected);
+    });
+
+    test('WIN-003: 40-40-20 senza maggioranza va al ballottaggio', () {
+      final o = eval([40, 40, 20], 100, rule: abs);
+      expect(o.status, WinnerStatus.noMajority);
+      expect(o.runoff, [0, 1]);
+    });
+
+    test('WIN-003: pareggio solo se tutti i votati sono pari in testa', () {
+      expect(eval([5, 5], 10, rule: abs).status, WinnerStatus.tie);
+      expect(eval([5, 5, 0], 10, rule: abs).status, WinnerStatus.tie);
+      expect(eval([3, 3, 3, 1], 10, rule: abs).status, WinnerStatus.noMajority);
+      expect(
+        eval([0, 0, 10], 10, types: [n, n, b], rule: abs).status,
+        WinnerStatus.tie,
+      );
+    });
+
+    test('WIN-004: chi va al ballottaggio, o parità per il secondo posto', () {
+      expect(eval([4, 3, 3], 10, rule: abs).runoff, isEmpty);
+      expect(eval([3, 3, 3, 1], 10, rule: abs).runoff, isEmpty);
+      expect(eval([4, 3, 2, 1], 10, rule: abs).runoff, [0, 1]);
+      // Ordine a schermo diverso dalla classifica.
+      expect(eval([2, 4, 1, 3], 10, rule: abs).runoff, [1, 3]);
+      // A scrutinio aperto ancora non si sa.
+      expect(eval([3, 3, 3], 10, rule: abs).runoff, isNull);
+      expect(eval([7, 3], 10, rule: abs).runoff, isNull);
+    });
+
+    test('WIN-001: voti validi, 48 su 90 con 10 bianche è eletto', () {
+      final types = [n, n, b];
+      final all = eval([48, 42, 10], 100, types: types, rule: abs);
+      expect(all.status, WinnerStatus.noMajority);
+      final valid = eval(
+        [48, 42, 10],
+        100,
+        types: types,
+        rule: abs,
+        base: validBase,
+      );
+      expect(valid.status, WinnerStatus.elected);
+      expect(valid.winnerIndex, 0);
+    });
+
+    test('WIN-001: vittoria certa solo se regge al caso peggiore', () {
+      final types = [n, n, b];
+      // 46 contro 40, 4 bianche, 10 mancanti: se tutte e 10 vanno al
+      // secondo, 46 su 96 validi non basta.
+      final open = eval(
+        [46, 40, 4],
+        100,
+        types: types,
+        rule: abs,
+        base: validBase,
+      );
+      expect(open.status, WinnerStatus.none);
+      expect(open.votesToWin, 3); // 49 su 96 > 48
+      final sure = eval(
+        [49, 37, 4],
+        100,
+        types: types,
+        rule: abs,
+        base: validBase,
+      );
+      expect(sure.status, WinnerStatus.mathematical);
+      expect(sure.votesToWin, 0);
+    });
+
+    test('WIN-001: ballottaggio anticipato solo se impossibile davvero', () {
+      final types = [n, n, n, b];
+      // 30-30-30, 1 mancante: anche con le bianche nessuno supera la metà.
+      expect(
+        eval(
+          [30, 30, 30, 0],
+          91,
+          types: types,
+          rule: abs,
+          base: validBase,
+        ).status,
+        WinnerStatus.noMajority,
+      );
+      // 40-30-0 con 30 mancanti: se sono tutte bianche 40 su 70 vince.
+      expect(
+        eval(
+          [40, 30, 0, 0],
+          100,
+          types: types,
+          rule: abs,
+          base: validBase,
+        ).status,
+        WinnerStatus.none,
+      );
+    });
+
+    test('WIN-001: la base si salva e si rilegge', () {
+      final s = Settings(victoryRule: abs, majorityBase: validBase);
+      final back = Settings.fromJson(s.toJson());
+      expect(back.majorityBase, validBase);
+      expect(Settings.fromJson({}).majorityBase, MajorityBase.allBallots);
     });
   });
 

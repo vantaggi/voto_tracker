@@ -31,6 +31,7 @@ class _SettingsPageState extends State<SettingsPage> {
   late bool _showBlankVotes;
   late bool _showNullVotes;
   late VictoryRule _rule;
+  late MajorityBase _base;
   late bool _quorumOn;
   late final TextEditingController _eligibleController;
   late final TextEditingController _quorumController;
@@ -53,6 +54,7 @@ class _SettingsPageState extends State<SettingsPage> {
     _showBlankVotes = settings.showBlankVotes;
     _showNullVotes = settings.showNullVotes;
     _rule = settings.victoryRule;
+    _base = settings.majorityBase;
     _quorumOn = settings.hasQuorum;
     _eligibleController = TextEditingController(
       text: settings.eligibleVoters?.toString() ?? '',
@@ -96,6 +98,7 @@ class _SettingsPageState extends State<SettingsPage> {
     showBlankVotes: _showBlankVotes,
     showNullVotes: _showNullVotes,
     victoryRule: _rule,
+    majorityBase: _base,
     eligibleVoters: _quorumOn ? int.tryParse(_eligibleController.text) : null,
     quorumPercent: _quorumOn
         ? int.tryParse(_quorumController.text)?.clamp(1, 100)
@@ -327,14 +330,39 @@ class _SettingsPageState extends State<SettingsPage> {
                   onSelectionChanged: (s) => setState(() => _rule = s.first),
                 ),
               ),
-              if (_rule == VictoryRule.absoluteMajority)
+              if (_rule == VictoryRule.absoluteMajority) ...[
+                const SizedBox(height: AppSpacing.m),
+                // WIN-001: base della maggioranza assoluta.
+                Text(l10n.majorityBaseTitle, style: textTheme.titleSmall),
+                const SizedBox(height: AppSpacing.s),
+                SizedBox(
+                  width: double.infinity,
+                  child: SegmentedButton<MajorityBase>(
+                    showSelectedIcon: false,
+                    segments: [
+                      ButtonSegment(
+                        value: MajorityBase.allBallots,
+                        label: Text(l10n.majorityBaseAllBallots),
+                      ),
+                      ButtonSegment(
+                        value: MajorityBase.validVotes,
+                        label: Text(l10n.majorityBaseValidVotes),
+                      ),
+                    ],
+                    selected: {_base},
+                    onSelectionChanged: (s) => setState(() => _base = s.first),
+                  ),
+                ),
                 Padding(
                   padding: const EdgeInsets.only(top: AppSpacing.s),
                   child: Text(
-                    l10n.ruleAbsoluteMajorityHint,
+                    _base == MajorityBase.allBallots
+                        ? l10n.ruleAbsoluteMajorityHint
+                        : l10n.ruleAbsoluteMajorityValidHint,
                     style: textTheme.bodySmall,
                   ),
                 ),
+              ],
             ],
           ),
         ),

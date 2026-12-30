@@ -324,5 +324,18 @@
       "percent": { "type": "String" },
       "change": { "type": "String" }
     }
-  }
+  },
+  "majorityBaseTitle": "Half plus one of",
+  "majorityBaseAllBallots": "All ballots",
+  "majorityBaseValidVotes": "Valid votes",
+  "ruleAbsoluteMajorityValidHint": "Wins whoever gets more than half of the valid votes: blank and spoiled don't count",
+  "runoffBetween": "{first} and {second}",
+  "@runoffBetween": {"placeholders": {"first": {"type": "String"}, "second": {"type": "String"}}},
+  "runoffTieForSecond": "Tie for second place",
+  "closeEarly": "Close count",
+  "closeEarlyTitle": "Close the count?",
+  "closeEarlyBody": "You counted {counted} of {expected} expected ballots. The count closes with the ballots counted and the result becomes final.",
+  "@closeEarlyBody": {"placeholders": {"counted": {"type": "int"}, "expected": {"type": "int"}}},
+  "closeEarlyQuorumWarning": "With these ballots the quorum is not reached.",
+  "closeEarlyConfirm": "Close"
 }

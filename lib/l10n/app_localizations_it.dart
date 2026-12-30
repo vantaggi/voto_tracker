@@ -734,4 +734,43 @@ class AppLocalizationsIt extends AppLocalizations {
   String chartCompareRowChange(String name, String percent, String change) {
     return '$name: $percent, $change punti rispetto a prima';
   }
+
+  @override
+  String get majorityBaseTitle => 'Metà più uno di';
+
+  @override
+  String get majorityBaseAllBallots => 'Tutte le schede';
+
+  @override
+  String get majorityBaseValidVotes => 'Voti validi';
+
+  @override
+  String get ruleAbsoluteMajorityValidHint =>
+      'Vince chi supera la metà dei voti validi: bianche e nulle non contano';
+
+  @override
+  String runoffBetween(String first, String second) {
+    return '$first e $second';
+  }
+
+  @override
+  String get runoffTieForSecond => 'Parità per il secondo posto';
+
+  @override
+  String get closeEarly => 'Chiudi scrutinio';
+
+  @override
+  String get closeEarlyTitle => 'Chiudere lo scrutinio?';
+
+  @override
+  String closeEarlyBody(int counted, int expected) {
+    return 'Hai contato $counted schede su $expected attese. Lo scrutinio si chiude con quelle contate e l\'esito diventa definitivo.';
+  }
+
+  @override
+  String get closeEarlyQuorumWarning =>
+      'Con queste schede il quorum non è raggiunto.';
+
+  @override
+  String get closeEarlyConfirm => 'Chiudi';
 }

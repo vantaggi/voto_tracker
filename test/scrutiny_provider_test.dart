@@ -160,6 +160,65 @@ void main() {
   });
 
   group('ScrutinyProvider — vincitore', () {
+    test('WIN-005: Chiudi scrutinio con meno schede delle attese', () async {
+      final p = await _providerWith(candidates: 2, voters: 10);
+      expect(p.canCloseEarly, isFalse);
+      p.vote(0);
+      p.vote(0);
+      p.vote(1);
+      expect(p.canCloseEarly, isTrue);
+      expect(p.winnerStatus, WinnerStatus.none);
+      p.closeEarly();
+      expect(p.settings.totalVoters, 3);
+      expect(p.remainingVotes, 0);
+      expect(p.winnerStatus, WinnerStatus.elected);
+      expect(p.canCloseEarly, isFalse);
+    });
+
+    test('WIN-005: avvisa se chiudendo il quorum non regge', () async {
+      final p = await _providerWith(candidates: 2, voters: 10);
+      p.updateSettings(
+        Settings(
+          totalVoters: 10,
+          participantsCount: 2,
+          showBlankVotes: false,
+          showNullVotes: false,
+          eligibleVoters: 10,
+          quorumPercent: 50,
+        ),
+      );
+      p.vote(0);
+      p.vote(1);
+      p.vote(0);
+      expect(p.quorumReachedIfClosed, isFalse);
+      p.closeEarly();
+      expect(p.winnerStatus, WinnerStatus.noQuorum);
+    });
+
+    test('WIN-004: nomi di chi va al ballottaggio', () async {
+      final p = await _providerWith(candidates: 3, voters: 5);
+      p.updateSettings(
+        Settings(
+          totalVoters: 5,
+          participantsCount: 3,
+          showBlankVotes: false,
+          showNullVotes: false,
+          victoryRule: VictoryRule.absoluteMajority,
+        ),
+      );
+      p.vote(0);
+      p.vote(1);
+      p.vote(2);
+      p.vote(1);
+      expect(p.runoffNames, isNull);
+      p.vote(0);
+      expect(p.winnerStatus, WinnerStatus.noMajority);
+      expect(p.runoffNames, [
+        '${AppStrings.candidatePrefix} 1',
+        '${AppStrings.candidatePrefix} 2',
+      ]);
+    });
+
     test('vittoria matematica per vantaggio incolmabile', () async {
       final p = await _providerWith(candidates: 2, voters: 10);
       for (var i = 0; i < 6; i++) {
