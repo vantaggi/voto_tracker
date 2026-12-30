@@ -154,7 +154,7 @@ class _WithUndoBar extends StatelessWidget {
   }
 }
 
-enum _MenuAction { projector, settings, reset }
+enum _MenuAction { projector, settings, closeEarly, reset }
 
 class _HomeAppBar extends StatelessWidget implements PreferredSizeWidget {
   const _HomeAppBar();
@@ -211,6 +211,8 @@ class _HomeAppBar extends StatelessWidget implements PreferredSizeWidget {
                 HomeActions.openProjector(context);
               case _MenuAction.settings:
                 HomeActions.openSettings(context);
+              case _MenuAction.closeEarly:
+                HomeActions.confirmCloseEarly(context);
               case _MenuAction.reset:
                 HomeActions.confirmReset(context);
             }
@@ -230,6 +232,14 @@ class _HomeAppBar extends StatelessWidget implements PreferredSizeWidget {
                 title: Text(l10n.settingsTooltip),
               ),
             ),
+            if (provider.canCloseEarly)
+              PopupMenuItem(
+                value: _MenuAction.closeEarly,
+                child: ListTile(
+                  leading: const Icon(Icons.flag_outlined),
+                  title: Text(l10n.closeEarly),
+                ),
+              ),
             const PopupMenuDivider(),
             PopupMenuItem(
               value: _MenuAction.reset,

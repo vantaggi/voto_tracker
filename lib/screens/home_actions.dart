@@ -83,4 +83,37 @@ abstract final class HomeActions {
     );
     if (ok == true) provider.reset();
   }
+
+  /// Chiude lo scrutinio con meno schede delle attese (WIN-005), dopo una
+  /// conferma che dice se il quorum non sarebbe più raggiunto.
+  static Future<void> confirmCloseEarly(BuildContext context) async {
+    final provider = context.read<ScrutinyProvider>();
+    final l10n = context.l10n;
+    final counted = provider.totalVotesAssigned;
+    final body = StringBuffer(
+      l10n.closeEarlyBody(counted, provider.settings.totalVoters),
+    );
+    if (!provider.quorumReachedIfClosed) {
+      body.write('\n\n${l10n.closeEarlyQuorumWarning}');
+    }
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        icon: const Icon(Icons.flag_outlined),
+        title: Text(l10n.closeEarlyTitle),
+        content: Text(body.toString()),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: Text(l10n.cancel),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: Text(l10n.closeEarlyConfirm),
+          ),
+        ],
+      ),
+    );
+    if (ok == true) provider.closeEarly();
+  }
 }

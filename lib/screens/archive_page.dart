@@ -259,6 +259,7 @@ class _Tally {
       votes: votes,
       totalVoters: settings.totalVoters,
       rule: settings.victoryRule,
+      majorityBase: settings.majorityBase,
       quorumReached: settings.quorumReached,
     );
     ranking = ScrutinyEngine.ranking(votes);

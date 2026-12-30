@@ -238,5 +238,18 @@
   "chartLegendPrevious": "Risultato precedente",
   "chartPoints": "{value} punti",
   "chartCompareRow": "{name}: {percent}",
-  "chartCompareRowChange": "{name}: {percent}, {change} punti rispetto a prima"
+  "chartCompareRowChange": "{name}: {percent}, {change} punti rispetto a prima",
+  "majorityBaseTitle": "Metà più uno di",
+  "majorityBaseAllBallots": "Tutte le schede",
+  "majorityBaseValidVotes": "Voti validi",
+  "ruleAbsoluteMajorityValidHint": "Vince chi supera la metà dei voti validi: bianche e nulle non contano",
+  "runoffBetween": "{first} e {second}",
+  "@runoffBetween": {"placeholders": {"first": {"type": "String"}, "second": {"type": "String"}}},
+  "runoffTieForSecond": "Parità per il secondo posto",
+  "closeEarly": "Chiudi scrutinio",
+  "closeEarlyTitle": "Chiudere lo scrutinio?",
+  "closeEarlyBody": "Hai contato {counted} schede su {expected} attese. Lo scrutinio si chiude con quelle contate e l'esito diventa definitivo.",
+  "@closeEarlyBody": {"placeholders": {"counted": {"type": "int"}, "expected": {"type": "int"}}},
+  "closeEarlyQuorumWarning": "Con queste schede il quorum non è raggiunto.",
+  "closeEarlyConfirm": "Chiudi"
 }

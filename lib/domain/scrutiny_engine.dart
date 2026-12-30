@@ -27,6 +27,7 @@ class ScrutinyOutcome {
     required this.status,
     required this.winnerIndex,
     required this.votesToWin,
+    this.runoff,
   });
 
   /// Schede scrutinate (bianche e nulle comprese).
@@ -47,6 +48,11 @@ class ScrutinyOutcome {
   /// "Magic number": voti che mancano al primo per avere un vantaggio
   /// incolmabile sul secondo. `null` se non ci sono candidati reali.
   final int? votesToWin;
+
+  /// A scrutinio chiuso con esito [WinnerStatus.noMajority]: indici dei due
+  /// candidati che vanno al ballottaggio. Lista vuota se c'è parità per il
+  /// secondo posto (decide il regolamento); `null` negli altri casi.
+  final List<int>? runoff;
 }
 
 /// Logica pura dello scrutinio: niente Flutter, niente persistenza, niente
@@ -99,6 +105,7 @@ class ScrutinyEngine {
     required List<int> votes,
     required int totalVoters,
     VictoryRule rule = VictoryRule.plurality,
+    MajorityBase majorityBase = MajorityBase.allBallots,
     bool quorumReached = true,
   }) {
     assert(types.length == votes.length);
@@ -116,6 +123,7 @@ class ScrutinyEngine {
     var status = WinnerStatus.none;
     int? winner;
     int? votesToWin;
+    List<int>? runoff;
 
     if (valid.isNotEmpty) {
       final first = votes[valid[0]];
@@ -141,17 +149,53 @@ class ScrutinyEngine {
             votesToWin = first >= majority ? 0 : majority - first;
           }
           if (closed) {
-            status = tieAtTop ? WinnerStatus.tie : WinnerStatus.elected;
-            winner = tieAtTop ? null : valid[0];
+            // Candidato unico senza voti: nessun eletto (WIN-002).
+            final elected = !tieAtTop && first > 0;
+            status = tieAtTop ? WinnerStatus.tie : WinnerStatus.none;
+            if (elected) status = WinnerStatus.elected;
+            winner = elected ? valid[0] : null;
           }
         case VictoryRule.absoluteMajority:
-          votesToWin = first >= majority ? 0 : majority - first;
-          if (first >= majority) {
+          // `sure`: maggioranza certa anche nel caso peggiore; `possible`:
+          // il primo può ancora arrivarci se le schede mancanti vanno a lui.
+          final bool sure;
+          final bool possible;
+          final r = remaining < 0 ? 0 : remaining;
+          switch (majorityBase) {
+            case MajorityBase.allBallots:
+              sure = first >= majority;
+              possible = first + r >= majority;
+              votesToWin = sure ? 0 : majority - first;
+            case MajorityBase.validVotes:
+              // Soglia sui voti validi `v`, senza bianche e nulle. Caso
+              // peggiore: le schede mancanti sono valide e vanno agli altri
+              // (2·primo > v + r). Caso migliore: vanno tutte al primo
+              // (2·primo + r > v). Con bianche in arrivo la soglia scende.
+              final v = [for (final i in valid) votes[i]]
+                  .fold<int>(0, (sum, x) => sum + x);
+              sure = first > 0 && 2 * first > v + r;
+              possible = 2 * first + r > v;
+              final needed = ((v + r - 2 * first) / 2).floor() + 1;
+              votesToWin = sure ? 0 : (needed < 0 ? 0 : needed);
+          }
+          if (sure) {
             status = closed ? WinnerStatus.elected : WinnerStatus.mathematical;
             winner = valid[0];
           } else if (closed) {
-            status = tieAtTop ? WinnerStatus.tie : WinnerStatus.noMajority;
-          } else if (first + remaining < majority) {
+            // Pareggio solo se tutti i candidati votati sono pari in testa
+            // (5-5, 0-0): con 40-40-20 i primi due vanno al ballottaggio
+            // (WIN-003).
+            final voted = valid.where((i) => votes[i] > 0).length;
+            final tiedAtTop = valid.where((i) => votes[i] == first).length;
+            if (first == 0 || (tieAtTop && tiedAtTop >= voted)) {
+              status = WinnerStatus.tie;
+            } else {
+              status = WinnerStatus.noMajority;
+              final clearSecond =
+                  valid.length < 3 || votes[valid[1]] > votes[valid[2]];
+              runoff = clearSecond ? [valid[0], valid[1]] : const [];
+            }
+          } else if (!possible) {
             // Nessuno può più arrivare alla maggioranza.
             status = WinnerStatus.noMajority;
           }
@@ -160,6 +204,7 @@ class ScrutinyEngine {
       if (!quorumReached && (closed || status != WinnerStatus.none)) {
         status = WinnerStatus.noQuorum;
         winner = null;
+        runoff = null;
       }
     }
 
@@ -170,6 +215,7 @@ class ScrutinyEngine {
       status: status,
       winnerIndex: winner,
       votesToWin: votesToWin,
+      runoff: runoff,
     );
   }
 }
