@@ -10,6 +10,7 @@ import 'package:voto_tracker/screens/home_page.dart';
 import 'package:voto_tracker/widgets/charts/compare_chart.dart';
 import 'package:voto_tracker/widgets/charts/trend_chart.dart';
 import 'package:voto_tracker/widgets/candidate_row.dart';
+import 'package:voto_tracker/widgets/app_island.dart';
 import 'package:voto_tracker/widgets/undo_bar.dart';
 import 'package:voto_tracker/widgets/vote_summary_card.dart';
 
@@ -101,33 +102,31 @@ void main() {
     expect(adds.every((b) => b.onPressed == null), isTrue);
   });
 
-  testWidgets('barra Annulla: sempre presente, annulla l\'ultimo voto', (
+  Finder inIsland(Finder f) =>
+      find.descendant(of: find.byType(AppIsland), matching: f);
+
+  testWidgets('isola: Annulla sempre presente, annulla l\'ultimo voto', (
     tester,
   ) async {
     final semantics = tester.ensureSemantics();
     final p = await pumpHome(tester, const Size(412, 915));
-    // C'è già prima del primo voto, disattivata: non compare dal nulla.
-    final bar = find.byType(UndoBar);
-    expect(bar, findsOneWidget);
-    final barTop = tester.getTopLeft(bar);
-    expect(find.text('Annulla'), findsOneWidget);
-    expect(
-      tester
-          .widget<ButtonStyleButton>(
-            find.ancestor(
-              of: find.text('Annulla'),
-              matching: find.byWidgetPredicate((w) => w is ButtonStyleButton),
-            ),
-          )
-          .onPressed,
-      isNull,
+    // Sul telefono la barra Annulla non c'è: Annulla sta nell'isola, già
+    // prima del primo voto, spento.
+    expect(find.byType(UndoBar), findsNothing);
+    final island = find.byType(AppIsland);
+    expect(island, findsOneWidget);
+    final islandTop = tester.getTopLeft(island);
+    final undo = find.ancestor(
+      of: inIsland(find.text('Annulla')),
+      matching: find.byType(InkWell),
     );
+    expect(tester.widget<InkWell>(undo.first).onTap, isNull);
 
     p.renameCandidate(1, 'Bianchi');
     p.vote(1);
     await tester.pumpAndSettle();
     expect(find.bySemanticsLabel('Annulla Bianchi'), findsOneWidget);
-    expect(tester.getTopLeft(bar), barTop);
+    expect(tester.getTopLeft(island), islandTop);
 
     await tester.tap(find.bySemanticsLabel('Annulla Bianchi'));
     await tester.pumpAndSettle();
@@ -137,18 +136,14 @@ void main() {
     await tester.tap(find.byIcon(Icons.redo));
     await tester.pumpAndSettle();
     expect(p.candidates[1].votes, 1);
-    expect(tester.getTopLeft(bar), barTop);
+    expect(tester.getTopLeft(island), islandTop);
     semantics.dispose();
   });
 
-  testWidgets('barra Annulla: comandi lontani dalla colonna dei +', (
+  testWidgets('isola: Annulla e Archivio lontani dalla colonna dei +', (
     tester,
   ) async {
-    await pumpHome(tester, const Size(360, 780));
-    final p = Provider.of<ScrutinyProvider>(
-      tester.element(find.byType(HomePage)),
-      listen: false,
-    );
+    final p = await pumpHome(tester, const Size(360, 780));
     final redo = tester.getCenter(find.byIcon(Icons.redo));
     final plusButton = find
         .ancestor(
@@ -156,10 +151,21 @@ void main() {
           matching: find.byType(IconButton),
         )
         .first;
-    expect(
-      tester.getTopRight(find.byIcon(Icons.redo)).dx,
-      lessThan(tester.getTopLeft(plusButton).dx),
+    final plusLeft = tester.getTopLeft(plusButton).dx;
+    expect(tester.getTopRight(find.byIcon(Icons.redo)).dx, lessThan(plusLeft));
+    // Sotto i + c'è solo la voce Scrutinio, già scelta: Archivio sta prima.
+    final archive = find.ancestor(
+      of: inIsland(find.text('Archivio')),
+      matching: find.byType(InkWell),
     );
+    expect(tester.getTopRight(archive.first).dx, lessThanOrEqualTo(plusLeft));
+    // Toccare Scrutinio mentre si conta non fa niente.
+    p.vote(0);
+    await tester.pumpAndSettle();
+    await tester.tap(inIsland(find.text('Scrutinio')));
+    await tester.pumpAndSettle();
+    expect(find.byType(HomePage), findsOneWidget);
+    expect(p.totalVotesAssigned, 1);
     // Ripeti non si sposta con la lunghezza del nome annullato.
     p.renameCandidate(0, 'Maria Antonietta De Santis Bevilacqua');
     p.vote(0);
@@ -167,18 +173,33 @@ void main() {
     expect(tester.getCenter(find.byIcon(Icons.redo)), redo);
   });
 
-  testWidgets('barra Annulla: il nome lungo si accorcia, mai coi puntini', (
+  testWidgets('isola: l\'ultima riga resta raggiungibile', (tester) async {
+    await pumpHome(tester, const Size(360, 780));
+    await tester.drag(find.byType(ListView).first, const Offset(0, -3000));
+    await tester.pumpAndSettle();
+    final islandTop = tester
+        .getTopLeft(inIsland(find.byType(Material)).first)
+        .dy;
+    final lastPlus = find
+        .descendant(
+          of: find.byType(ListView).first,
+          matching: find.byIcon(Icons.add),
+        )
+        .last;
+    expect(tester.getBottomLeft(lastPlus).dy, lessThan(islandTop));
+  });
+
+  testWidgets('isola: il nome lungo si accorcia, mai coi puntini', (
     tester,
   ) async {
     final semantics = tester.ensureSemantics();
     final p = await pumpHome(tester, const Size(412, 915));
-    p.renameCandidate(0, 'Maria Antonietta De Santis Bevilacqua');
+    p.renameCandidate(0, 'Maria Antonietta De Santis Rossi');
     p.vote(0);
     await tester.pumpAndSettle();
-    final label = find.descendant(
-      of: find.byType(UndoBar),
-      matching: find.byWidgetPredicate(
-        (w) => w is RichText && w.text.toPlainText().contains('Bevilacqua'),
+    final label = inIsland(
+      find.byWidgetPredicate(
+        (w) => w is RichText && w.text.toPlainText().contains('Rossi'),
       ),
     );
     expect(label, findsOneWidget);
@@ -191,7 +212,7 @@ void main() {
     );
     // Il lettore di schermo sente sempre il nome intero.
     expect(
-      find.bySemanticsLabel('Annulla Maria Antonietta De Santis Bevilacqua'),
+      find.bySemanticsLabel('Annulla Maria Antonietta De Santis Rossi'),
       findsOneWidget,
     );
     semantics.dispose();

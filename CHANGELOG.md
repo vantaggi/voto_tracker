@@ -13,7 +13,7 @@ Le sezioni sono generate dai commit convenzionali (vedi
 
 ## [Unreleased]
 
-### 🎨 Testi che non entrano (UI-016, controllo UI del 31/12)
+### 🎨 Testi che non entrano (UI-017, controllo UI del 31/12)
 - Nessuna parola spezzata a metà: i nomi lunghi si stringono un poco e, se
   ancora non ci stanno (telefono piccolo, testo grande), vanno su una riga
   propria sopra i pulsanti, uguale per tutte le righe.
@@ -24,7 +24,7 @@ Le sezioni sono generate dai commit convenzionali (vedi
 - Condividi: "Condividi" piccolo sopra e il nome dello scrutinio come titolo.
 - Titoli delle barre in alto sempre a sinistra.
 
-### 🎨 Pagina Impostazioni (UI-016, voci 5 e 23-26)
+### 🎨 Pagina Impostazioni (UI-017, voci 5 e 23-26)
 - Aperta dal menu ⋮, sale dal basso sopra la Home scurita e ci torna quando si
   chiude; le modifiche si applicano a chiusura finita, senza ritardi fissi.
 - La X o il tasto indietro con modifiche non salvate chiedono "Scartare le
@@ -33,6 +33,15 @@ Le sezioni sono generate dai commit convenzionali (vedi
   aprono la scelta con la spunta.
 - Salva, esporta e importa lista in una riga "Liste di candidati".
 - "Impostazioni dell'app" ora sta nel menu ⋮ della Home (e dell'Archivio).
+
+### 🎨 Isola in fondo (UI-016)
+- Sul telefono la barra Annulla e la barra di navigazione diventano una sola
+  isola sospesa: Annulla col nome a sinistra, poi Archivio e Scrutinio.
+- Sotto la colonna dei + c'è solo Scrutinio, già scelto: un tocco sbagliato
+  mentre si conta non fa niente.
+- Nell'Archivio "Nuovo scrutinio" sta dentro l'isola, non più sospeso sopra.
+- L'ultima riga resta tutta raggiungibile; gli avvisi compaiono sopra l'isola.
+- In orizzontale, su tablet e nella Lettura schede resta la barra di UI-015.
 
 ### 🎨 Barra Annulla ridisegnata (UI-015)
 - Annulla è un vero pulsante col nome in grassetto ("Annulla **Sara Verdi**"),
