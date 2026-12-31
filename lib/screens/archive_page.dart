@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
+import 'package:voto_tracker/theme/grow_route.dart';
 import 'package:voto_tracker/domain/scrutiny_engine.dart';
 import 'package:voto_tracker/l10n/l10n_ext.dart';
 import 'package:voto_tracker/models/candidate.dart';
@@ -9,6 +10,7 @@ import 'package:voto_tracker/screens/app_settings_page.dart';
 import 'package:voto_tracker/services/archive_transfer_service.dart';
 import 'package:voto_tracker/utils/app_constants.dart';
 import 'package:voto_tracker/widgets/app_island.dart';
+import 'package:voto_tracker/widgets/anchored_menu.dart';
 import 'package:voto_tracker/widgets/vote_stacked_bar.dart';
 
 enum _ArchiveAction { open, duplicate, rename, export, delete }
@@ -51,38 +53,29 @@ class _ArchivePageState extends State<ArchivePage> {
       appBar: AppBar(
         title: Text(l10n.archiveTitle),
         actions: [
-          PopupMenuButton<_ArchiveMenu>(
+          AnchoredMenuButton<_ArchiveMenu>(
             tooltip: l10n.archiveMoreActions,
             onSelected: (choice) => switch (choice) {
               _ArchiveMenu.export => _export(context),
               _ArchiveMenu.import => _import(context),
               _ArchiveMenu.appSettings => AppSettingsPage.open(context),
             },
-            itemBuilder: (context) => [
-              PopupMenuItem(
+            entries: () => [
+              AnchoredMenuEntry(
                 value: _ArchiveMenu.export,
-                child: ListTile(
-                  leading: const Icon(Icons.download),
-                  title: Text(l10n.archiveExport),
-                  contentPadding: EdgeInsets.zero,
-                ),
+                icon: Icons.download,
+                label: l10n.archiveExport,
               ),
-              PopupMenuItem(
+              AnchoredMenuEntry(
                 value: _ArchiveMenu.import,
-                child: ListTile(
-                  leading: const Icon(Icons.upload),
-                  title: Text(l10n.archiveImport),
-                  contentPadding: EdgeInsets.zero,
-                ),
+                icon: Icons.upload,
+                label: l10n.archiveImport,
               ),
-              const PopupMenuDivider(),
-              PopupMenuItem(
+              const AnchoredMenuEntry.divider(),
+              AnchoredMenuEntry(
                 value: _ArchiveMenu.appSettings,
-                child: ListTile(
-                  leading: const Icon(Icons.tune),
-                  title: Text(l10n.appSettingsTitle),
-                  contentPadding: EdgeInsets.zero,
-                ),
+                icon: Icons.tune,
+                label: l10n.appSettingsTitle,
               ),
             ],
           ),
@@ -169,10 +162,13 @@ class _ArchivePageState extends State<ArchivePage> {
         isSelected: twoPane && s.id == selected?.id,
         onOpened: onOpened,
         onSelect: twoPane
-            ? () => setState(() => _selectedId = s.id)
-            : () => Navigator.push(
+            ? (_) => setState(() => _selectedId = s.id)
+            // La riga cresce nella sua pagina e ci rientra (voce 4, N6).
+            : (tile) => Navigator.push(
                 context,
-                MaterialPageRoute<void>(
+                GrowFromRoute<void>(
+                  origin: tile,
+                  originRadius: AppShapes.large,
                   builder: (_) =>
                       _ArchiveDetailPage(scrutinyId: s.id, onOpened: onOpened),
                 ),
@@ -321,7 +317,8 @@ class _ArchiveTile extends StatelessWidget {
   final VoidCallback? onOpened;
 
   /// Apre il dettaglio (pagina sul telefono, pannello sul tablet).
-  final VoidCallback onSelect;
+  /// Riceve il contesto della riga, da cui cresce il dettaglio.
+  final ValueChanged<BuildContext> onSelect;
 
   @override
   Widget build(BuildContext context) {
@@ -349,7 +346,7 @@ class _ArchiveTile extends StatelessWidget {
           ? cs.surfaceContainerHigh
           : cs.surfaceContainerLow,
       child: InkWell(
-        onTap: onSelect,
+        onTap: () => onSelect(context),
         child: Padding(
           padding: const EdgeInsets.fromLTRB(
             AppSpacing.l,
@@ -390,33 +387,33 @@ class _ArchiveTile extends StatelessWidget {
                   ],
                 ),
               ),
-              PopupMenuButton<_ArchiveAction>(
+              AnchoredMenuButton<_ArchiveAction>(
                 tooltip: l10n.archiveActions(title),
                 onSelected: (action) => _onAction(context, action, title),
-                itemBuilder: (context) => [
+                entries: () => [
                   if (!isCurrent)
-                    PopupMenuItem(
+                    AnchoredMenuEntry(
                       value: _ArchiveAction.open,
-                      child: Text(l10n.archiveReopen),
+                      label: l10n.archiveReopen,
                     ),
-                  PopupMenuItem(
+                  AnchoredMenuEntry(
                     value: _ArchiveAction.duplicate,
-                    child: Text(l10n.archiveDuplicate),
+                    label: l10n.archiveDuplicate,
                   ),
-                  PopupMenuItem(
+                  AnchoredMenuEntry(
                     value: _ArchiveAction.rename,
-                    child: Text(l10n.archiveRename),
+                    label: l10n.archiveRename,
                   ),
-                  PopupMenuItem(
+                  AnchoredMenuEntry(
                     value: _ArchiveAction.export,
-                    child: Text(l10n.archiveExportOne),
+                    label: l10n.archiveExportOne,
                   ),
-                  PopupMenuItem(
+                  // Le voci distruttive per ultime, dopo un separatore.
+                  const AnchoredMenuEntry.divider(),
+                  AnchoredMenuEntry(
                     value: _ArchiveAction.delete,
-                    child: Text(
-                      l10n.archiveDelete,
-                      style: TextStyle(color: cs.error),
-                    ),
+                    label: l10n.archiveDelete,
+                    destructive: true,
                   ),
                 ],
               ),
@@ -440,7 +437,7 @@ class _ArchiveTile extends StatelessWidget {
         await provider.duplicateAsTemplate(scrutiny.id);
         onOpened?.call();
       case _ArchiveAction.rename:
-        final value = await showDialog<String>(
+        final value = await showAppDialog<String>(
           context: context,
           builder: (_) => _RenameDialog(initial: scrutiny.title ?? ''),
         );
@@ -458,7 +455,7 @@ class _ArchiveTile extends StatelessWidget {
 Future<bool> _confirmDelete(BuildContext context, String title) async {
   final l10n = context.l10n;
   final colorScheme = Theme.of(context).colorScheme;
-  final ok = await showDialog<bool>(
+  final ok = await showAppDialog<bool>(
     context: context,
     builder: (context) => AlertDialog(
       icon: const Icon(Icons.delete_outline),
@@ -534,7 +531,7 @@ Future<void> _import(
     return;
   }
   if (!context.mounted) return;
-  final ok = await showDialog<bool>(
+  final ok = await showAppDialog<bool>(
     context: context,
     builder: (context) => AlertDialog(
       icon: const Icon(Icons.upload),
