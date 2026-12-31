@@ -43,6 +43,14 @@ Le sezioni sono generate dai commit convenzionali (vedi
   nel menu di una riga dell'archivio "Elimina" sta in fondo, dopo una linea.
 - Con "Rimuovi animazioni" tutto compare con una breve dissolvenza.
 
+### 🎨 Rifiniture (UI-017, voci 15, 16 e 20)
+- I voti cambiano nel verso del cambio: la cifra vecchia esce, poi entra la
+  nuova, dentro lo stesso riquadro (niente si sposta).
+- Proiettore sul telefono in orizzontale: titolo, barra e righe più bassi,
+  tutta la classifica sta in vista.
+- Condividi: il foglio resta aperto finché il file è pronto; se ci vuole più
+  di un secondo il pulsante toccato mostra una rotella.
+
 ### 🎨 Coerenza (UI-017, voci 11, 12, 18 e 19)
 - Il numero delle schede si scrive sempre "13 di 30 schede" (barra, riepilogo,
   archivio); "In testa Marco" senza due punti anche nell'archivio.

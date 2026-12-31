@@ -9,6 +9,7 @@ import 'package:voto_tracker/theme/trend_colors.dart';
 import 'package:voto_tracker/utils/app_constants.dart';
 import 'package:voto_tracker/widgets/edit_candidate_dialog.dart';
 import 'package:voto_tracker/widgets/fit_text.dart';
+import 'package:voto_tracker/widgets/number_roll.dart';
 import 'package:voto_tracker/widgets/tally_marks.dart';
 
 const _tabular = [FontFeature.tabularFigures()];
@@ -163,9 +164,8 @@ class CandidateRow extends StatelessWidget {
       SizedBox(
         width: _countWidth,
         child: ExcludeSemantics(
-          child: Text(
-            '${c.votes}',
-            textAlign: TextAlign.center,
+          child: NumberRoll(
+            value: c.votes,
             style: (compact ? tt.titleLarge : tt.headlineSmall)?.copyWith(
               fontWeight: FontWeight.bold,
               fontFeatures: _tabular,

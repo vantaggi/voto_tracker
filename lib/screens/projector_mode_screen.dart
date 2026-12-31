@@ -15,6 +15,11 @@ import 'package:voto_tracker/widgets/vote_stacked_bar.dart';
 
 /// Altezza minima e massima di una riga della classifica.
 const double _minRowHeight = 56;
+
+/// Telefono in orizzontale (controllo UI, voce 20): sotto questa altezza
+/// titolo e righe si stringono perché tutta la classifica stia in vista.
+const double _shortHeight = 400;
+const double _shortMinRowHeight = 36;
 const double _maxRowHeight = 160;
 
 /// Spazio tra le righe.
@@ -129,19 +134,28 @@ class _ProjectorBody extends StatelessWidget {
     final provider = context.watch<ScrutinyProvider>();
     return LayoutBuilder(
       builder: (context, constraints) {
-        final compact = constraints.maxWidth < AppDimensions.compactBreakpoint;
-        final side = compact ? AppSpacing.l : AppSpacing.xxl;
+        final short = constraints.maxHeight < _shortHeight;
+        final compact =
+            short || constraints.maxWidth < AppDimensions.compactBreakpoint;
+        final side = constraints.maxWidth < AppDimensions.compactBreakpoint
+            ? AppSpacing.l
+            : AppSpacing.xxl;
+        final vertical = short ? AppSpacing.m : AppSpacing.l;
         return Padding(
-          padding: EdgeInsets.fromLTRB(side, AppSpacing.l, side, AppSpacing.l),
+          padding: EdgeInsets.fromLTRB(side, vertical, side, vertical),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              _Header(provider: provider, compact: compact),
-              const SizedBox(height: AppSpacing.xl),
+              _Header(provider: provider, compact: compact, short: short),
+              SizedBox(height: short ? AppSpacing.m : AppSpacing.xl),
               Expanded(
-                child: _Ranking(provider: provider, compact: compact),
+                child: _Ranking(
+                  provider: provider,
+                  compact: compact,
+                  short: short,
+                ),
               ),
-              _TechnicalFooter(provider: provider),
+              _TechnicalFooter(provider: provider, short: short),
             ],
           ),
         );
@@ -152,10 +166,15 @@ class _ProjectorBody extends StatelessWidget {
 
 /// Titolo, schede contate, barra impilata ed esito.
 class _Header extends StatelessWidget {
-  const _Header({required this.provider, required this.compact});
+  const _Header({
+    required this.provider,
+    required this.compact,
+    required this.short,
+  });
 
   final ScrutinyProvider provider;
   final bool compact;
+  final bool short;
 
   @override
   Widget build(BuildContext context) {
@@ -184,7 +203,7 @@ class _Header extends StatelessWidget {
             ),
           ),
         ),
-        const SizedBox(height: AppSpacing.xs),
+        if (!short) const SizedBox(height: AppSpacing.xs),
         Text(
           [
             l10n.homeSubtitle(
@@ -201,10 +220,10 @@ class _Header extends StatelessWidget {
             fontFeatures: const [FontFeature.tabularFigures()],
           ),
         ),
-        const SizedBox(height: AppSpacing.m),
+        SizedBox(height: short ? AppSpacing.s : AppSpacing.m),
         VoteStackedBar(
           total: provider.settings.totalVoters,
-          height: AppSpacing.m,
+          height: short ? AppSpacing.s : AppSpacing.m,
           segments: [
             for (final c in [
               ...provider.sortedCandidates.where((c) => !c.isTechnical),
@@ -214,7 +233,7 @@ class _Header extends StatelessWidget {
           ],
         ),
         if (label != null) ...[
-          const SizedBox(height: AppSpacing.l),
+          SizedBox(height: short ? AppSpacing.s : AppSpacing.l),
           // P9: l'esito viene annunciato appena cambia.
           Semantics(
             liveRegion: true,
@@ -235,11 +254,16 @@ class _Header extends StatelessWidget {
                       provider.winnerStatus,
                       provider.winnerName,
                     ),
-                    style: (compact ? tt.headlineMedium : tt.displaySmall)
-                        ?.copyWith(
-                          color: outcomeColor,
-                          fontWeight: FontWeight.bold,
-                        ),
+                    style:
+                        (short
+                                ? tt.headlineSmall
+                                : compact
+                                ? tt.headlineMedium
+                                : tt.displaySmall)
+                            ?.copyWith(
+                              color: outcomeColor,
+                              fontWeight: FontWeight.bold,
+                            ),
                   ),
                 ],
               ),
@@ -254,10 +278,15 @@ class _Header extends StatelessWidget {
 /// Classifica dei candidati: le righe si dividono l'altezza (56–160dp) e si
 /// spostano con un'animazione quando cambia l'ordine.
 class _Ranking extends StatelessWidget {
-  const _Ranking({required this.provider, required this.compact});
+  const _Ranking({
+    required this.provider,
+    required this.compact,
+    required this.short,
+  });
 
   final ScrutinyProvider provider;
   final bool compact;
+  final bool short;
 
   @override
   Widget build(BuildContext context) {
@@ -269,9 +298,12 @@ class _Ranking extends StatelessWidget {
     return LayoutBuilder(
       builder: (context, constraints) {
         final n = ranked.length;
-        final rowHeight = ((constraints.maxHeight - _rowGap * (n - 1)) / n)
-            .clamp(_minRowHeight, _maxRowHeight);
-        final height = n * rowHeight + (n - 1) * _rowGap;
+        final gap = short ? AppSpacing.xs : _rowGap;
+        final rowHeight = ((constraints.maxHeight - gap * (n - 1)) / n).clamp(
+          short ? _shortMinRowHeight : _minRowHeight,
+          _maxRowHeight,
+        );
+        final height = n * rowHeight + (n - 1) * gap;
         return SingleChildScrollView(
           child: SizedBox(
             height: height,
@@ -286,7 +318,7 @@ class _Ranking extends StatelessWidget {
                     curve: Curves.easeInOutCubic,
                     left: 0,
                     right: 0,
-                    top: ranked.indexOf(c) * (rowHeight + _rowGap),
+                    top: ranked.indexOf(c) * (rowHeight + gap),
                     height: rowHeight,
                     child: _ProjectorRow(
                       position: ranked.indexOf(c) + 1,
@@ -459,9 +491,10 @@ class _ProjectorRow extends StatelessWidget {
 
 /// Bianche e nulle fuori dalla classifica (D4), in una riga in fondo.
 class _TechnicalFooter extends StatelessWidget {
-  const _TechnicalFooter({required this.provider});
+  const _TechnicalFooter({required this.provider, this.short = false});
 
   final ScrutinyProvider provider;
+  final bool short;
 
   @override
   Widget build(BuildContext context) {
@@ -471,7 +504,7 @@ class _TechnicalFooter extends StatelessWidget {
     final technical = provider.candidates.where((c) => c.isTechnical).toList();
     if (technical.isEmpty) return const SizedBox.shrink();
     return Padding(
-      padding: const EdgeInsets.only(top: AppSpacing.l),
+      padding: EdgeInsets.only(top: short ? AppSpacing.s : AppSpacing.l),
       child: Wrap(
         spacing: AppSpacing.xl,
         runSpacing: AppSpacing.s,
@@ -485,7 +518,7 @@ class _TechnicalFooter extends StatelessWidget {
                 Flexible(
                   child: Text(
                     '${localizedCandidateName(l10n, c)}  ${c.votes}',
-                    style: tt.titleLarge?.copyWith(
+                    style: (short ? tt.titleMedium : tt.titleLarge)?.copyWith(
                       color: cs.onSurfaceVariant,
                       fontFeatures: const [FontFeature.tabularFigures()],
                     ),
