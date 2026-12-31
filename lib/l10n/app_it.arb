@@ -270,5 +270,13 @@
   "discardChangesBody": "Le impostazioni cambiate non sono state salvate.",
   "keepEditing": "Continua a modificare",
   "discardChanges": "Scarta",
-  "listsRowHint": "Salva, esporta o importa i candidati"
+  "listsRowHint": "Salva, esporta o importa i candidati",
+  "themeTitle": "Tema",
+  "themeSystem": "Automatico",
+  "themeLight": "Chiaro",
+  "themeDark": "Scuro",
+  "hapticsTitle": "Vibrazione",
+  "hapticsSubtitle": "Un colpo leggero a ogni voto, due a scrutinio completo",
+  "dataTitle": "Dati",
+  "dataWhere": "Gli scrutini stanno solo su questo telefono. Per non perderli, esporta l'archivio ogni tanto e tieni il file in un posto sicuro: da qui si può anche reimportare."
 }

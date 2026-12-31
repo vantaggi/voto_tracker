@@ -56,8 +56,8 @@ class _ArchivePageState extends State<ArchivePage> {
           AnchoredMenuButton<_ArchiveMenu>(
             tooltip: l10n.archiveMoreActions,
             onSelected: (choice) => switch (choice) {
-              _ArchiveMenu.export => _export(context),
-              _ArchiveMenu.import => _import(context),
+              _ArchiveMenu.export => exportArchive(context),
+              _ArchiveMenu.import => importArchive(context),
               _ArchiveMenu.appSettings => AppSettingsPage.open(context),
             },
             entries: () => [
@@ -494,7 +494,7 @@ Future<void> _exportOne(BuildContext context, Scrutiny scrutiny) async {
 }
 
 /// Esporta tutto l'archivio in un file JSON e apre il menu Condividi (P7).
-Future<void> _export(BuildContext context) async {
+Future<void> exportArchive(BuildContext context) async {
   final provider = context.read<ScrutinyProvider>();
   final messenger = ScaffoldMessenger.of(context);
   final error = context.l10n.exportError;
@@ -504,7 +504,7 @@ Future<void> _export(BuildContext context) async {
 }
 
 /// Sceglie un file, chiede conferma e aggiunge gli scrutini (P7).
-Future<void> _import(
+Future<void> importArchive(
   BuildContext context, {
   Future<List<Scrutiny>?> Function() pick = ArchiveTransferService.pick,
 }) async {
@@ -559,7 +559,7 @@ Future<void> _import(
 Future<void> importArchiveForTest(
   BuildContext context,
   Future<List<Scrutiny>?> Function() pick,
-) => _import(context, pick: pick);
+) => importArchive(context, pick: pick);
 
 /// Riapre [scrutiny] per il conteggio e torna alla schermata Scrutinio.
 Future<void> _openScrutiny(

@@ -43,6 +43,14 @@ Le sezioni sono generate dai commit convenzionali (vedi
   nel menu di una riga dell'archivio "Elimina" sta in fondo, dopo una linea.
 - Con "Rimuovi animazioni" tutto compare con una breve dissolvenza.
 
+### 🎨 Impostazioni dell'app (UI-017, voci 7, 8 e 17)
+- Tema: Automatico (segue il telefono, è quello di partenza), Chiaro o Scuro;
+  la scelta resta.
+- Sezione "Dati": dice che gli scrutini stanno solo su questo telefono e offre
+  Esporta archivio e Importa da file.
+- Interruttore "Vibrazione" (acceso): un colpo leggero a ogni voto, due quando
+  lo scrutinio si completa, anche in Lettura schede (prima un colpo forte).
+
 ### 🎨 Isola in fondo (UI-016)
 - Sul telefono la barra Annulla e la barra di navigazione diventano una sola
   isola sospesa: Annulla col nome a sinistra, poi Archivio e Scrutinio.

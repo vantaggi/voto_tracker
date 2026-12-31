@@ -831,4 +831,30 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get listsRowHint => 'Salva, esporta o importa i candidati';
+
+  @override
+  String get themeTitle => 'Tema';
+
+  @override
+  String get themeSystem => 'Automatico';
+
+  @override
+  String get themeLight => 'Chiaro';
+
+  @override
+  String get themeDark => 'Scuro';
+
+  @override
+  String get hapticsTitle => 'Vibrazione';
+
+  @override
+  String get hapticsSubtitle =>
+      'Un colpo leggero a ogni voto, due a scrutinio completo';
+
+  @override
+  String get dataTitle => 'Dati';
+
+  @override
+  String get dataWhere =>
+      'Gli scrutini stanno solo su questo telefono. Per non perderli, esporta l\'archivio ogni tanto e tieni il file in un posto sicuro: da qui si può anche reimportare.';
 }
