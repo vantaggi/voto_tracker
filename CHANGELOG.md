@@ -43,6 +43,14 @@ Le sezioni sono generate dai commit convenzionali (vedi
   nel menu di una riga dell'archivio "Elimina" sta in fondo, dopo una linea.
 - Con "Rimuovi animazioni" tutto compare con una breve dissolvenza.
 
+### 🎨 Tasti in basso coerenti (UI-018)
+- Annulla e Ripeti hanno la stessa forma dell'isola anche in Lettura schede,
+  sul tablet e col telefono in orizzontale, larghi e messi come nella parte
+  sinistra dell'isola dello Scrutinio: stesso posto in ogni pagina, niente
+  sotto la colonna dei +. Via la vecchia riga fissa.
+- Nell'isola le icone restano a contorno anche sulla voce scelta.
+- Dettaglio dell'archivio: "Esporta" ha l'icona di scarica (salva un file).
+
 ### 🎨 Riepilogo a fascia (UI-017, voce 21)
 - Sul telefono il riepilogo in cima è una fascia da bordo a bordo, col testo
   allineato al titolo della barra; sul tablet resta la scheda.

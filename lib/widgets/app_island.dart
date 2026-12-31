@@ -4,7 +4,6 @@ import 'package:voto_tracker/l10n/l10n_ext.dart';
 import 'package:voto_tracker/providers/scrutiny_provider.dart';
 import 'package:voto_tracker/theme/app_motion.dart';
 import 'package:voto_tracker/utils/app_constants.dart';
-import 'package:voto_tracker/widgets/undo_bar.dart';
 
 /// Isola in fondo allo schermo sul telefono (UI-016): un unico riquadro
 /// sospeso con l'azione della pagina a sinistra e le due destinazioni a
@@ -78,7 +77,7 @@ class _IslandShell extends StatelessWidget {
 
   final Widget child;
 
-  /// Spazio in più a destra (bozza B: Annulla allineato a quello dell'isola).
+  /// Spazio in più a destra.
   final double end;
 
   @override
@@ -117,18 +116,20 @@ class _IslandShell extends StatelessWidget {
 
 /// Annulla / Ripeti con la forma dell'isola, dove l'isola non c'è: Lettura
 /// schede, tablet e telefono in orizzontale. Stessi tasti, stesso aspetto.
+///
+/// Larga e messa come la parte sinistra dell'isola dello Scrutinio: Annulla e
+/// Ripeti stanno nello stesso punto in ogni pagina e niente finisce sotto la
+/// colonna dei + (scelta di Cioti, bozza B del 31/12).
 class UndoIsland extends StatelessWidget {
   const UndoIsland({super.key});
 
-  static const String _variant = String.fromEnvironment('UNDO_VARIANT');
+  /// Spazio lasciato a destra: quello delle destinazioni e del separatore.
+  static const double endRoom =
+      2 * AppIsland.destinationWidth + 1 + 2 * AppSpacing.xs;
 
   @override
-  Widget build(BuildContext context) => _IslandShell(
-    end: _variant == 'left'
-        ? 2 * AppIsland.destinationWidth + 1 + 2 * AppSpacing.xs
-        : 0,
-    child: const _UndoSegment(),
-  );
+  Widget build(BuildContext context) =>
+      const _IslandShell(end: endRoom, child: _UndoSegment());
 }
 
 /// Fa sapere alle pagine che sotto c'è l'isola e quanto spazio lasciare.
@@ -193,14 +194,12 @@ class _Destinations extends StatelessWidget {
             children: [
               _Destination(
                 icon: Icons.inventory_2_outlined,
-                selectedIcon: Icons.inventory_2,
                 label: archive,
                 selected: index == 1,
                 onTap: () => onSelect(1),
               ),
               _Destination(
                 icon: Icons.how_to_vote_outlined,
-                selectedIcon: Icons.how_to_vote,
                 label: scrutiny,
                 selected: index == 0,
                 onTap: () => onSelect(0),
@@ -216,14 +215,14 @@ class _Destinations extends StatelessWidget {
 class _Destination extends StatelessWidget {
   const _Destination({
     required this.icon,
-    required this.selectedIcon,
     required this.label,
     required this.selected,
     required this.onTap,
   });
 
+  /// Sempre a contorno: la voce scelta si riconosce dallo sfondo e
+  /// dall'etichetta più marcata (Iconography; controllo UI, voce 14).
   final IconData icon;
-  final IconData selectedIcon;
   final String label;
   final bool selected;
   final VoidCallback onTap;
@@ -251,7 +250,7 @@ class _Destination extends StatelessWidget {
               SizedBox(
                 height: 28,
                 child: Icon(
-                  selected ? selectedIcon : icon,
+                  icon,
                   color: selected
                       ? cs.onSecondaryContainer
                       : cs.onSurfaceVariant,
@@ -431,4 +430,49 @@ class _NewScrutinySegment extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Le parti del testo di Annulla: il verbo (anche vuoto) e il nome in
+/// grassetto, scelte perché entrino in [width] senza puntini.
+(String verb, String name) undoLabelParts({
+  required String verb,
+  required String name,
+  required double width,
+  required TextStyle style,
+  required TextScaler textScaler,
+  required TextDirection textDirection,
+}) {
+  bool fits(String v, String n) {
+    final painter = TextPainter(
+      text: TextSpan(
+        style: style,
+        children: [
+          TextSpan(text: v),
+          TextSpan(
+            text: n,
+            style: const TextStyle(fontWeight: FontWeight.w700),
+          ),
+        ],
+      ),
+      textScaler: textScaler,
+      textDirection: textDirection,
+      maxLines: 1,
+    )..layout();
+    final ok = painter.width <= width;
+    painter.dispose();
+    return ok;
+  }
+
+  final words = name.trim().split(RegExp(r'\s+'));
+  // Solo i nomi di persona diventano "M. Bianchi": non "Candidato 3" né
+  // "Scheda bianca", dove la seconda parola non comincia con una maiuscola.
+  final rest = words.skip(1).join(' ');
+  final personName =
+      words.length > 1 && rest.isNotEmpty && rest[0] != rest[0].toLowerCase();
+  final short = personName ? '${words.first.characters.first}. $rest' : name;
+  final withVerb = '$verb ';
+  if (fits(withVerb, name)) return (withVerb, name);
+  if (fits(withVerb, short)) return (withVerb, short);
+  if (fits('', short)) return ('', short);
+  return ('', personName ? words.last : name);
 }
