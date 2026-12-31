@@ -342,22 +342,26 @@ class _UndoSegment extends StatelessWidget {
                         mainAxisAlignment: MainAxisAlignment.center,
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(
-                            l10n.undo,
-                            maxLines: 1,
-                            textScaler: scaler,
-                            style: theme.textTheme.labelSmall?.copyWith(
-                              color: p.canUndo ? cs.onSurfaceVariant : fg,
+                          // Se neanche la forma corta entra (320 dp, testo
+                          // grande) si rimpicciolisce invece di tagliarsi
+                          // (BUG-028).
+                          _ShrinkToFit(
+                            Text(
+                              l10n.undo,
+                              maxLines: 1,
+                              textScaler: scaler,
+                              style: theme.textTheme.labelSmall?.copyWith(
+                                color: p.canUndo ? cs.onSurfaceVariant : fg,
+                              ),
                             ),
                           ),
                           if (name != null)
-                            Text(
+                            _undoName(
+                              context,
                               name,
-                              maxLines: 1,
-                              softWrap: false,
-                              overflow: TextOverflow.fade,
-                              textScaler: scaler,
-                              style: nameStyle,
+                              nameStyle,
+                              scaler,
+                              box.maxWidth,
                             ),
                         ],
                       );
@@ -479,4 +483,50 @@ class _NewScrutinySegment extends StatelessWidget {
   if (fits(withVerb, short)) return (withVerb, short);
   if (fits('', short)) return ('', short);
   return ('', personName ? words.last : name);
+}
+
+/// Il nome sotto "Annulla": si stringe fino a tre quarti; oltre sfuma, perché
+/// più piccolo non si leggerebbe.
+Widget _undoName(
+  BuildContext context,
+  String name,
+  TextStyle style,
+  TextScaler scaler,
+  double maxWidth,
+) {
+  final painter = TextPainter(
+    text: TextSpan(text: name, style: style),
+    textDirection: Directionality.of(context),
+    textScaler: scaler,
+    maxLines: 1,
+  )..layout();
+  final width = painter.width;
+  painter.dispose();
+  final scale = width <= maxWidth
+      ? 1.0
+      : (maxWidth / width * 0.97).clamp(0.75, 1.0).toDouble();
+  return Text(
+    name,
+    maxLines: 1,
+    softWrap: false,
+    overflow: TextOverflow.fade,
+    textScaler: scaler,
+    style: scale == 1
+        ? style
+        : style.copyWith(fontSize: (style.fontSize ?? 14) * scale),
+  );
+}
+
+/// Una riga che, se non entra, si rimpicciolisce allineata all'inizio.
+class _ShrinkToFit extends StatelessWidget {
+  const _ShrinkToFit(this.child);
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => FittedBox(
+    fit: BoxFit.scaleDown,
+    alignment: AlignmentDirectional.centerStart,
+    child: child,
+  );
 }

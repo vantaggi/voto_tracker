@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
+import 'package:voto_tracker/widgets/fit_text.dart';
 import 'package:voto_tracker/l10n/l10n_ext.dart';
 import 'package:voto_tracker/providers/scrutiny_provider.dart';
 import 'package:voto_tracker/screens/app_settings_page.dart';
@@ -223,12 +224,13 @@ class _HomeAppBar extends StatelessWidget implements PreferredSizeWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text(
+          // Fra 320 e 360 dp, o col testo grande, il titolo si stringe
+          // prima dei puntini (BUG-028).
+          FitText(
             scrutiny == null
                 ? l10n.appTitle
                 : scrutinyDisplayTitle(context, scrutiny),
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
+            minScale: 0.7,
           ),
           Text(
             l10n.homeSubtitle(

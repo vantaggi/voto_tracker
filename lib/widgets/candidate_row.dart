@@ -321,6 +321,17 @@ class CandidateRow extends StatelessWidget {
         minScale: 0,
       );
       if (full < scale) return true;
+      // Anche il nome intero deve stare nelle sue due righe (BUG-028).
+      if (!FitText.fitsLines(
+        context,
+        localizedCandidateName(l10n, other),
+        style,
+        room,
+        2,
+        scale,
+      )) {
+        return true;
+      }
     }
     return false;
   }
@@ -417,10 +428,9 @@ class _NameAndShare extends StatelessWidget {
           Row(
             children: [
               Flexible(
-                child: Text(
+                child: FitText(
                   percent,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
+                  minScale: 0.6,
                   style: tt.bodyMedium?.copyWith(
                     color: cs.onSurfaceVariant,
                     fontFeatures: _tabular,

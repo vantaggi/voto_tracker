@@ -27,6 +27,14 @@ Le sezioni sono generate dai commit convenzionali (vedi
   parola, anche lunghi, a 320 dp e col testo grande: il nome va a capo fra le
   parole e si stringe se serve, la percentuale va sotto i voti; con molti
   candidati il nome non viene più tagliato in basso.
+- BUG-027: in Lettura schede e nel dettaglio dell'archivio il gesto Indietro
+  di Android mostra di nuovo l'anteprima: la pagina rientra verso il suo
+  pulsante mentre il dito scorre.
+- BUG-028: fra 320 e 360 dp (anche con lo schermo ingrandito dalle
+  impostazioni di Android) e col testo grande, nessuna parola spezzata nelle
+  righe dei candidati, nelle tessere di Lettura schede e nella scelta del
+  tema; titolo, nome del primo e schede rimanenti non finiscono più coi
+  puntini.
 
 ## [2.3.0] - 2026-12-31 (test chiuso sul Play Store, codice 9)
 

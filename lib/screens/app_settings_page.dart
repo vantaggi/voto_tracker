@@ -82,15 +82,25 @@ class AppSettingsPage extends StatelessWidget {
                       segments: [
                         ButtonSegment(
                           value: ThemeMode.system,
-                          label: Text(l10n.themeSystem),
+                          // Un'etichetta che non entra si rimpicciolisce, mai spezzata (BUG-028).
+                          label: FittedBox(
+                            fit: BoxFit.scaleDown,
+                            child: Text(l10n.themeSystem, maxLines: 1),
+                          ),
                         ),
                         ButtonSegment(
                           value: ThemeMode.light,
-                          label: Text(l10n.themeLight),
+                          label: FittedBox(
+                            fit: BoxFit.scaleDown,
+                            child: Text(l10n.themeLight, maxLines: 1),
+                          ),
                         ),
                         ButtonSegment(
                           value: ThemeMode.dark,
-                          label: Text(l10n.themeDark),
+                          label: FittedBox(
+                            fit: BoxFit.scaleDown,
+                            child: Text(l10n.themeDark, maxLines: 1),
+                          ),
                         ),
                       ],
                       selected: {appearance.themeMode},

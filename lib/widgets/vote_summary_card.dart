@@ -85,7 +85,11 @@ class _CountingSummary extends StatelessWidget {
     // nome e si stringe un poco prima di accorciarsi (controllo UI, voce 3).
     final headlineText = Padding(
       padding: sealRoom,
-      child: FitText(headline.isEmpty ? '\u00A0' : headline, style: big),
+      child: FitText(
+        headline.isEmpty ? '\u00A0' : headline,
+        style: big,
+        minScale: 0.4,
+      ),
     );
     final detailText = Padding(
       padding: sealRoom,
@@ -178,12 +182,11 @@ class _CountingSummary extends StatelessWidget {
                                       overflow: TextOverflow.ellipsis,
                                     ),
                                   )
-                                : Text(
+                                : FitText(
                                     l10n.summaryRemaining(
                                       provider.remainingVotes,
                                     ),
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
+                                    minScale: 0.6,
                                     style: tt.bodyLarge?.copyWith(
                                       color: secondary,
                                       fontFeatures: _tabular,
@@ -272,14 +275,9 @@ class _OneLine extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Text(
-      // Uno spazio non separabile tiene l'altezza della riga se il testo è
-      // vuoto.
-      text.isEmpty ? '\u00A0' : text,
-      style: style,
-      maxLines: 1,
-      overflow: TextOverflow.ellipsis,
-    );
+    // Uno spazio non separabile tiene l'altezza della riga se il testo è
+    // vuoto. Si stringe prima dei puntini (BUG-028).
+    return FitText(text.isEmpty ? '\u00A0' : text, style: style, minScale: 0.6);
   }
 }
 

@@ -9,6 +9,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:voto_tracker/main.dart';
 import 'package:voto_tracker/models/settings.dart';
 import 'package:voto_tracker/providers/scrutiny_provider.dart';
+import 'package:voto_tracker/screens/app_settings_page.dart';
 import 'package:voto_tracker/screens/home_page.dart';
 import 'package:voto_tracker/screens/projector_mode_screen.dart';
 
@@ -110,6 +111,51 @@ void main() {
         isEmpty,
       );
       expect(tester.takeException(), isNull);
+    });
+  }
+
+  /// I testi con [needle] che finiscono coi puntini.
+  List<String> ellipsized(WidgetTester tester, String needle) => [
+    for (final element in find.byType(RichText).evaluate())
+      if ((element.renderObject! as RenderParagraph).didExceedMaxLines &&
+          (element.renderObject! as RenderParagraph).text
+              .toPlainText()
+              .contains(needle))
+        (element.renderObject! as RenderParagraph).text.toPlainText(),
+  ];
+
+  // BUG-028: fra 320 e 360 dp (anche con lo zoom dello schermo di Android)
+  // le righe dei candidati, le tessere di Lettura schede e il tema
+  // spezzavano le parole; titolo e riepilogo mettevano i puntini.
+  for (final (size, scale) in [
+    (const Size(340, 714), 1.3),
+    (const Size(359, 754), 1.0),
+    (const Size(320, 672), 2.0),
+  ]) {
+    final label = '${size.width.toInt()} dp al ${(scale * 100).round()}%';
+    testWidgets('Home, Lettura schede e tema a $label', (tester) async {
+      final p = await pump(tester, size, textScale: scale);
+      await p.renameScrutiny(p.currentScrutinyId!, 'Rappresentanti 3ª B');
+      p
+        ..vote(0)
+        ..vote(0);
+      await tester.pumpAndSettle(const Duration(seconds: 3));
+      expect(ellipsized(tester, 'Rappresentanti'), isEmpty);
+      const words = ['Alessandro', 'Esposito', 'Maria', 'Teresa', 'Candidato'];
+      expect(splitWords(tester, words), isEmpty);
+      expect(ellipsized(tester, 'Maria Teresa'), isEmpty);
+      expect(ellipsized(tester, 'rimanenti'), isEmpty);
+
+      await tester.tap(find.byIcon(Icons.ballot_outlined));
+      await tester.pumpAndSettle();
+      expect(splitWords(tester, words), isEmpty);
+      expect(ellipsized(tester, 'Maria Teresa'), isEmpty);
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+
+      AppSettingsPage.open(tester.element(find.byType(HomePage)));
+      await tester.pumpAndSettle();
+      expect(splitWords(tester, ['Automatico', 'Chiaro', 'Scuro']), isEmpty);
     });
   }
 
