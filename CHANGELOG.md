@@ -43,6 +43,11 @@ Le sezioni sono generate dai commit convenzionali (vedi
   nel menu di una riga dell'archivio "Elimina" sta in fondo, dopo una linea.
 - Con "Rimuovi animazioni" tutto compare con una breve dissolvenza.
 
+### ♿ Alto contrasto (UI-017, voce 22)
+- Se sul telefono è attivo il testo ad alto contrasto, l'app usa temi più
+  marcati: testo secondario almeno 7:1 e bordi almeno 3:1, anche nel
+  proiettore.
+
 ### 🎨 Rifiniture (UI-017, voci 15, 16 e 20)
 - I voti cambiano nel verso del cambio: la cifra vecchia esce, poi entra la
   nuova, dentro lo stesso riquadro (niente si sposta).

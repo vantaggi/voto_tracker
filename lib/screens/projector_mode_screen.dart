@@ -78,7 +78,9 @@ class _ProjectorModeScreenState extends State<ProjectorModeScreen> {
     // Tema scuro sempre: più contrasto nelle stanze buie.
     return KeepScreenOn(
       child: Theme(
-        data: context.read<AppThemes>().dark,
+        data: MediaQuery.highContrastOf(context)
+            ? context.read<AppThemes>().highContrastDark
+            : context.read<AppThemes>().dark,
         child: Builder(
           builder: (context) {
             final cs = Theme.of(context).colorScheme;

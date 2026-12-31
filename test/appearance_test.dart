@@ -40,4 +40,32 @@ void main() {
     await Future<void>.delayed(Duration.zero);
     expect(reloaded.useSystemColors, isFalse);
   });
+
+  test('alto contrasto: testo 7:1 e bordi 3:1 su tutti i fondi', () {
+    // UI Constitution, Brand (controllo UI, voce 22).
+    double ratio(Color a, Color b) {
+      final la = a.computeLuminance(), lb = b.computeLuminance();
+      final hi = la > lb ? la : lb, lo = la > lb ? lb : la;
+      return (hi + 0.05) / (lo + 0.05);
+    }
+
+    for (final t in [
+      AppThemes.brand.highContrastLight,
+      AppThemes.brand.highContrastDark,
+    ]) {
+      final s = t.colorScheme;
+      for (final bg in [
+        s.surface,
+        s.surfaceContainerLow,
+        s.surfaceContainer,
+        s.surfaceContainerHigh,
+        s.surfaceContainerHighest,
+      ]) {
+        expect(ratio(s.onSurface, bg), greaterThanOrEqualTo(7));
+        expect(ratio(s.onSurfaceVariant, bg), greaterThanOrEqualTo(7));
+        expect(ratio(s.outline, bg), greaterThanOrEqualTo(3));
+        expect(ratio(s.outlineVariant, bg), greaterThanOrEqualTo(3));
+      }
+    }
+  });
 }

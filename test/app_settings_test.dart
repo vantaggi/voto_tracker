@@ -47,6 +47,11 @@ void main() {
   testWidgets('scegliere Scuro cambia il tema dell\'app', (tester) async {
     await openApp(tester, {});
     expect(themeMode(tester), ThemeMode.system);
+    // Col testo ad alto contrasto del telefono l'app usa i suoi temi più
+    // marcati (voce 22).
+    final app = tester.widget<MaterialApp>(find.byType(MaterialApp));
+    expect(app.highContrastTheme, isNotNull);
+    expect(app.highContrastDarkTheme, isNotNull);
     await openAppSettings(tester);
     expect(find.text('Automatico'), findsOneWidget);
     await tester.tap(find.text('Scuro'));

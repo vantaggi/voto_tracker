@@ -22,14 +22,23 @@ class AppTheme {
   /// solo se l'utente lo attiva) lo schema nasce da quel colore con la
   /// variante `tonalSpot` di Material You; senza, è lo schema carta e grafite
   /// di [brandScheme]. Carattere e forme sono gli stessi nei due casi.
-  static ThemeData build(Brightness brightness, {Color? systemPrimary}) {
-    final colorScheme = systemPrimary == null
+  ///
+  /// Con [highContrast] (testo ad alto contrasto del telefono) testo
+  /// secondario e bordi si scuriscono: testo almeno 7:1, bordi 3:1 (UI
+  /// Constitution, Brand; controllo UI, voce 22).
+  static ThemeData build(
+    Brightness brightness, {
+    Color? systemPrimary,
+    bool highContrast = false,
+  }) {
+    final base = systemPrimary == null
         ? brandScheme(brightness)
         : ColorScheme.fromSeed(
             seedColor: systemPrimary,
             brightness: brightness,
             dynamicSchemeVariant: DynamicSchemeVariant.tonalSpot,
           );
+    final colorScheme = highContrast ? _highContrast(base) : base;
     final textTheme = _textTheme(brightness, colorScheme);
 
     return ThemeData(
@@ -255,6 +264,18 @@ class AppTheme {
     );
   }
 
+  /// Testo secondario quasi come il principale, bordi netti.
+  static ColorScheme _highContrast(ColorScheme s) {
+    final light = s.brightness == Brightness.light;
+    return s.copyWith(
+      onSurfaceVariant: light
+          ? const Color(0xFF3A362E)
+          : const Color(0xFFDDD6C8),
+      outline: light ? const Color(0xFF5E584C) : const Color(0xFFB3AB9C),
+      outlineVariant: light ? const Color(0xFF7A7364) : const Color(0xFF8F8778),
+    );
+  }
+
   /// Testo M3 di sistema; titoli e numeri grandi in [displayFont].
   static TextTheme _textTheme(Brightness brightness, ColorScheme scheme) {
     final base =
@@ -279,14 +300,25 @@ class AppTheme {
 /// Coppia di temi effettivi dell'app (colore di sistema o brand), esposta via
 /// Provider alle schermate che forzano un tema (es. proiettore, sempre scuro).
 class AppThemes {
-  const AppThemes({required this.light, required this.dark});
+  const AppThemes({
+    required this.light,
+    required this.dark,
+    required this.highContrastLight,
+    required this.highContrastDark,
+  });
 
   final ThemeData light;
   final ThemeData dark;
 
+  /// Usati da soli quando il telefono chiede l'alto contrasto.
+  final ThemeData highContrastLight;
+  final ThemeData highContrastDark;
+
   static final AppThemes brand = AppThemes(
     light: AppTheme.lightTheme,
     dark: AppTheme.darkTheme,
+    highContrastLight: AppTheme.build(Brightness.light, highContrast: true),
+    highContrastDark: AppTheme.build(Brightness.dark, highContrast: true),
   );
 
   factory AppThemes.from({Color? systemPrimary}) => systemPrimary == null
@@ -294,5 +326,15 @@ class AppThemes {
       : AppThemes(
           light: AppTheme.build(Brightness.light, systemPrimary: systemPrimary),
           dark: AppTheme.build(Brightness.dark, systemPrimary: systemPrimary),
+          highContrastLight: AppTheme.build(
+            Brightness.light,
+            systemPrimary: systemPrimary,
+            highContrast: true,
+          ),
+          highContrastDark: AppTheme.build(
+            Brightness.dark,
+            systemPrimary: systemPrimary,
+            highContrast: true,
+          ),
         );
 }
