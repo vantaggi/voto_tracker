@@ -18,6 +18,21 @@ void main() {
       // 24 dp per gruppo con la scala 1: in 120 dp ne entrano 4 più i puntini.
       expect(painter.groupsThatFit(120), 4);
       expect(painter.groupsThatFit(10), 1);
+      // BUG-029: se tutti i gruppi entrano, niente puntini.
+      final big = TallyPainter(
+        votes: 6,
+        color: const Color(0xFF000000),
+        scale: 2,
+      );
+      expect(big.groupsDrawn(108), 2);
+      expect(
+        TallyPainter(
+          votes: 16,
+          color: const Color(0xFF000000),
+          scale: 2,
+        ).groupsDrawn(108),
+        1,
+      );
     });
 
     test('si ridisegnano solo se cambiano voti, colore o scala', () {

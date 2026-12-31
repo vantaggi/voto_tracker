@@ -63,6 +63,15 @@ class TallyPainter extends CustomPainter {
   int groupsThatFit(double width) =>
       math.max(1, (width - 18 * scale) ~/ _groupWidth);
 
+  /// Gruppi disegnati in [width]: tutti se entrano, altrimenti quelli che
+  /// lasciano posto ai puntini. Il posto per i puntini serve solo se non
+  /// entrano tutti: a 320 dp in Lettura schede 6 voti diventavano un gruppo e
+  /// "…" (BUG-029).
+  int groupsDrawn(double width) {
+    final groups = (votes / 5).ceil();
+    return groups * _groupWidth <= width ? groups : groupsThatFit(width);
+  }
+
   @override
   void paint(Canvas canvas, Size size) {
     if (votes <= 0) return;
@@ -71,7 +80,7 @@ class TallyPainter extends CustomPainter {
       ..strokeWidth = 2 * scale
       ..strokeCap = StrokeCap.round;
     final groups = (votes / 5).ceil();
-    final capacity = groupsThatFit(size.width);
+    final capacity = groupsDrawn(size.width);
     final drawn = math.min(groups, capacity);
     final top = 1.5 * scale;
     final bottom = size.height - 1.5 * scale;
