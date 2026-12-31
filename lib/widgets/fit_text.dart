@@ -25,14 +25,18 @@ class FitText extends StatelessWidget {
     final base = DefaultTextStyle.of(context).style.merge(style);
     return LayoutBuilder(
       builder: (context, constraints) {
-        final scale = fitScale(
+        final needed = fitScale(
           context,
           text,
           base,
           constraints.maxWidth,
           wholeLine: maxLines == 1,
-          minScale: minScale,
+          minScale: 0,
         );
+        final scale = needed.clamp(minScale, 1.0);
+        // Se anche col carattere al minimo una parola non entra, meglio una
+        // riga sola con i puntini che una parola spezzata a capo (BUG-026).
+        final lines = needed < minScale ? 1 : maxLines;
         return Text(
           text,
           style: scale == 1
@@ -43,7 +47,7 @@ class FitText extends StatelessWidget {
           strutStyle: scale == 1
               ? null
               : StrutStyle.fromTextStyle(base, forceStrutHeight: true),
-          maxLines: maxLines,
+          maxLines: lines,
           overflow: TextOverflow.ellipsis,
           textAlign: textAlign,
         );
@@ -74,6 +78,6 @@ class FitText extends StatelessWidget {
       painter.dispose();
     }
     if (widest <= maxWidth) return 1;
-    return (maxWidth / widest).clamp(minScale, 1.0);
+    return (maxWidth / widest).clamp(minScale, 1.0).toDouble();
   }
 }
