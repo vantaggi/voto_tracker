@@ -13,6 +13,14 @@ Le sezioni sono generate dai commit convenzionali (vedi
 
 ## [Unreleased]
 
+### 🎨 Barra Annulla ridisegnata (UI-014)
+- Annulla è un vero pulsante col nome in grassetto ("Annulla **Sara Verdi**"),
+  su fondo carta e staccato dalla barra di navigazione.
+- Ripeti è un quadrato da 48 dp sempre nello stesso punto, con il bordo pieno
+  quando serve e tenue quando è spento.
+- I nomi lunghi si accorciano ("Annulla M. Bianchi", poi "M. Bianchi"), mai con
+  i puntini; il lettore di schermo legge sempre il nome intero.
+
 ## [2.2.0] - 2026-12-30 (test chiuso sul Play Store, codice 8)
 
 ### 🧪 Regola sui test (DOC-007)

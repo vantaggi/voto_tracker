@@ -1,3 +1,4 @@
+import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
@@ -98,6 +99,7 @@ void main() {
   testWidgets('barra Annulla: sempre presente, annulla l\'ultimo voto', (
     tester,
   ) async {
+    final semantics = tester.ensureSemantics();
     final p = await pumpHome(tester, const Size(412, 915));
     // C'è già prima del primo voto, disattivata: non compare dal nulla.
     final bar = find.byType(UndoBar);
@@ -106,10 +108,10 @@ void main() {
     expect(find.text('Annulla'), findsOneWidget);
     expect(
       tester
-          .widget<TextButton>(
+          .widget<ButtonStyleButton>(
             find.ancestor(
               of: find.text('Annulla'),
-              matching: find.byWidgetPredicate((w) => w is TextButton),
+              matching: find.byWidgetPredicate((w) => w is ButtonStyleButton),
             ),
           )
           .onPressed,
@@ -119,10 +121,10 @@ void main() {
     p.renameCandidate(1, 'Bianchi');
     p.vote(1);
     await tester.pumpAndSettle();
-    expect(find.text('Annulla Bianchi'), findsOneWidget);
+    expect(find.bySemanticsLabel('Annulla Bianchi'), findsOneWidget);
     expect(tester.getTopLeft(bar), barTop);
 
-    await tester.tap(find.text('Annulla Bianchi'));
+    await tester.tap(find.bySemanticsLabel('Annulla Bianchi'));
     await tester.pumpAndSettle();
     expect(p.totalVotesAssigned, 0);
     // Ripeti dice cosa ripete (UI Constitution, UndoBar).
@@ -131,6 +133,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(p.candidates[1].votes, 1);
     expect(tester.getTopLeft(bar), barTop);
+    semantics.dispose();
   });
 
   testWidgets('barra Annulla: comandi lontani dalla colonna dei +', (
@@ -157,6 +160,63 @@ void main() {
     p.vote(0);
     await tester.pumpAndSettle();
     expect(tester.getCenter(find.byIcon(Icons.redo)), redo);
+  });
+
+  testWidgets('barra Annulla: il nome lungo si accorcia, mai coi puntini', (
+    tester,
+  ) async {
+    final semantics = tester.ensureSemantics();
+    final p = await pumpHome(tester, const Size(412, 915));
+    p.renameCandidate(0, 'Maria Antonietta De Santis Bevilacqua');
+    p.vote(0);
+    await tester.pumpAndSettle();
+    final label = find.descendant(
+      of: find.byType(UndoBar),
+      matching: find.byWidgetPredicate(
+        (w) => w is RichText && w.text.toPlainText().contains('Bevilacqua'),
+      ),
+    );
+    expect(label, findsOneWidget);
+    final paragraph = tester.renderObject<RenderParagraph>(label);
+    // Il testo entra nello spazio: niente sfumatura né puntini.
+    expect(paragraph.didExceedMaxLines, isFalse);
+    expect(
+      paragraph.textSize.width,
+      lessThanOrEqualTo(paragraph.size.width + 0.5),
+    );
+    // Il lettore di schermo sente sempre il nome intero.
+    expect(
+      find.bySemanticsLabel('Annulla Maria Antonietta De Santis Bevilacqua'),
+      findsOneWidget,
+    );
+    semantics.dispose();
+  });
+
+  test('testo di Annulla: nome intero, iniziale, senza verbo, cognome', () {
+    // Nel carattere dei test ogni lettera è larga quanto la dimensione.
+    (String, String) parts(double width) => undoLabelParts(
+      verb: 'Annulla',
+      name: 'Marco Bianchi',
+      width: width,
+      style: const TextStyle(fontSize: 10, fontFamily: 'FlutterTest'),
+      textScaler: TextScaler.noScaling,
+      textDirection: TextDirection.ltr,
+    );
+    expect(parts(1000), ('Annulla ', 'Marco Bianchi'));
+    expect(parts(180), ('Annulla ', 'M. Bianchi'));
+    expect(parts(100), ('', 'M. Bianchi'));
+    expect(parts(50), ('', 'Bianchi'));
+    // "Candidato 3" e "Scheda bianca" non si accorciano a "C. 3", "S. bianca".
+    (String, String) other(String name, double width) => undoLabelParts(
+      verb: 'Annulla',
+      name: name,
+      width: width,
+      style: const TextStyle(fontSize: 10, fontFamily: 'FlutterTest'),
+      textScaler: TextScaler.noScaling,
+      textDirection: TextDirection.ltr,
+    );
+    expect(other('Candidato 3', 150), ('', 'Candidato 3'));
+    expect(other('Scheda bianca', 50), ('', 'Scheda bianca'));
   });
 
   testWidgets('telefono in orizzontale: riepilogo accanto alla lista', (
