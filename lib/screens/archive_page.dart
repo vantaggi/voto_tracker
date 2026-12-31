@@ -8,6 +8,7 @@ import 'package:voto_tracker/providers/scrutiny_provider.dart';
 import 'package:voto_tracker/screens/app_settings_page.dart';
 import 'package:voto_tracker/services/archive_transfer_service.dart';
 import 'package:voto_tracker/utils/app_constants.dart';
+import 'package:voto_tracker/widgets/app_island.dart';
 import 'package:voto_tracker/widgets/vote_stacked_bar.dart';
 
 enum _ArchiveAction { open, duplicate, rename, export, delete }
@@ -87,18 +88,16 @@ class _ArchivePageState extends State<ArchivePage> {
           ),
         ],
       ),
-      floatingActionButton: FloatingActionButton.extended(
-        onPressed: () async {
-          final started = await showModalBottomSheet<bool>(
-            context: context,
-            showDragHandle: true,
-            builder: (_) => const _NewScrutinySheet(),
-          );
-          if (started == true) onOpened?.call();
-        },
-        icon: const Icon(Icons.add),
-        label: Text(l10n.newScrutiny),
-      ),
+      // Sul telefono "Nuovo scrutinio" sta nell'isola (UI-016): niente
+      // pulsante sospeso sopra di essa.
+      floatingActionButton: IslandScope.clearanceOf(context) != null
+          ? null
+          : FloatingActionButton.extended(
+              onPressed: () =>
+                  showNewScrutinySheet(context, onOpened: onOpened),
+              icon: const Icon(Icons.add),
+              label: Text(l10n.newScrutiny),
+            ),
       body: SafeArea(
         top: false,
         child: LayoutBuilder(
@@ -182,11 +181,11 @@ class _ArchivePageState extends State<ArchivePage> {
     );
 
     return ListView(
-      padding: const EdgeInsets.fromLTRB(
+      padding: EdgeInsets.fromLTRB(
         AppSpacing.l,
         AppSpacing.s,
         AppSpacing.l,
-        AppSpacing.bottomBarClearance,
+        IslandScope.clearanceOf(context) ?? AppSpacing.bottomBarClearance,
       ),
       children: [
         if (items.length > _searchThreshold)
@@ -806,6 +805,20 @@ class _ReadOnlyRow extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Apre la scelta del nuovo scrutinio (vuoto, da una lista, ...); se ne
+/// parte uno, chiama [onOpened]. Dal pulsante dell'Archivio o dall'isola.
+Future<void> showNewScrutinySheet(
+  BuildContext context, {
+  VoidCallback? onOpened,
+}) async {
+  final started = await showModalBottomSheet<bool>(
+    context: context,
+    showDragHandle: true,
+    builder: (_) => const _NewScrutinySheet(),
+  );
+  if (started == true) onOpened?.call();
 }
 
 /// Punto di partenza di un nuovo scrutinio (S3): vuoto, copia dei candidati
