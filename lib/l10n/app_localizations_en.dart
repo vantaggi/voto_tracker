@@ -812,4 +812,20 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get runoffUndecided => 'Runoff candidates not decided yet';
+
+  @override
+  String get discardChangesTitle => 'Discard changes?';
+
+  @override
+  String get discardChangesBody =>
+      'The settings you changed have not been saved.';
+
+  @override
+  String get keepEditing => 'Keep editing';
+
+  @override
+  String get discardChanges => 'Discard';
+
+  @override
+  String get listsRowHint => 'Save, export or import the candidates';
 }

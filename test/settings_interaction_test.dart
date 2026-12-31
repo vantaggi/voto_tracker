@@ -110,18 +110,11 @@ void main() {
     expect(minus.onPressed, isNull);
   });
 
-  testWidgets('lingua: dalle impostazioni a Impostazioni dell\'app', (
+  testWidgets('lingua: Impostazioni dell\'app dal menu della Home', (
     tester,
   ) async {
     await pumpApp(tester, const Size(412, 915));
-    await openHomeSettings(tester);
-    await tester.scrollUntilVisible(
-      find.text('App settings'),
-      200,
-      scrollable: settingsScrollable,
-    );
-    await tester.tap(find.text('App settings'));
-    await tester.pumpAndSettle();
+    await tapHomeMenuItem(tester, Icons.tune);
     expect(find.byType(AppSettingsPage), findsOneWidget);
 
     await tester.tap(find.text('Italiano'));
@@ -129,8 +122,6 @@ void main() {
     expect(find.text("Impostazioni dell'app"), findsOneWidget);
 
     await tester.tap(find.byType(BackButton));
-    await tester.pumpAndSettle();
-    await tester.tap(find.byType(CloseButton));
     await tester.pumpAndSettle();
     await tester.tap(find.byIcon(Icons.add).first);
     await tester.pumpAndSettle();
@@ -178,4 +169,86 @@ void main() {
       );
     });
   }
+
+  // Controllo UI del 31/12, voci 23-25.
+  testWidgets('telefono: la pagina sale dal basso sopra la Home', (
+    tester,
+  ) async {
+    await pumpApp(tester, const Size(412, 915));
+    await tester.tap(find.byIcon(Icons.more_vert));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byIcon(Icons.settings_outlined));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 100));
+    final top = tester.getTopLeft(find.byType(SettingsPage)).dy;
+    expect(top, greaterThan(100), reason: 'a metà apertura è ancora in basso');
+    expect(
+      find.byType(HomePage),
+      findsOneWidget,
+      reason: 'la Home resta sotto',
+    );
+    await tester.pumpAndSettle();
+    expect(tester.getTopLeft(find.byType(SettingsPage)).dy, 0);
+  });
+
+  testWidgets('la X con modifiche chiede prima di scartarle', (tester) async {
+    final p = await pumpApp(tester, const Size(412, 915));
+    await openHomeSettings(tester);
+    // Senza modifiche si chiude subito.
+    await tester.tap(find.byType(CloseButton));
+    await tester.pumpAndSettle();
+    expect(find.byType(SettingsPage), findsNothing);
+
+    await openHomeSettings(tester);
+    await tester.tap(find.byTooltip('Increase Voters'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byType(CloseButton));
+    await tester.pumpAndSettle();
+    expect(find.text('Discard changes?'), findsOneWidget);
+    await tester.tap(find.text('Keep editing'));
+    await tester.pumpAndSettle();
+    expect(find.byType(SettingsPage), findsOneWidget);
+
+    await tester.tap(find.byType(CloseButton));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Discard'));
+    await tester.pumpAndSettle();
+    expect(find.byType(SettingsPage), findsNothing);
+    expect(p.settings.totalVoters, 100, reason: 'niente salvato');
+  });
+
+  testWidgets('Salva applica a pagina chiusa, senza ritardi fissi', (
+    tester,
+  ) async {
+    final p = await pumpApp(tester, const Size(412, 915));
+    await openHomeSettings(tester);
+    await tester.tap(find.byTooltip('Increase Voters'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(FilledButton, 'Save'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(p.settings.totalVoters, 100, reason: 'la pagina si sta chiudendo');
+    await tester.pumpAndSettle();
+    expect(find.byType(SettingsPage), findsNothing);
+    expect(p.settings.totalVoters, 101);
+  });
+
+  testWidgets('regola di vittoria: riga nome-valore con la spunta', (
+    tester,
+  ) async {
+    await pumpApp(tester, const Size(412, 915), locale: 'it');
+    await openHomeSettings(tester);
+    await tester.scrollUntilVisible(
+      find.text('Regola di vittoria'),
+      200,
+      scrollable: settingsScrollable,
+    );
+    expect(find.byType(SegmentedButton<Object>), findsNothing);
+    await tester.tap(find.text('Regola di vittoria'));
+    await tester.pumpAndSettle();
+    expect(find.byIcon(Icons.check), findsOneWidget);
+    await tester.tap(find.text('Maggioranza assoluta').last);
+    await tester.pumpAndSettle();
+    expect(find.text('Metà più uno di'), findsOneWidget);
+  });
 }

@@ -815,4 +815,20 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get runoffUndecided => 'Da decidere chi va al ballottaggio';
+
+  @override
+  String get discardChangesTitle => 'Scartare le modifiche?';
+
+  @override
+  String get discardChangesBody =>
+      'Le impostazioni cambiate non sono state salvate.';
+
+  @override
+  String get keepEditing => 'Continua a modificare';
+
+  @override
+  String get discardChanges => 'Scarta';
+
+  @override
+  String get listsRowHint => 'Salva, esporta o importa i candidati';
 }

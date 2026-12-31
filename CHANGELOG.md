@@ -24,6 +24,16 @@ Le sezioni sono generate dai commit convenzionali (vedi
 - Condividi: "Condividi" piccolo sopra e il nome dello scrutinio come titolo.
 - Titoli delle barre in alto sempre a sinistra.
 
+### 🎨 Pagina Impostazioni (UI-016, voci 5 e 23-26)
+- Aperta dal menu ⋮, sale dal basso sopra la Home scurita e ci torna quando si
+  chiude; le modifiche si applicano a chiusura finita, senza ritardi fissi.
+- La X o il tasto indietro con modifiche non salvate chiedono "Scartare le
+  modifiche?".
+- Regola di vittoria e base della maggioranza come righe "nome → valore" che
+  aprono la scelta con la spunta.
+- Salva, esporta e importa lista in una riga "Liste di candidati".
+- "Impostazioni dell'app" ora sta nel menu ⋮ della Home (e dell'Archivio).
+
 ### 🎨 Barra Annulla ridisegnata (UI-015)
 - Annulla è un vero pulsante col nome in grassetto ("Annulla **Sara Verdi**"),
   su fondo carta e staccato dalla barra di navigazione.

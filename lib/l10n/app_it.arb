@@ -265,5 +265,10 @@
   "@pdfWinnerDetailValid": {"placeholders": {"votes": {"type": "String"}, "valid": {"type": "String"}, "percent": {"type": "String"}}},
   "exportVotesValidPercent": "{votes} su {valid} voti validi · {percent}",
   "@exportVotesValidPercent": {"placeholders": {"votes": {"type": "String"}, "valid": {"type": "String"}, "percent": {"type": "String"}}},
-  "runoffUndecided": "Da decidere chi va al ballottaggio"
+  "runoffUndecided": "Da decidere chi va al ballottaggio",
+  "discardChangesTitle": "Scartare le modifiche?",
+  "discardChangesBody": "Le impostazioni cambiate non sono state salvate.",
+  "keepEditing": "Continua a modificare",
+  "discardChanges": "Scarta",
+  "listsRowHint": "Salva, esporta o importa i candidati"
 }

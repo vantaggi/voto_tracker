@@ -1419,6 +1419,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Runoff candidates not decided yet'**
   String get runoffUndecided;
+
+  /// No description provided for @discardChangesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard changes?'**
+  String get discardChangesTitle;
+
+  /// No description provided for @discardChangesBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The settings you changed have not been saved.'**
+  String get discardChangesBody;
+
+  /// No description provided for @keepEditing.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep editing'**
+  String get keepEditing;
+
+  /// No description provided for @discardChanges.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard'**
+  String get discardChanges;
+
+  /// No description provided for @listsRowHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Save, export or import the candidates'**
+  String get listsRowHint;
 }
 
 class _AppLocalizationsDelegate

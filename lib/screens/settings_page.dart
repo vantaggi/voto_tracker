@@ -115,22 +115,63 @@ class _SettingsPageState extends State<SettingsPage> {
     final provider = context.read<ScrutinyProvider>();
     final useAsDefaults = _useAsDefaults;
     final hadDefaults = provider.defaultSettings != null;
+    final route = ModalRoute.of(context);
     FocusScope.of(context).unfocus();
     Navigator.pop(context);
-    // Si applica a chiusura avvenuta: la Home ricostruita non trova più la
-    // pagina in mezzo all'animazione.
-    Future.delayed(const Duration(milliseconds: 150), () {
-      try {
-        provider.updateSettings(newSettings);
-        if (useAsDefaults) {
-          provider.setDefaultSettingsFromCurrent();
-        } else if (hadDefaults) {
-          provider.setDefaultSettingsFromCurrent(clear: true);
-        }
-      } catch (e) {
-        debugPrint("Error saving settings: $e");
+    // Si applica quando la pagina è chiusa davvero, a fine animazione: la Home
+    // ricostruita a metà chiusura non trovava più la pagina. Prima c'era un
+    // ritardo fisso di 150 ms, tarato sulla vecchia chiusura (voce 5).
+    void apply() {
+      provider.updateSettings(newSettings);
+      if (useAsDefaults) {
+        provider.setDefaultSettingsFromCurrent();
+      } else if (hadDefaults) {
+        provider.setDefaultSettingsFromCurrent(clear: true);
       }
-    });
+    }
+
+    if (route != null) {
+      route.completed.then((_) => apply());
+    } else {
+      apply();
+    }
+  }
+
+  /// Vero se il modulo è diverso da com'era all'apertura.
+  bool get _dirty {
+    final hadDefaults =
+        context.read<ScrutinyProvider>().defaultSettings != null;
+    final now = Map.of(_pendingSettings().toJson());
+    final before = Map.of(_initial.toJson());
+    for (final m in [now, before]) {
+      m.remove('expectedBeforeClose');
+    }
+    return _useAsDefaults != hadDefaults || now.toString() != before.toString();
+  }
+
+  /// X o indietro con modifiche non salvate: prima di buttarle si chiede
+  /// (voce 24). Senza modifiche si chiude e basta.
+  Future<void> _confirmDiscard() async {
+    final l10n = context.l10n;
+    final navigator = Navigator.of(context);
+    final discard = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(l10n.discardChangesTitle),
+        content: Text(l10n.discardChangesBody),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: Text(l10n.keepEditing),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: Text(l10n.discardChanges),
+          ),
+        ],
+      ),
+    );
+    if (discard == true && mounted) navigator.pop();
   }
 
   @override
@@ -143,156 +184,239 @@ class _SettingsPageState extends State<SettingsPage> {
       _pendingSettings(),
     );
     final minVoters = _minVoters;
-    return Scaffold(
-      appBar: AppBar(
-        leading: const CloseButton(),
-        // Titolo breve: quello lungo non entrava nella barra (voce 9).
-        title: Text(l10n.settingsTooltip),
-        actions: [
-          // UI-014: spazio anche a sinistra. Col titolo centrato che ci sta
-          // per pochi dp, la barra di Flutter lo appoggia al pulsante.
-          Padding(
-            padding: const EdgeInsetsDirectional.only(
-              start: AppSpacing.s,
-              end: AppSpacing.m,
-            ),
-            child: FilledButton(
-              style: lost > 0
-                  ? FilledButton.styleFrom(
-                      backgroundColor: cs.error,
-                      foregroundColor: cs.onError,
-                    )
-                  : null,
-              onPressed: _save,
-              child: Text(lost > 0 ? l10n.saveAndReset : l10n.save),
-            ),
-          ),
-        ],
-      ),
-      body: SafeArea(
-        top: false,
-        child: ListView(
-          padding: const EdgeInsets.symmetric(vertical: AppSpacing.s),
-          children: [
-            _GroupHeader(l10n.settingsGroupBallots),
-            _NumberStepper(
-              key: const ValueKey('votersStepper'),
-              label: l10n.settingsVoters,
-              hint: minVoters > 1
-                  ? l10n.settingsVotersMin(minVoters)
-                  : l10n.settingsVotersHint,
-              controller: _votersController,
-              min: minVoters,
-              max: _maxVoters,
-              onChanged: () => setState(() {}),
-            ),
-            _NumberStepper(
-              key: const ValueKey('candidatesStepper'),
-              label: l10n.settingsCandidates,
-              hint: l10n.settingsCandidatesHint(
-                AppStrings.minParticipants,
-                AppStrings.maxParticipants,
+    return PopScope(
+      canPop: !_dirty,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) _confirmDiscard();
+      },
+      child: Scaffold(
+        appBar: AppBar(
+          leading: const CloseButton(),
+          // Titolo breve: quello lungo non entrava nella barra (voce 9).
+          title: Text(l10n.settingsTooltip),
+          actions: [
+            // UI-014: spazio anche a sinistra. Col titolo centrato che ci sta
+            // per pochi dp, la barra di Flutter lo appoggia al pulsante.
+            Padding(
+              padding: const EdgeInsetsDirectional.only(
+                start: AppSpacing.s,
+                end: AppSpacing.m,
               ),
-              controller: _candidatesController,
-              min: AppStrings.minParticipants,
-              max: AppStrings.maxParticipants,
-              onChanged: () => setState(() {}),
-            ),
-            SwitchListTile(
-              title: Text(l10n.blankVotes),
-              value: _showBlankVotes,
-              onChanged: (value) => setState(() => _showBlankVotes = value),
-            ),
-            SwitchListTile(
-              title: Text(l10n.spoiledVotes),
-              value: _showNullVotes,
-              onChanged: (value) => setState(() => _showNullVotes = value),
-            ),
-            if (lost > 0)
-              Padding(
-                key: const ValueKey('settingsResetWarning'),
-                padding: const EdgeInsets.fromLTRB(
-                  AppSpacing.l,
-                  AppSpacing.s,
-                  AppSpacing.l,
-                  0,
-                ),
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Icon(Icons.warning_amber_rounded, color: cs.error),
-                    const SizedBox(width: AppSpacing.m),
-                    Expanded(
-                      child: Text(
-                        l10n.settingsResetWarning(lost),
-                        style: tt.bodyMedium?.copyWith(color: cs.error),
-                      ),
-                    ),
-                  ],
-                ),
+              child: FilledButton(
+                style: lost > 0
+                    ? FilledButton.styleFrom(
+                        backgroundColor: cs.error,
+                        foregroundColor: cs.onError,
+                      )
+                    : null,
+                onPressed: _save,
+                child: Text(lost > 0 ? l10n.saveAndReset : l10n.save),
               ),
-            const _GroupDivider(),
-            _GroupHeader(l10n.settingsGroupRules),
-            _buildRulesSection(context),
-            SwitchListTile(
-              title: Text(l10n.useAsDefaults),
-              subtitle: Text(l10n.useAsDefaultsHint),
-              value: _useAsDefaults,
-              onChanged: (v) => setState(() => _useAsDefaults = v),
-            ),
-            const _GroupDivider(),
-            _GroupHeader(l10n.settingsGroupLists),
-            ListTile(
-              leading: const Icon(Icons.playlist_add),
-              title: Text(l10n.saveAsList),
-              onTap: () => _saveAsList(context),
-            ),
-            ListTile(
-              leading: const Icon(Icons.download),
-              title: Text(l10n.listExportFile),
-              onTap: () async {
-                final provider = context.read<ScrutinyProvider>();
-                await ConfigurationService.exportConfiguration(
-                  provider.candidates,
-                );
-              },
-            ),
-            ListTile(
-              leading: const Icon(Icons.upload),
-              title: Text(l10n.listImportFile),
-              onTap: () async {
-                final scrutiny = context.read<ScrutinyProvider>();
-                final messenger = ScaffoldMessenger.of(context);
-                final loadedMsg = l10n.configLoaded;
-                final invalidMsg = l10n.configImportInvalid;
-                final List<Candidate>? candidates;
-                try {
-                  candidates = await ConfigurationService.importConfiguration();
-                } catch (e) {
-                  debugPrint('Configurazione non valida: $e');
-                  messenger.showSnackBar(SnackBar(content: Text(invalidMsg)));
-                  return;
-                }
-                if (candidates != null && context.mounted) {
-                  Navigator.pop(context);
-                  scrutiny.loadConfiguration(candidates);
-                  messenger.showSnackBar(SnackBar(content: Text(loadedMsg)));
-                }
-              },
-            ),
-            const _GroupDivider(),
-            ListTile(
-              leading: const Icon(Icons.language),
-              title: Text(l10n.appSettingsTitle),
-              subtitle: Text(l10n.appSettingsSubtitle),
-              trailing: const Icon(Icons.chevron_right),
-              onTap: () => AppSettingsPage.open(context),
             ),
           ],
+        ),
+        body: SafeArea(
+          top: false,
+          child: ListView(
+            padding: const EdgeInsets.symmetric(vertical: AppSpacing.s),
+            children: [
+              _GroupHeader(l10n.settingsGroupBallots),
+              _NumberStepper(
+                key: const ValueKey('votersStepper'),
+                label: l10n.settingsVoters,
+                hint: minVoters > 1
+                    ? l10n.settingsVotersMin(minVoters)
+                    : l10n.settingsVotersHint,
+                controller: _votersController,
+                min: minVoters,
+                max: _maxVoters,
+                onChanged: () => setState(() {}),
+              ),
+              _NumberStepper(
+                key: const ValueKey('candidatesStepper'),
+                label: l10n.settingsCandidates,
+                hint: l10n.settingsCandidatesHint(
+                  AppStrings.minParticipants,
+                  AppStrings.maxParticipants,
+                ),
+                controller: _candidatesController,
+                min: AppStrings.minParticipants,
+                max: AppStrings.maxParticipants,
+                onChanged: () => setState(() {}),
+              ),
+              SwitchListTile(
+                title: Text(l10n.blankVotes),
+                value: _showBlankVotes,
+                onChanged: (value) => setState(() => _showBlankVotes = value),
+              ),
+              SwitchListTile(
+                title: Text(l10n.spoiledVotes),
+                value: _showNullVotes,
+                onChanged: (value) => setState(() => _showNullVotes = value),
+              ),
+              if (lost > 0)
+                Padding(
+                  key: const ValueKey('settingsResetWarning'),
+                  padding: const EdgeInsets.fromLTRB(
+                    AppSpacing.l,
+                    AppSpacing.s,
+                    AppSpacing.l,
+                    0,
+                  ),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Icon(Icons.warning_amber_rounded, color: cs.error),
+                      const SizedBox(width: AppSpacing.m),
+                      Expanded(
+                        child: Text(
+                          l10n.settingsResetWarning(lost),
+                          style: tt.bodyMedium?.copyWith(color: cs.error),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              const _GroupDivider(),
+              _GroupHeader(l10n.settingsGroupRules),
+              _buildRulesSection(context),
+              SwitchListTile(
+                title: Text(l10n.useAsDefaults),
+                subtitle: Text(l10n.useAsDefaultsHint),
+                value: _useAsDefaults,
+                onChanged: (v) => setState(() => _useAsDefaults = v),
+              ),
+              const _GroupDivider(),
+              // Le liste sono azioni, non impostazioni: una riga che porta alle
+              // tre azioni (voce 26). Impostazioni dell'app sta nel menu ⋮
+              // della Home, non più qui dove si perdevano le modifiche (voce 26).
+              ListTile(
+                leading: const Icon(Icons.playlist_add),
+                title: Text(l10n.settingsGroupLists),
+                subtitle: Text(l10n.listsRowHint),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => _openLists(context),
+              ),
+            ],
+          ),
         ),
       ),
     );
   }
+
+  /// Salva, esporta o importa i candidati, in un foglio dal basso.
+  Future<void> _openLists(BuildContext context) async {
+    final l10n = context.l10n;
+    final action = await showModalBottomSheet<int>(
+      context: context,
+      showDragHandle: true,
+      builder: (sheet) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(
+                AppSpacing.l,
+                0,
+                AppSpacing.l,
+                AppSpacing.s,
+              ),
+              child: Text(
+                l10n.settingsGroupLists,
+                style: Theme.of(sheet).textTheme.titleLarge,
+              ),
+            ),
+            ListTile(
+              leading: const Icon(Icons.playlist_add),
+              title: Text(l10n.saveAsList),
+              onTap: () => Navigator.pop(sheet, 0),
+            ),
+            ListTile(
+              leading: const Icon(Icons.download),
+              title: Text(l10n.listExportFile),
+              onTap: () => Navigator.pop(sheet, 1),
+            ),
+            ListTile(
+              leading: const Icon(Icons.upload),
+              title: Text(l10n.listImportFile),
+              onTap: () => Navigator.pop(sheet, 2),
+            ),
+            const SizedBox(height: AppSpacing.s),
+          ],
+        ),
+      ),
+    );
+    if (!context.mounted || action == null) return;
+    switch (action) {
+      case 0:
+        await _saveAsList(context);
+      case 1:
+        await ConfigurationService.exportConfiguration(
+          context.read<ScrutinyProvider>().candidates,
+        );
+      case 2:
+        await _importList(context);
+    }
+  }
+
+  Future<void> _importList(BuildContext context) async {
+    final l10n = context.l10n;
+    final scrutiny = context.read<ScrutinyProvider>();
+    final messenger = ScaffoldMessenger.of(context);
+    final loadedMsg = l10n.configLoaded;
+    final invalidMsg = l10n.configImportInvalid;
+    final List<Candidate>? candidates;
+    try {
+      candidates = await ConfigurationService.importConfiguration();
+    } catch (e) {
+      debugPrint('Configurazione non valida: $e');
+      messenger.showSnackBar(SnackBar(content: Text(invalidMsg)));
+      return;
+    }
+    if (candidates != null && context.mounted) {
+      Navigator.pop(context);
+      scrutiny.loadConfiguration(candidates);
+      messenger.showSnackBar(SnackBar(content: Text(loadedMsg)));
+    }
+  }
+
+  /// Una scelta fra poche voci, con la spunta su quella attuale (README,
+  /// "Settings and choices are name-value rows").
+  Future<T?> _choose<T>(
+    BuildContext context,
+    String title,
+    T current,
+    List<(T, String)> options,
+  ) => showModalBottomSheet<T>(
+    context: context,
+    showDragHandle: true,
+    builder: (sheet) => SafeArea(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(
+              AppSpacing.l,
+              0,
+              AppSpacing.l,
+              AppSpacing.s,
+            ),
+            child: Text(title, style: Theme.of(sheet).textTheme.titleLarge),
+          ),
+          for (final (value, label) in options)
+            ListTile(
+              title: Text(label),
+              selected: value == current,
+              trailing: value == current ? const Icon(Icons.check) : null,
+              onTap: () => Navigator.pop(sheet, value),
+            ),
+          const SizedBox(height: AppSpacing.s),
+        ],
+      ),
+    ),
+  );
 
   Future<void> _saveAsList(BuildContext context) async {
     final l10n = context.l10n;
@@ -316,67 +440,61 @@ class _SettingsPageState extends State<SettingsPage> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.l),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(l10n.victoryRuleTitle, style: textTheme.titleMedium),
-              const SizedBox(height: AppSpacing.s),
-              SizedBox(
-                width: double.infinity,
-                child: SegmentedButton<VictoryRule>(
-                  showSelectedIcon: false,
-                  segments: [
-                    ButtonSegment(
-                      value: VictoryRule.plurality,
-                      label: Text(l10n.rulePlurality),
-                    ),
-                    ButtonSegment(
-                      value: VictoryRule.absoluteMajority,
-                      label: Text(l10n.ruleAbsoluteMajority),
-                    ),
-                  ],
-                  selected: {_rule},
-                  onSelectionChanged: (s) => setState(() => _rule = s.first),
-                ),
-              ),
-              if (_rule == VictoryRule.absoluteMajority) ...[
-                const SizedBox(height: AppSpacing.m),
-                // WIN-001: base della maggioranza assoluta.
-                Text(l10n.majorityBaseTitle, style: textTheme.titleSmall),
-                const SizedBox(height: AppSpacing.s),
-                SizedBox(
-                  width: double.infinity,
-                  child: SegmentedButton<MajorityBase>(
-                    showSelectedIcon: false,
-                    segments: [
-                      ButtonSegment(
-                        value: MajorityBase.allBallots,
-                        label: Text(l10n.majorityBaseAllBallots),
-                      ),
-                      ButtonSegment(
-                        value: MajorityBase.validVotes,
-                        label: Text(l10n.majorityBaseValidVotes),
-                      ),
-                    ],
-                    selected: {_base},
-                    onSelectionChanged: (s) => setState(() => _base = s.first),
-                  ),
-                ),
-                Padding(
-                  padding: const EdgeInsets.only(top: AppSpacing.s),
-                  child: Text(
-                    _base == MajorityBase.allBallots
-                        ? l10n.ruleAbsoluteMajorityHint
-                        : l10n.ruleAbsoluteMajorityValidHint,
-                    style: textTheme.bodySmall,
-                  ),
-                ),
-              ],
-            ],
+        // Righe nome-valore: il tocco apre la scelta con la spunta (voce 25).
+        ListTile(
+          title: Text(l10n.victoryRuleTitle),
+          subtitle: Text(
+            _rule == VictoryRule.plurality
+                ? l10n.rulePlurality
+                : l10n.ruleAbsoluteMajority,
           ),
+          trailing: const Icon(Icons.chevron_right),
+          onTap: () async {
+            final picked = await _choose(
+              context,
+              l10n.victoryRuleTitle,
+              _rule,
+              [
+                (VictoryRule.plurality, l10n.rulePlurality),
+                (VictoryRule.absoluteMajority, l10n.ruleAbsoluteMajority),
+              ],
+            );
+            if (picked != null) setState(() => _rule = picked);
+          },
         ),
+        if (_rule == VictoryRule.absoluteMajority) ...[
+          // WIN-001: base della maggioranza assoluta.
+          ListTile(
+            title: Text(l10n.majorityBaseTitle),
+            subtitle: Text(
+              _base == MajorityBase.allBallots
+                  ? l10n.majorityBaseAllBallots
+                  : l10n.majorityBaseValidVotes,
+            ),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () async {
+              final picked = await _choose(
+                context,
+                l10n.majorityBaseTitle,
+                _base,
+                [
+                  (MajorityBase.allBallots, l10n.majorityBaseAllBallots),
+                  (MajorityBase.validVotes, l10n.majorityBaseValidVotes),
+                ],
+              );
+              if (picked != null) setState(() => _base = picked);
+            },
+          ),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.l),
+            child: Text(
+              _base == MajorityBase.allBallots
+                  ? l10n.ruleAbsoluteMajorityHint
+                  : l10n.ruleAbsoluteMajorityValidHint,
+              style: textTheme.bodySmall,
+            ),
+          ),
+        ],
         const SizedBox(height: AppSpacing.s),
         SwitchListTile(
           title: Text(l10n.quorumTitle),

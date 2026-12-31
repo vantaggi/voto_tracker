@@ -350,5 +350,10 @@
   "@pdfWinnerDetailValid": {"placeholders": {"votes": {"type": "String"}, "valid": {"type": "String"}, "percent": {"type": "String"}}},
   "exportVotesValidPercent": "{votes} of {valid} valid votes · {percent}",
   "@exportVotesValidPercent": {"placeholders": {"votes": {"type": "String"}, "valid": {"type": "String"}, "percent": {"type": "String"}}},
-  "runoffUndecided": "Runoff candidates not decided yet"
+  "runoffUndecided": "Runoff candidates not decided yet",
+  "discardChangesTitle": "Discard changes?",
+  "discardChangesBody": "The settings you changed have not been saved.",
+  "keepEditing": "Keep editing",
+  "discardChanges": "Discard",
+  "listsRowHint": "Save, export or import the candidates"
 }
