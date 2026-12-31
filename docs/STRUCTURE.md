@@ -47,6 +47,7 @@ lib/
 │
 ├── widgets/
 │   ├── app_island.dart                # Isola in fondo sul telefono: Annulla / Nuovo scrutinio, Archivio, Scrutinio
+│   ├── fit_text.dart                  # Testo che non spezza le parole: stringe il carattere, poi i puntini
 │   ├── vote_summary_card.dart         # Riepilogo: barra impilata, schede, chi è in testa, esito
 │   ├── vote_stacked_bar.dart          # Barra impilata dei voti (Home, Archivio, Lettura, Proiettore, Condividi)
 │   ├── candidate_row.dart             # Righe dei candidati e "Altre schede" (bianche, nulle)
@@ -75,7 +76,8 @@ lib/
 │   └── social_share_service.dart      # Screenshot di SocialResultsCard → condivisione PNG
 │
 ├── theme/
-│   ├── app_motion.dart                # Durate del movimento (token UI Constitution), azzerate con "Rimuovi animazioni"
+│   ├── app_motion.dart                # Durate e curve del movimento (token UI Constitution), azzerate con "Rimuovi animazioni"
+│   ├── modal_page_route.dart          # Pagina che sale dal basso (Impostazioni dal menu ⋮)
 │   ├── app_theme.dart                 # Tema Material 3: schema carta e grafite (o colore di sistema), Bitter, light/dark
 │   ├── candidate_palette.dart         # Colori dei candidati (HCT) e colore del testo sopra
 │   └── trend_colors.dart              # ThemeExtension: verde/rosso dello swing
