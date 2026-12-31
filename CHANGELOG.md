@@ -13,6 +13,17 @@ Le sezioni sono generate dai commit convenzionali (vedi
 
 ## [Unreleased]
 
+### 🎨 Testi che non entrano (UI-016, controllo UI del 31/12)
+- Nessuna parola spezzata a metà: i nomi lunghi si stringono un poco e, se
+  ancora non ci stanno (telefono piccolo, testo grande), vanno su una riga
+  propria sopra i pulsanti, uguale per tutte le righe.
+- Riepilogo: "In testa · mancano 8 voti" sopra e il nome intero sotto, come
+  "ELETTO"; nel pareggio compaiono i nomi.
+- Impostazioni dello scrutinio: titolo "Impostazioni"; col testo grande nome e
+  spiegazione stanno sopra e i pulsanti − + sotto, il numero ha più spazio.
+- Condividi: "Condividi" piccolo sopra e il nome dello scrutinio come titolo.
+- Titoli delle barre in alto sempre a sinistra.
+
 ### 🎨 Barra Annulla ridisegnata (UI-015)
 - Annulla è un vero pulsante col nome in grassetto ("Annulla **Sara Verdi**"),
   su fondo carta e staccato dalla barra di navigazione.

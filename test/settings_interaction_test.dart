@@ -40,7 +40,7 @@ void main() {
     await openHomeSettings(tester);
     expect(find.byType(SettingsPage), findsOneWidget);
     expect(find.byType(Dialog), findsNothing);
-    expect(find.text('Count settings'), findsOneWidget);
+    expect(find.text('Settings'), findsOneWidget);
 
     await tester.tap(find.byType(CloseButton));
     await tester.pumpAndSettle();

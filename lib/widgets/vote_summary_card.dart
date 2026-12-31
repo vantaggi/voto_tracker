@@ -6,6 +6,7 @@ import 'package:voto_tracker/models/candidate.dart';
 import 'package:voto_tracker/providers/scrutiny_provider.dart';
 import 'package:voto_tracker/utils/app_constants.dart';
 import 'package:voto_tracker/widgets/export_sheet.dart';
+import 'package:voto_tracker/widgets/fit_text.dart';
 import 'package:voto_tracker/widgets/vote_stacked_bar.dart';
 import 'package:voto_tracker/widgets/winner_seal.dart';
 
@@ -71,9 +72,11 @@ class _CountingSummary extends StatelessWidget {
     final sealRoom = EdgeInsetsDirectional.only(
       end: winner == null ? 0 : AppDimensions.winnerSealSize + AppSpacing.s,
     );
+    // Il nome non si taglia più dopo "In testa": la riga grande è solo il
+    // nome e si stringe un poco prima di accorciarsi (controllo UI, voce 3).
     final headlineText = Padding(
       padding: sealRoom,
-      child: _OneLine(headline, style: big),
+      child: FitText(headline.isEmpty ? '\u00A0' : headline, style: big),
     );
     final detailText = Padding(
       padding: sealRoom,
@@ -91,9 +94,10 @@ class _CountingSummary extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  // L'esito ha l'etichetta sopra ("ELETTO" e il nome); durante lo
-                  // scrutinio la riga grande è chi è in testa e sotto quanto manca.
-                  if (outcome) ...[
+                  // L'etichetta sta sopra e il nome sotto, sempre: "ELETTO" e il
+                  // nome a esito deciso, "In testa · mancano 8 voti" e il nome
+                  // durante lo scrutinio. Scrutinio vuoto: titolo e invito.
+                  if (outcome || _leaders.isNotEmpty) ...[
                     detailText,
                     headlineText,
                   ] else ...[
@@ -219,24 +223,31 @@ class _CountingSummary extends StatelessWidget {
         detail: _outcomeDetail(l10n),
       );
     }
-    // Tutti quelli col massimo dei voti: il rank a parità segue l'ordine di
-    // inserimento, quindi da solo non vede i pareggi in testa.
-    final real = provider.candidates.where((c) => !c.isTechnical);
-    final top = real.fold(0, (m, c) => c.votes > m ? c.votes : m);
-    final leaders = [
-      for (final c in real)
-        if (top > 0 && c.votes == top) c,
-    ];
+    final leaders = _leaders;
     if (leaders.isEmpty) {
       return (headline: l10n.summaryEmptyTitle, detail: l10n.summaryEmptyHint);
     }
     final toWin = provider.votesUntilMajority;
+    final label = leaders.length == 1
+        ? l10n.summaryLeadingLabel
+        : l10n.summaryLeadingTie;
     return (
-      headline: leaders.length == 1
-          ? l10n.summaryLeading(leaders.first.name)
-          : l10n.summaryLeadingTie,
-      detail: toWin != null && toWin > 0 ? l10n.votesToWin(toWin) : '',
+      headline: leaders.map((c) => c.name).join(', '),
+      detail: toWin != null && toWin > 0
+          ? l10n.summaryLeadingNeed(label, toWin)
+          : label,
     );
+  }
+
+  /// Tutti quelli col massimo dei voti: il rank a parità segue l'ordine di
+  /// inserimento, quindi da solo non vede i pareggi in testa.
+  List<Candidate> get _leaders {
+    final real = provider.candidates.where((c) => !c.isTechnical);
+    final top = real.fold(0, (m, c) => c.votes > m ? c.votes : m);
+    return [
+      for (final c in real)
+        if (top > 0 && c.votes == top) c,
+    ];
   }
 }
 

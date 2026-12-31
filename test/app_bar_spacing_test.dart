@@ -66,7 +66,7 @@ void main() {
 
       for (var width = 320.0; width < 600; width++) {
         await resize(width);
-        final title = tester.getRect(find.text('Impostazioni dello scrutinio'));
+        final title = tester.getRect(find.text('Impostazioni'));
         final save = tester.getRect(find.byType(FilledButton));
         final close = tester.getRect(find.byType(CloseButton));
         expect(

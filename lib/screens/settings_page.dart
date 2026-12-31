@@ -8,6 +8,7 @@ import 'package:voto_tracker/providers/scrutiny_provider.dart';
 import 'package:voto_tracker/screens/app_settings_page.dart';
 import 'package:voto_tracker/services/configuration_service.dart';
 import 'package:voto_tracker/utils/app_constants.dart';
+import 'package:voto_tracker/widgets/fit_text.dart';
 
 /// Larghezza del campo numerico tra − e +.
 const double _stepperFieldWidth = 88;
@@ -145,7 +146,8 @@ class _SettingsPageState extends State<SettingsPage> {
     return Scaffold(
       appBar: AppBar(
         leading: const CloseButton(),
-        title: Text(l10n.settingsTitle),
+        // Titolo breve: quello lungo non entrava nella barra (voce 9).
+        title: Text(l10n.settingsTooltip),
         actions: [
           // UI-014: spazio anche a sinistra. Col titolo centrato che ci sta
           // per pochi dp, la barra di Flutter lo appoggia al pulsante.
@@ -493,55 +495,91 @@ class _NumberStepper extends StatelessWidget {
     final tt = Theme.of(context).textTheme;
     final cs = Theme.of(context).colorScheme;
     final value = _value;
+    final text = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(label, style: tt.titleMedium),
+        Text(hint, style: tt.bodyMedium?.copyWith(color: cs.onSurfaceVariant)),
+      ],
+    );
+    // Il riquadro del numero cresce col testo grande, così "300" ci sta.
+    final fieldWidth = MediaQuery.textScalerOf(context)
+        .scale(_stepperFieldWidth)
+        .clamp(_stepperFieldWidth, 160.0);
+    final controls = Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        IconButton.outlined(
+          tooltip: l10n.stepperDecrease(label),
+          onPressed: value > min ? () => _set(value - 1) : null,
+          icon: const Icon(Icons.remove),
+        ),
+        const SizedBox(width: AppSpacing.s),
+        SizedBox(
+          width: fieldWidth,
+          child: Semantics(
+            label: label,
+            child: TextField(
+              controller: controller,
+              textAlign: TextAlign.center,
+              keyboardType: TextInputType.number,
+              inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+              style: tt.titleLarge?.copyWith(
+                fontFeatures: const [FontFeature.tabularFigures()],
+              ),
+              decoration: const InputDecoration(isDense: true),
+              onChanged: (_) => onChanged(),
+            ),
+          ),
+        ),
+        const SizedBox(width: AppSpacing.s),
+        IconButton.outlined(
+          tooltip: l10n.stepperIncrease(label),
+          onPressed: value < max ? () => _set(value + 1) : null,
+          icon: const Icon(Icons.add),
+        ),
+      ],
+    );
     return Padding(
       padding: const EdgeInsets.symmetric(
         horizontal: AppSpacing.l,
         vertical: AppSpacing.s,
       ),
-      child: Row(
-        children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          // Accanto ai pulsanti solo se l'etichetta ci sta intera; se no
+          // (schermo stretto, testo grande) sopra, e i pulsanti sotto a
+          // destra: le parole non si spezzano più a metà (voce 1).
+          final controlsWidth =
+              2 * AppTouch.minTarget + 2 * AppSpacing.s + fieldWidth;
+          final room = constraints.maxWidth - controlsWidth - AppSpacing.s;
+          final fits =
+              room >= 120 &&
+              FitText.fitScale(
+                    context,
+                    label,
+                    DefaultTextStyle.of(context).style.merge(tt.titleMedium),
+                    room,
+                  ) ==
+                  1;
+          if (fits) {
+            return Row(
               children: [
-                Text(label, style: tt.titleMedium),
-                Text(
-                  hint,
-                  style: tt.bodyMedium?.copyWith(color: cs.onSurfaceVariant),
-                ),
+                Expanded(child: text),
+                const SizedBox(width: AppSpacing.s),
+                controls,
               ],
-            ),
-          ),
-          IconButton.outlined(
-            tooltip: l10n.stepperDecrease(label),
-            onPressed: value > min ? () => _set(value - 1) : null,
-            icon: const Icon(Icons.remove),
-          ),
-          const SizedBox(width: AppSpacing.s),
-          SizedBox(
-            width: _stepperFieldWidth,
-            child: Semantics(
-              label: label,
-              child: TextField(
-                controller: controller,
-                textAlign: TextAlign.center,
-                keyboardType: TextInputType.number,
-                inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-                style: tt.titleLarge?.copyWith(
-                  fontFeatures: const [FontFeature.tabularFigures()],
-                ),
-                decoration: const InputDecoration(isDense: true),
-                onChanged: (_) => onChanged(),
-              ),
-            ),
-          ),
-          const SizedBox(width: AppSpacing.s),
-          IconButton.outlined(
-            tooltip: l10n.stepperIncrease(label),
-            onPressed: value < max ? () => _set(value + 1) : null,
-            icon: const Icon(Icons.add),
-          ),
-        ],
+            );
+          }
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              text,
+              const SizedBox(height: AppSpacing.s),
+              Align(alignment: AlignmentDirectional.centerEnd, child: controls),
+            ],
+          );
+        },
       ),
     );
   }

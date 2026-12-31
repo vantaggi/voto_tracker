@@ -39,7 +39,10 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Tocca + per contare la prima scheda.'), findsNothing);
     expect(find.text('97 rimanenti'), findsOneWidget);
-    expect(find.textContaining('In testa Rossi'), findsOneWidget);
+    // Sopra l'etichetta, sotto il nome intero (controllo UI, voce 3); il
+    // nome compare anche nella sua riga.
+    expect(find.textContaining('In testa · mancano'), findsOneWidget);
+    expect(find.text('Rossi'), findsNWidgets(2));
     expect(find.text('3 di 100 schede'), findsOneWidget);
 
     p.updateSettings(Settings(totalVoters: 3));
@@ -56,11 +59,13 @@ void main() {
     p.vote(0);
     p.vote(1);
     await tester.pumpAndSettle();
-    expect(find.text('Pareggio in testa'), findsOneWidget);
-    expect(find.textContaining('In testa Rossi'), findsNothing);
+    expect(find.textContaining('Pareggio in testa'), findsOneWidget);
+    expect(find.text('Rossi, Candidato 2'), findsOneWidget);
     p.vote(1);
     await tester.pumpAndSettle();
-    expect(find.text('In testa Candidato 2'), findsOneWidget);
+    expect(find.textContaining('Pareggio in testa'), findsNothing);
+    expect(find.textContaining('In testa ·'), findsOneWidget);
+    expect(find.text('Candidato 2'), findsWidgets);
   });
 
   testWidgets('al primo voto i + non si spostano (FIX-014)', (tester) async {

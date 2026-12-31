@@ -682,6 +682,18 @@ abstract class AppLocalizations {
   /// **'{name} is leading'**
   String summaryLeading(String name);
 
+  /// No description provided for @summaryLeadingLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Leading'**
+  String get summaryLeadingLabel;
+
+  /// No description provided for @summaryLeadingNeed.
+  ///
+  /// In en, this message translates to:
+  /// **'{label} · {count, plural, =1{1 vote to win} other{{count} votes to win}}'**
+  String summaryLeadingNeed(String label, int count);
+
   /// No description provided for @summaryLeadingTie.
   ///
   /// In en, this message translates to:
@@ -975,12 +987,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{name}, {votes, plural, =1{1 vote} other{{votes} votes}}'**
   String ballotTileSemantics(String name, int votes);
-
-  /// No description provided for @exportSheetTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Share “{title}”'**
-  String exportSheetTitle(String title);
 
   /// No description provided for @exportDataLabel.
   ///
