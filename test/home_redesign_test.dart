@@ -11,7 +11,6 @@ import 'package:voto_tracker/widgets/charts/compare_chart.dart';
 import 'package:voto_tracker/widgets/charts/trend_chart.dart';
 import 'package:voto_tracker/widgets/candidate_row.dart';
 import 'package:voto_tracker/widgets/app_island.dart';
-import 'package:voto_tracker/widgets/undo_bar.dart';
 import 'package:voto_tracker/widgets/vote_summary_card.dart';
 
 /// Ridisegno della Home (R2-R6): riepilogo, righe, barra Annulla, grafici.
@@ -114,7 +113,7 @@ void main() {
     final p = await pumpHome(tester, const Size(412, 915));
     // Sul telefono la barra Annulla non c'è: Annulla sta nell'isola, già
     // prima del primo voto, spento.
-    expect(find.byType(UndoBar), findsNothing);
+    expect(find.byType(UndoIsland), findsNothing);
     final island = find.byType(AppIsland);
     expect(island, findsOneWidget);
     final islandTop = tester.getTopLeft(island);
@@ -255,7 +254,7 @@ void main() {
     final rows = tester.getTopRight(find.byType(CandidateGroup));
     expect(summary.dx, greaterThanOrEqualTo(rows.dx));
     // Almeno due righe di candidati visibili sopra la barra Annulla.
-    final barTop = tester.getTopLeft(find.byType(UndoBar)).dy;
+    final barTop = tester.getTopLeft(find.byType(UndoIsland)).dy;
     final second = find.byType(CandidateRow).at(1);
     expect(tester.getBottomLeft(second).dy, lessThanOrEqualTo(barTop));
   });

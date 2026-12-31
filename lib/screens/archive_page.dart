@@ -738,7 +738,9 @@ class _ArchiveDetail extends StatelessWidget {
             ),
             TextButton.icon(
               onPressed: () => _exportOne(context, scrutiny),
-              icon: const Icon(Icons.share),
+              // Salva un file, non apre Condividi: icona di scarica, come
+              // "Esporta archivio" nelle Impostazioni dell'app.
+              icon: const Icon(Icons.download),
               label: Text(l10n.archiveExportOne),
             ),
           ],

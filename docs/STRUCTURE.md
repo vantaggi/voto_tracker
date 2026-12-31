@@ -47,14 +47,13 @@ lib/
 │
 ├── widgets/
 │   ├── anchored_menu.dart             # Menu ⋮ sotto il pulsante, cresce dall'angolo (M1)
-│   ├── app_island.dart                # Isola in fondo sul telefono: Annulla / Nuovo scrutinio, Archivio, Scrutinio
+│   ├── app_island.dart                # Isola in fondo: Annulla / Nuovo scrutinio, Archivio, Scrutinio; UndoIsland altrove
 │   ├── fit_text.dart                  # Testo che non spezza le parole: stringe il carattere, poi i puntini
 │   ├── number_roll.dart               # Numero che cambia nel verso del cambio (C9 NumberRoll)
 │   ├── vote_summary_card.dart         # Riepilogo: barra impilata, schede, chi è in testa, esito
 │   ├── vote_stacked_bar.dart          # Barra impilata dei voti (Home, Archivio, Lettura, Proiettore, Condividi)
 │   ├── candidate_row.dart             # Righe dei candidati e "Altre schede" (bianche, nulle)
 │   ├── edit_candidate_dialog.dart     # Dialog "Modifica candidato" (nome, colore, risultato precedente)
-│   ├── undo_bar.dart                  # Barra Annulla / Ripeti fissa (orizzontale, tablet, Lettura schede)
 │   ├── tally_marks.dart               # Stanghette a gruppi di cinque (righe della Home, tessere della Lettura)
 │   ├── winner_seal.dart               # Bollino a biscotto del vincitore nel riepilogo
 │   ├── charts_card.dart               # Card apribile Andamento / Confronto
