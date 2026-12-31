@@ -10,8 +10,10 @@ import 'package:voto_tracker/main.dart';
 import 'package:voto_tracker/models/settings.dart';
 import 'package:voto_tracker/providers/scrutiny_provider.dart';
 import 'package:voto_tracker/screens/app_settings_page.dart';
+import 'package:voto_tracker/screens/ballot_reading_screen.dart';
 import 'package:voto_tracker/screens/home_page.dart';
 import 'package:voto_tracker/screens/projector_mode_screen.dart';
+import 'package:voto_tracker/widgets/tally_marks.dart';
 
 import 'home_test_utils.dart';
 
@@ -159,9 +161,127 @@ void main() {
     });
   }
 
+  // BUG-029: sul Pixel_9a a 320 dp col testo al 200% (Android 14+, non
+  // lineare) la percentuale diventava "30.0…", "90 remaini…" e il nome del
+  // primo coi puntini. In inglese e in italiano.
+  for (final locale in ['en', 'it']) {
+    testWidgets('320 dp, testo al 200% di Android, $locale', (tester) async {
+      tester.view.physicalSize = const Size(320, 718);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      SharedPreferences.setMockInitialValues({'locale': locale});
+      await tester.pumpWidget(
+        Builder(
+          builder: (context) => MediaQuery(
+            data: MediaQueryData.fromView(View.of(context))
+                .copyWith(textScaler: const AndroidTextScaler200()),
+            child: const VotoTrackerApp(),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      final p = Provider.of<ScrutinyProvider>(
+        tester.element(find.byType(HomePage)),
+        listen: false,
+      );
+      p.updateSettings(Settings(totalVoters: 100));
+      p.renameCandidate(0, 'Massimiliano Della Valle Costantini');
+      p.renameCandidate(1, 'Alessandra Bianchi-Ferraris');
+      for (final i in [0, 0, 0, 0, 0, 0, 1, 1, 1, 2]) {
+        p.vote(i);
+      }
+      await tester.pumpAndSettle(const Duration(seconds: 3));
+      expect(ellipsized(tester, 'Massimiliano'), isEmpty);
+      expect(ellipsized(tester, '%'), isEmpty);
+      expect(ellipsized(tester, '90 '), isEmpty);
+      expect(
+        splitWords(tester, ['Massimiliano', 'Costantini', 'Alessandra']),
+        isEmpty,
+      );
+
+      // Lettura schede: nomi interi, mai sopra le stanghette.
+      await tester.tap(find.byIcon(Icons.ballot_outlined));
+      await tester.pumpAndSettle();
+      expect(ellipsized(tester, 'Massimiliano'), isEmpty);
+      expect(ellipsized(tester, 'Alessandra'), isEmpty);
+      expect(
+        splitWords(tester, ['Massimiliano', 'Costantini', 'Alessandra']),
+        isEmpty,
+      );
+      for (final n in [
+        'Massimiliano Della Valle Costantini',
+        'Alessandra Bianchi-Ferraris',
+      ]) {
+        final label = find.descendant(
+          of: find.byType(BallotReadingScreen),
+          matching: find.text(n),
+        );
+        final name = tester.getRect(label);
+        final tile = tester.getRect(
+          find.ancestor(of: label, matching: find.byType(InkWell)).first,
+        );
+        final marks = tester.getRect(
+          find
+              .descendant(
+                of: find.ancestor(of: label, matching: find.byType(InkWell)),
+                matching: find.byType(TallyMarks),
+              )
+              .first,
+        );
+        expect(tile.contains(name.topLeft), isTrue);
+        expect(name.bottom, lessThanOrEqualTo(marks.top), reason: n);
+      }
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+
+      await openHomeProjector(tester);
+      expect(
+        splitWords(tester, ['Massimiliano', 'Costantini', 'Alessandra']),
+        isEmpty,
+      );
+      expect(tester.takeException(), isNull);
+    });
+  }
+
   testWidgets('impostazioni col testo al 200%', (tester) async {
     await pump(tester, const Size(360, 780));
     await openHomeSettings(tester);
     expect(splitWords(tester, ['Votanti', 'Candidati', 'Almeno']), isEmpty);
   });
+}
+
+/// L'ingrandimento del testo di Android 14+ al 200%: non lineare, i
+/// caratteri piccoli raddoppiano, quelli grandi crescono meno (tabella di
+/// `FontScaleConverterFactory`, interpolata come fa Android). Col fattore
+/// lineare dei test il difetto BUG-029 non si vedeva.
+class AndroidTextScaler200 extends TextScaler {
+  const AndroidTextScaler200();
+
+  static const _sp = [8.0, 10, 12, 14, 18, 20, 24, 30, 100];
+  static const _dp = [16.0, 20, 24, 26, 30, 34, 36, 38, 100];
+
+  @override
+  double scale(double fontSize) {
+    if (fontSize <= _sp.first) return fontSize * 2;
+    for (var i = 1; i < _sp.length; i++) {
+      if (fontSize <= _sp[i]) {
+        final t = (fontSize - _sp[i - 1]) / (_sp[i] - _sp[i - 1]);
+        return _dp[i - 1] + (_dp[i] - _dp[i - 1]) * t;
+      }
+    }
+    return fontSize;
+  }
+
+  @override
+  double get textScaleFactor => 2;
+
+  @override
+  TextScaler clamp({double minScaleFactor = 0, double maxScaleFactor = 1e9}) =>
+      maxScaleFactor < 2 ? TextScaler.linear(maxScaleFactor) : this;
+
+  @override
+  bool operator ==(Object other) => other is AndroidTextScaler200;
+
+  @override
+  int get hashCode => 200;
 }

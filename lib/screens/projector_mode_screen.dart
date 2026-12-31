@@ -568,13 +568,18 @@ class _ProjectorName extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final base = DefaultTextStyle.of(context).style.merge(style);
+    // In pixel già ingranditi: l'ingrandimento di Android 14+ non è lineare
+    // (BUG-029).
+    final base = FitText.scaledStyle(
+      context,
+      DefaultTextStyle.of(context).style.merge(style),
+    );
     return LayoutBuilder(
       builder: (context, constraints) {
         final painter = TextPainter(
           text: TextSpan(text: 'Ag', style: base),
           textDirection: Directionality.of(context),
-          textScaler: MediaQuery.textScalerOf(context),
+          textScaler: TextScaler.noScaling,
           maxLines: 1,
         )..layout();
         final line = painter.height;
@@ -591,13 +596,15 @@ class _ProjectorName extends StatelessWidget {
             scale = (room / line).clamp(0.0, 1.0);
           }
         }
-        return FitText(
-          name,
-          style: scale == 1
-              ? base
-              : base.copyWith(fontSize: (base.fontSize ?? 14) * scale),
-          maxLines: lines,
-          minScale: _nameMinScale,
+        return MediaQuery.withNoTextScaling(
+          child: FitText(
+            name,
+            style: scale == 1
+                ? base
+                : base.copyWith(fontSize: base.fontSize! * scale),
+            maxLines: lines,
+            minScale: _nameMinScale,
+          ),
         );
       },
     );

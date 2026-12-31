@@ -494,10 +494,13 @@ Widget _undoName(
   TextScaler scaler,
   double maxWidth,
 ) {
+  // In pixel già ingranditi: l'ingrandimento di Android 14+ non è lineare
+  // (BUG-029).
+  final px = style.copyWith(fontSize: scaler.scale(style.fontSize ?? 14));
   final painter = TextPainter(
-    text: TextSpan(text: name, style: style),
+    text: TextSpan(text: name, style: px),
     textDirection: Directionality.of(context),
-    textScaler: scaler,
+    textScaler: TextScaler.noScaling,
     maxLines: 1,
   )..layout();
   final width = painter.width;
@@ -510,10 +513,8 @@ Widget _undoName(
     maxLines: 1,
     softWrap: false,
     overflow: TextOverflow.fade,
-    textScaler: scaler,
-    style: scale == 1
-        ? style
-        : style.copyWith(fontSize: (style.fontSize ?? 14) * scale),
+    textScaler: TextScaler.noScaling,
+    style: px.copyWith(fontSize: px.fontSize! * scale),
   );
 }
 

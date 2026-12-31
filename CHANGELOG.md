@@ -35,6 +35,11 @@ Le sezioni sono generate dai commit convenzionali (vedi
   righe dei candidati, nelle tessere di Lettura schede e nella scelta del
   tema; titolo, nome del primo e schede rimanenti non finiscono più coi
   puntini.
+- BUG-029: col testo grande di Android 14+ (che ingrandisce di più i caratteri
+  piccoli) percentuali, schede rimanenti e nome del primo non finiscono più
+  coi puntini; in Lettura schede i nomi lunghi o col trattino restano interi
+  e non toccano più le stanghette, e i puntini accanto alle stanghette
+  compaiono solo quando i gruppi non entrano davvero.
 
 ## [2.3.0] - 2026-12-31 (test chiuso sul Play Store, codice 9)
 

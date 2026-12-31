@@ -323,7 +323,12 @@ class _CandidateTileState extends State<_CandidateTile> {
             fit: StackFit.expand,
             children: [
               Padding(
-                padding: const EdgeInsets.all(AppSpacing.l),
+                // Sopra e sotto lo spazio di numero e stanghette: il nome non
+                // li tocca mai e resta al centro (BUG-029).
+                padding: const EdgeInsets.symmetric(
+                  horizontal: AppSpacing.l,
+                  vertical: AppDimensions.tallyHeightLarge + AppSpacing.m,
+                ),
                 // Il nome è già grande (24-28 sp): ingrandito, le parole non
                 // stanno più nella tessera e si spezzano a metà. Come sui
                 // display da guardare di sfuggita resta fisso (UI
@@ -335,7 +340,7 @@ class _CandidateTileState extends State<_CandidateTile> {
                     child: FitText(
                       name,
                       maxLines: 3,
-                      minScale: 0.6,
+                      minScale: 0.45,
                       keepLineHeight: false,
                       textAlign: TextAlign.center,
                       style:
