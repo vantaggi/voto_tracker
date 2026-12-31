@@ -69,7 +69,7 @@ class _SinglePane extends StatelessWidget {
         child: const _WithUndoBar(
           child: _CountingList(
             header: [
-              VoteSummaryCard(),
+              _SummaryBandOrCard(),
               SizedBox(height: AppSpacing.l),
             ],
             footer: [
@@ -123,23 +123,64 @@ class _CountingList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ListView(
-      // Sotto l'isola la lista lascia il suo spazio, così l'ultima riga si
-      // raggiunge sempre.
-      padding: EdgeInsets.fromLTRB(
-        AppSpacing.l,
-        AppSpacing.s,
-        AppSpacing.l,
-        IslandScope.clearanceOf(context) ?? AppSpacing.l,
-      ),
-      children: [
-        ...header,
-        const CandidateGroup(),
-        const OtherBallotsGroup(),
-        ...footer,
-      ],
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        // Sul telefono il riepilogo è una fascia da bordo a bordo (voce 21):
+        // la lista non ha margini laterali propri, li ha ogni altro blocco.
+        final band = constraints.maxWidth < AppDimensions.compactBreakpoint;
+        return _BandScope(
+          band: band,
+          child: ListView(
+            // Sotto l'isola la lista lascia il suo spazio, così l'ultima riga
+            // si raggiunge sempre.
+            padding: EdgeInsets.fromLTRB(
+              band ? 0 : AppSpacing.l,
+              band ? 0 : AppSpacing.s,
+              band ? 0 : AppSpacing.l,
+              IslandScope.clearanceOf(context) ?? AppSpacing.l,
+            ),
+            children: [
+              for (final w in [
+                ...header,
+                const CandidateGroup(),
+                const OtherBallotsGroup(),
+                ...footer,
+              ])
+                band && w is! _SummaryBandOrCard
+                    ? Padding(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: AppSpacing.l,
+                        ),
+                        child: w,
+                      )
+                    : w,
+            ],
+          ),
+        );
+      },
     );
   }
+}
+
+/// Dice al riepilogo se la lista lo vuole a fascia.
+class _BandScope extends InheritedWidget {
+  const _BandScope({required this.band, required super.child});
+
+  final bool band;
+
+  @override
+  bool updateShouldNotify(_BandScope old) => old.band != band;
+}
+
+/// Il riepilogo come fascia o come scheda, secondo la lista che lo contiene.
+class _SummaryBandOrCard extends StatelessWidget {
+  const _SummaryBandOrCard();
+
+  @override
+  Widget build(BuildContext context) => VoteSummaryCard(
+    band:
+        context.dependOnInheritedWidgetOfExactType<_BandScope>()?.band ?? false,
+  );
 }
 
 /// Il conteggio con la barra Annulla fissa sotto (FIX-017). Sul telefono in
