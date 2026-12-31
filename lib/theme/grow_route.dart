@@ -1,5 +1,6 @@
 import 'dart:ui' show lerpDouble;
 
+import 'package:flutter/services.dart' show PredictiveBackEvent;
 import 'package:material_ui/material_ui.dart';
 import 'package:voto_tracker/theme/app_motion.dart';
 
@@ -24,6 +25,10 @@ class GrowFromRoute<T> extends PageRoute<T> {
   final WidgetBuilder builder;
   final double originRadius;
   Rect? _lastRect;
+
+  /// Vero dall'inizio di un gesto Indietro fino alla fine della chiusura (o
+  /// al ritorno a tutto schermo): niente molla, si segue il dito.
+  bool _followFinger = false;
 
   @override
   bool get opaque => false;
@@ -66,6 +71,17 @@ class GrowFromRoute<T> extends PageRoute<T> {
     Animation<double> secondaryAnimation,
     Widget child,
   ) {
+    return _GrowBackGesture(
+      route: this,
+      child: _buildGrow(context, animation, child),
+    );
+  }
+
+  Widget _buildGrow(
+    BuildContext context,
+    Animation<double> animation,
+    Widget child,
+  ) {
     if (MediaQuery.disableAnimationsOf(context)) {
       return FadeTransition(opacity: animation, child: child);
     }
@@ -91,8 +107,15 @@ class GrowFromRoute<T> extends PageRoute<T> {
           // ricreerebbe la pagina e ne perderebbe lo stato.
           final full = Offset.zero & constraints.biggest;
           final settled = animation.isCompleted;
+          if (settled && !popGestureInProgress) _followFinger = false;
           final from = settled ? full : (_originRect(context) ?? _lastRect);
-          final t = from == null || settled ? 1.0 : space.value;
+          // Durante il gesto Indietro il contenitore segue il dito senza
+          // molla: il rimbalzo lo farebbe sbordare oltre lo schermo.
+          final t = from == null || settled
+              ? 1.0
+              : _followFinger
+              ? animation.value
+              : space.value;
           final rect = Rect.lerp(from ?? full, full, t)!;
           final radius = lerpDouble(originRadius, 0, t.clamp(0.0, 1.0))!;
           final opacity = settled
@@ -114,6 +137,83 @@ class GrowFromRoute<T> extends PageRoute<T> {
       ),
     );
   }
+}
+
+/// Fin dove il gesto Indietro di Android fa rientrare la pagina prima di
+/// lasciarla andare: abbastanza per vedere dove torna, non tanto da
+/// nasconderla.
+const double _backPreviewDepth = 0.5;
+
+/// Indietro predittivo di Android (BUG-027): mentre il dito scorre, la pagina
+/// rientra verso il suo pulsante; se il gesto si annulla torna a tutto
+/// schermo, se si conferma finisce di rientrare. Le pagine normali lo hanno
+/// da `PredictiveBackPageTransitionsBuilder`, che qui non si usa.
+class _GrowBackGesture extends StatefulWidget {
+  const _GrowBackGesture({required this.route, required this.child});
+
+  final GrowFromRoute<dynamic> route;
+  final Widget child;
+
+  @override
+  State<_GrowBackGesture> createState() => _GrowBackGestureState();
+}
+
+class _GrowBackGestureState extends State<_GrowBackGesture>
+    with WidgetsBindingObserver {
+  bool _active = false;
+
+  double _progress(PredictiveBackEvent e) => 1 - e.progress * _backPreviewDepth;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  @override
+  bool handleStartBackGesture(PredictiveBackEvent backEvent) {
+    final route = widget.route;
+    if (backEvent.isButtonEvent ||
+        !route.isCurrent ||
+        !route.popGestureEnabled) {
+      return false;
+    }
+    _active = true;
+    route._followFinger = true;
+    route.handleStartBackGesture(progress: _progress(backEvent));
+    return true;
+  }
+
+  @override
+  void handleUpdateBackGestureProgress(PredictiveBackEvent backEvent) {
+    if (!_active) return;
+    widget.route.handleUpdateBackGestureProgress(
+      progress: _progress(backEvent),
+    );
+  }
+
+  @override
+  void handleCancelBackGesture() {
+    if (!_active) return;
+    _active = false;
+    widget.route.handleCancelBackGesture();
+  }
+
+  @override
+  void handleCommitBackGesture() {
+    if (!_active) return;
+    _active = false;
+    widget.route.handleCommitBackGesture();
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.child;
 }
 
 class _RectClipper extends CustomClipper<RRect> {

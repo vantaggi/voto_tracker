@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/semantics.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
+import 'package:voto_tracker/widgets/fit_text.dart';
 import 'package:voto_tracker/l10n/l10n_ext.dart';
 import 'package:voto_tracker/models/candidate.dart';
 import 'package:voto_tracker/providers/scrutiny_provider.dart';
@@ -330,10 +331,12 @@ class _CandidateTileState extends State<_CandidateTile> {
                 child: Center(
                   child: MediaQuery.withClampedTextScaling(
                     maxScaleFactor: _tileNameMaxScale,
-                    child: Text(
+                    // A capo solo fra le parole (BUG-028).
+                    child: FitText(
                       name,
                       maxLines: 3,
-                      overflow: TextOverflow.ellipsis,
+                      minScale: 0.6,
+                      keepLineHeight: false,
                       textAlign: TextAlign.center,
                       style:
                           (widget.large ? tt.headlineMedium : tt.headlineSmall)
