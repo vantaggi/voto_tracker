@@ -40,6 +40,9 @@ Le sezioni sono generate dai commit convenzionali (vedi
   coi puntini; in Lettura schede i nomi lunghi o col trattino restano interi
   e non toccano più le stanghette, e i puntini accanto alle stanghette
   compaiono solo quando i gruppi non entrano davvero.
+- BUG-030: in inglese le schede nulle si chiamano "Spoiled" ovunque (prima
+  "Null votes" sul proiettore e nelle impostazioni); in Lettura schede il nome
+  non tocca più il numero col testo grande.
 
 ## [2.3.0] - 2026-12-31 (test chiuso sul Play Store, codice 9)
 
