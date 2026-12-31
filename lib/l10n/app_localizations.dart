@@ -245,6 +245,12 @@ abstract class AppLocalizations {
   /// **'Cancel'**
   String get cancel;
 
+  /// No description provided for @undo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get undo;
+
   /// No description provided for @save.
   ///
   /// In en, this message translates to:
@@ -596,7 +602,7 @@ abstract class AppLocalizations {
   /// No description provided for @projectorRowSemantics.
   ///
   /// In en, this message translates to:
-  /// **'Place {position}, {name}: {votes} votes, {percent}%'**
+  /// **'Place {position}, {name}: {votes, plural, =1{1 vote} other{{votes} votes}}, {percent}%'**
   String projectorRowSemantics(
     int position,
     String name,
@@ -727,7 +733,7 @@ abstract class AppLocalizations {
   /// No description provided for @candidateRowSemantics.
   ///
   /// In en, this message translates to:
-  /// **'{name}: {votes} votes, {percent}'**
+  /// **'{name}: {votes, plural, =1{1 vote} other{{votes} votes}}, {percent}'**
   String candidateRowSemantics(String name, int votes, String percent);
 
   /// No description provided for @chartsTitle.

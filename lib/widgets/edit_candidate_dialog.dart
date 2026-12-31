@@ -184,6 +184,7 @@ class _Swatch extends StatelessWidget {
       selected: selected,
       label: label,
       excludeSemantics: true,
+      onTap: onTap,
       child: InkResponse(
         onTap: onTap,
         radius: AppTouch.minTarget / 2,

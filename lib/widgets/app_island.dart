@@ -238,6 +238,9 @@ class _Destination extends StatelessWidget {
       selected: selected,
       label: label,
       excludeSemantics: true,
+      // excludeSemantics toglie anche il tocco dell'InkWell: va ridato qui,
+      // altrimenti TalkBack non può attivare la voce.
+      onTap: onTap,
       child: InkWell(
         onTap: onTap,
         borderRadius: BorderRadius.circular(AppShapes.medium),
@@ -303,8 +306,9 @@ class _UndoSegment extends StatelessWidget {
     final undo = Semantics(
       button: true,
       enabled: p.canUndo,
-      label: fullName == null ? l10n.cancel : l10n.undoLastVote(fullName),
+      label: fullName == null ? l10n.undo : l10n.undoLastVote(fullName),
       excludeSemantics: true,
+      onTap: p.canUndo ? p.undo : null,
       child: Tooltip(
         message: l10n.undoTooltip,
         excludeFromSemantics: true,
@@ -339,7 +343,7 @@ class _UndoSegment extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            l10n.cancel,
+                            l10n.undo,
                             maxLines: 1,
                             textScaler: scaler,
                             style: theme.textTheme.labelSmall?.copyWith(
