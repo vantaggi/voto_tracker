@@ -79,7 +79,7 @@ class _ArchivePageState extends State<ArchivePage> {
               PopupMenuItem(
                 value: _ArchiveMenu.appSettings,
                 child: ListTile(
-                  leading: const Icon(Icons.settings_outlined),
+                  leading: const Icon(Icons.tune),
                   title: Text(l10n.appSettingsTitle),
                   contentPadding: EdgeInsets.zero,
                 ),

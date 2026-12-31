@@ -132,6 +132,9 @@
   "summaryCompleted": "Completed",
   "summaryLeading": "{name} is leading",
   "@summaryLeading": {"placeholders": {"name": {"type": "String"}}},
+  "summaryLeadingLabel": "Leading",
+  "summaryLeadingNeed": "{label} · {count, plural, =1{1 vote to win} other{{count} votes to win}}",
+  "@summaryLeadingNeed": {"placeholders": {"label": {"type": "String"}, "count": {"type": "int"}}},
   "summaryLeadingTie": "Tie for the lead",
   "summaryEmptyTitle": "No ballots yet",
   "summaryEmptyHint": "Tap + to count the first ballot.",
@@ -193,8 +196,6 @@
   "@ballotNotCountedAnnounce": {"placeholders": {"name": {"type": "String"}}},
   "ballotTileSemantics": "{name}, {votes, plural, =1{1 vote} other{{votes} votes}}",
   "@ballotTileSemantics": {"placeholders": {"name": {"type": "String"}, "votes": {"type": "int"}}},
-  "exportSheetTitle": "Share “{title}”",
-  "@exportSheetTitle": {"placeholders": {"title": {"type": "String"}}},
   "exportDataLabel": "Data only",
   "candidateColor": "Colour",
   "candidateColorOption": "Colour {n}",
@@ -349,5 +350,10 @@
   "@pdfWinnerDetailValid": {"placeholders": {"votes": {"type": "String"}, "valid": {"type": "String"}, "percent": {"type": "String"}}},
   "exportVotesValidPercent": "{votes} of {valid} valid votes · {percent}",
   "@exportVotesValidPercent": {"placeholders": {"votes": {"type": "String"}, "valid": {"type": "String"}, "percent": {"type": "String"}}},
-  "runoffUndecided": "Runoff candidates not decided yet"
+  "runoffUndecided": "Runoff candidates not decided yet",
+  "discardChangesTitle": "Discard changes?",
+  "discardChangesBody": "The settings you changed have not been saved.",
+  "keepEditing": "Keep editing",
+  "discardChanges": "Discard",
+  "listsRowHint": "Save, export or import the candidates"
 }

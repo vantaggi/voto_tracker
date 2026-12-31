@@ -58,7 +58,8 @@ class AppTheme {
         surfaceTintColor:
             Colors.transparent, // Avoid tint on scroll for cleaner look
         foregroundColor: colorScheme.onSurface,
-        centerTitle: true,
+        // Titoli sempre a sinistra, come nella Home (controllo UI, voce 13).
+        centerTitle: false,
         elevation: 0,
         titleTextStyle: textTheme.titleLarge?.copyWith(
           color: colorScheme.onSurface,

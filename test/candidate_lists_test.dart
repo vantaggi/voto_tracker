@@ -133,10 +133,12 @@ void main() {
 
       await openHomeSettings(tester);
       await tester.scrollUntilVisible(
-        find.text('Salva i candidati come lista'),
+        find.text('Liste di candidati'),
         200,
         scrollable: settingsScrollable,
       );
+      await tester.tap(find.text('Liste di candidati'));
+      await tester.pumpAndSettle();
       await tester.tap(find.text('Salva i candidati come lista'));
       await tester.pumpAndSettle();
       await tester.enterText(find.byType(TextField).last, 'Assemblea');

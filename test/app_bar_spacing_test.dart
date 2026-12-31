@@ -66,8 +66,15 @@ void main() {
 
       for (var width = 320.0; width < 600; width++) {
         await resize(width);
-        final title = tester.getRect(find.text('Impostazioni dello scrutinio'));
-        final save = tester.getRect(find.byType(FilledButton));
+        final title = tester.getRect(find.text('Impostazioni'));
+        // La Home resta sotto la pagina (che sale dal basso): solo i
+        // pulsanti delle impostazioni.
+        final save = tester.getRect(
+          find.descendant(
+            of: find.byType(SettingsPage),
+            matching: find.byType(FilledButton),
+          ),
+        );
         final close = tester.getRect(find.byType(CloseButton));
         expect(
           save.left - title.right,

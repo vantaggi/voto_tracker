@@ -360,6 +360,20 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get summaryLeadingLabel => 'In testa';
+
+  @override
+  String summaryLeadingNeed(String label, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'mancano $count voti',
+      one: 'manca 1 voto',
+    );
+    return '$label · $_temp0';
+  }
+
+  @override
   String get summaryLeadingTie => 'Pareggio in testa';
 
   @override
@@ -541,11 +555,6 @@ class AppLocalizationsIt extends AppLocalizations {
       one: '1 voto',
     );
     return '$name, $_temp0';
-  }
-
-  @override
-  String exportSheetTitle(String title) {
-    return 'Condividi «$title»';
   }
 
   @override
@@ -806,4 +815,20 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get runoffUndecided => 'Da decidere chi va al ballottaggio';
+
+  @override
+  String get discardChangesTitle => 'Scartare le modifiche?';
+
+  @override
+  String get discardChangesBody =>
+      'Le impostazioni cambiate non sono state salvate.';
+
+  @override
+  String get keepEditing => 'Continua a modificare';
+
+  @override
+  String get discardChanges => 'Scarta';
+
+  @override
+  String get listsRowHint => 'Salva, esporta o importa i candidati';
 }

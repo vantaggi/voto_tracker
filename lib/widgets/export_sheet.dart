@@ -64,12 +64,16 @@ class _ExportSheet extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
+            // "Condividi" piccolo sopra e il nome dello scrutinio come titolo:
+            // tra virgolette andava a capo lasciando "B»" da solo (voce 10).
+            Text(
+              l10n.shareResults,
+              style: tt.labelLarge?.copyWith(color: cs.onSurfaceVariant),
+            ),
             Text(
               scrutiny == null
                   ? l10n.exportShareTooltip
-                  : l10n.exportSheetTitle(
-                      scrutinyDisplayTitle(context, scrutiny),
-                    ),
+                  : scrutinyDisplayTitle(context, scrutiny),
               style: tt.titleLarge,
             ),
             Text(

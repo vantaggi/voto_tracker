@@ -132,6 +132,9 @@
   "summaryCompleted": "Completato",
   "summaryLeading": "In testa {name}",
   "@summaryLeading": {"placeholders": {"name": {"type": "String"}}},
+  "summaryLeadingLabel": "In testa",
+  "summaryLeadingNeed": "{label} · {count, plural, =1{manca 1 voto} other{mancano {count} voti}}",
+  "@summaryLeadingNeed": {"placeholders": {"label": {"type": "String"}, "count": {"type": "int"}}},
   "summaryLeadingTie": "Pareggio in testa",
   "summaryEmptyTitle": "Nessuna scheda ancora",
   "summaryEmptyHint": "Tocca + per contare la prima scheda.",
@@ -186,7 +189,6 @@
   "ballotNotCountedAnnounce": "Non contata: {name}, tocco troppo vicino al precedente",
   "@ballotNotCountedAnnounce": {"placeholders": {"name": {"type": "String"}}},
   "ballotTileSemantics": "{name}, {votes, plural, =1{1 voto} other{{votes} voti}}",
-  "exportSheetTitle": "Condividi «{title}»",
   "exportDataLabel": "Solo i dati",
   "candidateColor": "Colore",
   "candidateColorOption": "Colore {n}",
@@ -263,5 +265,10 @@
   "@pdfWinnerDetailValid": {"placeholders": {"votes": {"type": "String"}, "valid": {"type": "String"}, "percent": {"type": "String"}}},
   "exportVotesValidPercent": "{votes} su {valid} voti validi · {percent}",
   "@exportVotesValidPercent": {"placeholders": {"votes": {"type": "String"}, "valid": {"type": "String"}, "percent": {"type": "String"}}},
-  "runoffUndecided": "Da decidere chi va al ballottaggio"
+  "runoffUndecided": "Da decidere chi va al ballottaggio",
+  "discardChangesTitle": "Scartare le modifiche?",
+  "discardChangesBody": "Le impostazioni cambiate non sono state salvate.",
+  "keepEditing": "Continua a modificare",
+  "discardChanges": "Scarta",
+  "listsRowHint": "Salva, esporta o importa i candidati"
 }

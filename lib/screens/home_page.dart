@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:voto_tracker/l10n/l10n_ext.dart';
 import 'package:voto_tracker/providers/scrutiny_provider.dart';
+import 'package:voto_tracker/screens/app_settings_page.dart';
 import 'package:voto_tracker/screens/home_actions.dart';
 import 'package:voto_tracker/utils/app_constants.dart';
 import 'package:voto_tracker/widgets/candidate_row.dart';
@@ -159,7 +160,7 @@ class _WithUndoBar extends StatelessWidget {
   }
 }
 
-enum _MenuAction { projector, settings, closeEarly, reset }
+enum _MenuAction { projector, settings, appSettings, closeEarly, reset }
 
 class _HomeAppBar extends StatelessWidget implements PreferredSizeWidget {
   const _HomeAppBar();
@@ -216,6 +217,8 @@ class _HomeAppBar extends StatelessWidget implements PreferredSizeWidget {
                 HomeActions.openProjector(context);
               case _MenuAction.settings:
                 HomeActions.openSettings(context);
+              case _MenuAction.appSettings:
+                AppSettingsPage.open(context);
               case _MenuAction.closeEarly:
                 HomeActions.confirmCloseEarly(context);
               case _MenuAction.reset:
@@ -235,6 +238,15 @@ class _HomeAppBar extends StatelessWidget implements PreferredSizeWidget {
               child: ListTile(
                 leading: const Icon(Icons.settings_outlined),
                 title: Text(l10n.settingsTooltip),
+              ),
+            ),
+            // Lingua e aspetto: prima stavano dentro le impostazioni dello
+            // scrutinio, dove si perdevano le modifiche non salvate.
+            PopupMenuItem(
+              value: _MenuAction.appSettings,
+              child: ListTile(
+                leading: const Icon(Icons.tune),
+                title: Text(l10n.appSettingsTitle),
               ),
             ),
             if (provider.canCloseEarly)

@@ -358,6 +358,20 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get summaryLeadingLabel => 'Leading';
+
+  @override
+  String summaryLeadingNeed(String label, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count votes to win',
+      one: '1 vote to win',
+    );
+    return '$label · $_temp0';
+  }
+
+  @override
   String get summaryLeadingTie => 'Tie for the lead';
 
   @override
@@ -539,11 +553,6 @@ class AppLocalizationsEn extends AppLocalizations {
       one: '1 vote',
     );
     return '$name, $_temp0';
-  }
-
-  @override
-  String exportSheetTitle(String title) {
-    return 'Share “$title”';
   }
 
   @override
@@ -803,4 +812,20 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get runoffUndecided => 'Runoff candidates not decided yet';
+
+  @override
+  String get discardChangesTitle => 'Discard changes?';
+
+  @override
+  String get discardChangesBody =>
+      'The settings you changed have not been saved.';
+
+  @override
+  String get keepEditing => 'Keep editing';
+
+  @override
+  String get discardChanges => 'Discard';
+
+  @override
+  String get listsRowHint => 'Save, export or import the candidates';
 }

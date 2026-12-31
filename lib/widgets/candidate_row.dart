@@ -8,6 +8,7 @@ import 'package:voto_tracker/theme/candidate_palette.dart';
 import 'package:voto_tracker/theme/trend_colors.dart';
 import 'package:voto_tracker/utils/app_constants.dart';
 import 'package:voto_tracker/widgets/edit_candidate_dialog.dart';
+import 'package:voto_tracker/widgets/fit_text.dart';
 import 'package:voto_tracker/widgets/tally_marks.dart';
 
 const _tabular = [FontFeature.tabularFigures()];
@@ -16,6 +17,11 @@ const _tabular = [FontFeature.tabularFigures()];
 // cognome stia su una riga a 360 dp (BUG-023): margini e spazio dopo il
 // pallino da 12, pallino da 32, + da 56.
 const double _rowPadding = AppSpacing.m;
+const double _countWidth = 44;
+const double _plusSize = 56;
+
+/// Sotto questa larghezza il nome va sempre sulla sua riga.
+const double _minNameRoom = 72;
 const double _dotSize = 32;
 const double _nameStart = _rowPadding + _dotSize + AppSpacing.m;
 
@@ -129,6 +135,67 @@ class CandidateRow extends StatelessWidget {
       context.read<ScrutinyProvider>().vote(index, increment: increment);
     }
 
+    Widget nameTap(Widget child) => Tooltip(
+      message: l10n.editName,
+      triggerMode: TooltipTriggerMode.manual,
+      child: InkWell(
+        borderRadius: BorderRadius.circular(AppShapes.small),
+        onTap: () => showEditCandidateDialog(context, index),
+        child: Semantics(
+          label: l10n.candidateRowSemantics(name, c.votes, percent),
+          excludeSemantics: true,
+          child: child,
+        ),
+      ),
+    );
+
+    final controls = <Widget>[
+      IconButton(
+        onPressed: c.votes > 0 ? () => vote(false) : null,
+        icon: Icon(Icons.remove, semanticLabel: l10n.removeVoteFor(name)),
+      ),
+      SizedBox(
+        width: _countWidth,
+        child: ExcludeSemantics(
+          child: Text(
+            '${c.votes}',
+            textAlign: TextAlign.center,
+            style: (compact ? tt.titleLarge : tt.headlineSmall)?.copyWith(
+              fontWeight: FontWeight.bold,
+              fontFeatures: _tabular,
+            ),
+          ),
+        ),
+      ),
+      const SizedBox(width: AppSpacing.xs),
+      compact
+          ? IconButton.filledTonal(
+              onPressed: canAdd ? () => vote(true) : null,
+              style: IconButton.styleFrom(
+                minimumSize: const Size.square(AppTouch.minTarget),
+              ),
+              icon: Icon(Icons.add, semanticLabel: l10n.addVoteFor(name)),
+            )
+          // + Material 3 Expressive (UI-012): quadrato morbido da 56 dp
+          // che cambia forma alla pressione, senza cambiare posto.
+          : IconButtonTheme(
+              data: const IconButtonThemeData(
+                variant: StyleVariant.material3Expressive,
+              ),
+              child: IconButton.filled(
+                onPressed: canAdd ? () => vote(true) : null,
+                iconSize: 28,
+                style: IconButton.styleFrom(
+                  sizeVariant: ButtonSizeVariant.medium,
+                  shapeVariant: ButtonShapeVariant.square,
+                  minimumSize: const Size.square(_plusSize),
+                  fixedSize: const Size.square(_plusSize),
+                ).merge(_disabledPlus(theme.colorScheme)),
+                icon: Icon(Icons.add, semanticLabel: l10n.addVoteFor(name)),
+              ),
+            ),
+    ];
+
     return ConstrainedBox(
       constraints: BoxConstraints(minHeight: compact ? 64 : 84),
       child: Padding(
@@ -136,82 +203,120 @@ class CandidateRow extends StatelessWidget {
           horizontal: _rowPadding,
           vertical: AppSpacing.s,
         ),
-        child: Row(
-          children: [
-            _RankDot(candidate: c, compact: compact),
-            const SizedBox(width: AppSpacing.m),
-            Expanded(
-              child: Tooltip(
-                message: l10n.editName,
-                triggerMode: TooltipTriggerMode.manual,
-                child: InkWell(
-                  borderRadius: BorderRadius.circular(AppShapes.small),
-                  onTap: () => showEditCandidateDialog(context, index),
-                  child: Semantics(
-                    label: l10n.candidateRowSemantics(name, c.votes, percent),
-                    excludeSemantics: true,
-                    child: _NameAndShare(
-                      candidate: c,
-                      name: name,
-                      percent: percent,
-                      showTrend: total > 0,
-                      compact: compact,
-                    ),
-                  ),
-                ),
-              ),
-            ),
-            IconButton(
-              onPressed: c.votes > 0 ? () => vote(false) : null,
-              icon: Icon(Icons.remove, semanticLabel: l10n.removeVoteFor(name)),
-            ),
-            SizedBox(
-              width: 44,
-              child: ExcludeSemantics(
-                child: Text(
-                  '${c.votes}',
-                  textAlign: TextAlign.center,
-                  style: (compact ? tt.titleLarge : tt.headlineSmall)?.copyWith(
-                    fontWeight: FontWeight.bold,
-                    fontFeatures: _tabular,
-                  ),
-                ),
-              ),
-            ),
-            const SizedBox(width: AppSpacing.xs),
-            compact
-                ? IconButton.filledTonal(
-                    onPressed: canAdd ? () => vote(true) : null,
-                    style: IconButton.styleFrom(
-                      minimumSize: const Size.square(AppTouch.minTarget),
-                    ),
-                    icon: Icon(Icons.add, semanticLabel: l10n.addVoteFor(name)),
-                  )
-                // + Material 3 Expressive (UI-012): quadrato morbido da 56 dp
-                // che cambia forma alla pressione, senza cambiare posto.
-                : IconButtonTheme(
-                    data: const IconButtonThemeData(
-                      variant: StyleVariant.material3Expressive,
-                    ),
-                    child: IconButton.filled(
-                      onPressed: canAdd ? () => vote(true) : null,
-                      iconSize: 28,
-                      style: IconButton.styleFrom(
-                        sizeVariant: ButtonSizeVariant.medium,
-                        shapeVariant: ButtonShapeVariant.square,
-                        minimumSize: const Size.square(56),
-                        fixedSize: const Size.square(56),
-                      ).merge(_disabledPlus(theme.colorScheme)),
-                      icon: Icon(
-                        Icons.add,
-                        semanticLabel: l10n.addVoteFor(name),
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            final controlsWidth =
+                AppTouch.minTarget +
+                _countWidth +
+                AppSpacing.xs +
+                (compact ? AppTouch.minTarget : _plusSize);
+            final nameRoom =
+                constraints.maxWidth - _dotSize - AppSpacing.m - controlsWidth;
+            if (!_namesNeedOwnLine(context, provider, nameRoom, compact)) {
+              return Row(
+                children: [
+                  _RankDot(candidate: c, compact: compact),
+                  const SizedBox(width: AppSpacing.m),
+                  Expanded(
+                    child: nameTap(
+                      _NameAndShare(
+                        candidate: c,
+                        name: name,
+                        percent: percent,
+                        showTrend: total > 0,
+                        compact: compact,
                       ),
                     ),
                   ),
-          ],
+                  ...controls,
+                ],
+              );
+            }
+            // Schermo stretto o testo grande: il nome prende tutta la riga e
+            // i pulsanti scendono sotto, invece di spezzare le parole a metà
+            // (controllo UI, voce 2). Vale per tutte le righe insieme e non
+            // cambia durante il voto, quindi i + non si spostano (FIX-015).
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                nameTap(
+                  Row(
+                    children: [
+                      _RankDot(candidate: c, compact: compact),
+                      const SizedBox(width: AppSpacing.m),
+                      Expanded(
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(
+                            vertical: AppSpacing.xs,
+                          ),
+                          child: FitText(
+                            name,
+                            style: compact ? tt.titleSmall : tt.titleMedium,
+                            maxLines: 2,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                Row(
+                  children: [
+                    const SizedBox(width: _dotSize + AppSpacing.m),
+                    Expanded(
+                      child: ExcludeSemantics(
+                        child: _NameAndShare(
+                          candidate: c,
+                          name: name,
+                          percent: percent,
+                          showTrend: total > 0,
+                          compact: compact,
+                          showName: false,
+                        ),
+                      ),
+                    ),
+                    ...controls,
+                  ],
+                ),
+              ],
+            );
+          },
         ),
       ),
     );
+  }
+
+  /// Vero se la parola più lunga di un nome qualsiasi non entra accanto ai
+  /// pulsanti nemmeno stringendo il carattere: allora tutte le righe mettono
+  /// il nome sopra.
+  static bool _namesNeedOwnLine(
+    BuildContext context,
+    ScrutinyProvider provider,
+    double room,
+    bool compact,
+  ) {
+    if (room < _minNameRoom) return true;
+    final l10n = context.l10n;
+    final tt = Theme.of(context).textTheme;
+    final style = DefaultTextStyle.of(context).style
+        .merge(compact ? tt.titleSmall : tt.titleMedium);
+    for (final other in provider.candidates) {
+      if (other.isTechnical != compact) continue;
+      final scale = FitText.fitScale(
+        context,
+        localizedCandidateName(l10n, other),
+        style,
+        room,
+      );
+      final full = FitText.fitScale(
+        context,
+        localizedCandidateName(l10n, other),
+        style,
+        room,
+        minScale: 0,
+      );
+      if (full < scale) return true;
+    }
+    return false;
   }
 }
 
@@ -263,6 +368,7 @@ class _NameAndShare extends StatelessWidget {
     required this.percent,
     required this.showTrend,
     required this.compact,
+    this.showName = true,
   });
 
   final Candidate candidate;
@@ -270,6 +376,9 @@ class _NameAndShare extends StatelessWidget {
   final String percent;
   final bool showTrend;
   final bool compact;
+
+  /// Falso quando il nome sta già sulla riga sopra (schermi stretti).
+  final bool showName;
 
   @override
   Widget build(BuildContext context) {
@@ -287,13 +396,16 @@ class _NameAndShare extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            name,
-            style: compact ? tt.titleSmall : tt.titleMedium,
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
-          ),
-          const SizedBox(height: AppSpacing.xs),
+          // Mai una parola spezzata a metà: se il nome più lungo non entra il
+          // carattere si stringe un poco, poi i puntini.
+          if (showName) ...[
+            FitText(
+              name,
+              style: compact ? tt.titleSmall : tt.titleMedium,
+              maxLines: 2,
+            ),
+            const SizedBox(height: AppSpacing.xs),
+          ],
           // Una riga sola: se la tendenza andasse a capo la riga crescerebbe
           // e i + sotto si sposterebbero durante il voto (FIX-015).
           Row(
