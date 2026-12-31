@@ -43,6 +43,10 @@ Le sezioni sono generate dai commit convenzionali (vedi
   nel menu di una riga dell'archivio "Elimina" sta in fondo, dopo una linea.
 - Con "Rimuovi animazioni" tutto compare con una breve dissolvenza.
 
+### 🎨 Riepilogo a fascia (UI-017, voce 21)
+- Sul telefono il riepilogo in cima è una fascia da bordo a bordo, col testo
+  allineato al titolo della barra; sul tablet resta la scheda.
+
 ### ♿ Alto contrasto (UI-017, voce 22)
 - Se sul telefono è attivo il testo ad alto contrasto, l'app usa temi più
   marcati: testo secondario almeno 7:1 e bordi almeno 3:1, anche nel

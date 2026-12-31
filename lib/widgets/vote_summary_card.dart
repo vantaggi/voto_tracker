@@ -22,18 +22,27 @@ const _tabular = [FontFeature.tabularFigures()];
 /// posto delle schede rimanenti. Così la lista sotto non si sposta mai mentre
 /// si vota e il + resta sotto il dito (FIX-014, FIX-015).
 class VoteSummaryCard extends StatelessWidget {
-  const VoteSummaryCard({super.key});
+  const VoteSummaryCard({super.key, this.band = false});
+
+  /// Fascia da bordo a bordo invece della scheda (UI Constitution, Layout:
+  /// "an identity field ... is a band of the page, not a card"; controllo UI,
+  /// voce 21). Sul telefono; sul tablet resta la scheda.
+  final bool band;
 
   @override
   Widget build(BuildContext context) {
-    return _CountingSummary(provider: context.watch<ScrutinyProvider>());
+    return _CountingSummary(
+      provider: context.watch<ScrutinyProvider>(),
+      band: band,
+    );
   }
 }
 
 class _CountingSummary extends StatelessWidget {
-  const _CountingSummary({required this.provider});
+  const _CountingSummary({required this.provider, required this.band});
 
   final ScrutinyProvider provider;
+  final bool band;
 
   @override
   Widget build(BuildContext context) {
@@ -84,6 +93,8 @@ class _CountingSummary extends StatelessWidget {
     );
 
     return Card.filled(
+      margin: band ? EdgeInsets.zero : null,
+      shape: band ? const RoundedRectangleBorder() : null,
       color: background,
       child: Stack(
         children: [
