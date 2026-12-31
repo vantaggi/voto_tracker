@@ -147,8 +147,13 @@ class _SettingsPageState extends State<SettingsPage> {
         leading: const CloseButton(),
         title: Text(l10n.settingsTitle),
         actions: [
+          // UI-014: spazio anche a sinistra. Col titolo centrato che ci sta
+          // per pochi dp, la barra di Flutter lo appoggia al pulsante.
           Padding(
-            padding: const EdgeInsets.only(right: AppSpacing.m),
+            padding: const EdgeInsetsDirectional.only(
+              start: AppSpacing.s,
+              end: AppSpacing.m,
+            ),
             child: FilledButton(
               style: lost > 0
                   ? FilledButton.styleFrom(

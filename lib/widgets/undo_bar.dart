@@ -5,7 +5,7 @@ import 'package:voto_tracker/providers/scrutiny_provider.dart';
 import 'package:voto_tracker/utils/app_constants.dart';
 
 /// Barra Annulla / Ripeti fissa in fondo al conteggio ("riga del verbale",
-/// UI-014). È sempre presente, anche senza nulla da annullare (i comandi sono
+/// UI-015). È sempre presente, anche senza nulla da annullare (i comandi sono
 /// solo disattivati): non compare e non scompare, quindi non sposta niente e
 /// non copre la lista (FIX-017).
 ///

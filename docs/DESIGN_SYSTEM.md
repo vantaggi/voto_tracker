@@ -144,7 +144,7 @@ SnackBar (floating, `inverseSurface`).
   `displaySmall`. L'ordine delle righe non cambia mai: la classifica sta nel pallino.
 - Riepilogo su `surfaceContainerHigh`; esito su `primaryContainer`
   (`tertiaryContainer` se senza vincitore) con tutto il testo `on*Container`.
-- Barra Annulla fissa in fondo al conteggio (UI-014, "riga del verbale"): sul fondo carta della pagina, staccata dalla barra di navigazione, alta 52 dp, sempre presente. Annulla è un pulsante tonale (raggio 12) col nome in grassetto in uno spazio di larghezza fissa, così Ripeti (quadrato 48 dp, bordo `outline`, `outlineVariant` da spento) sta sempre nello stesso punto. Nome che non entra: "Annulla M. Bianchi", poi "M. Bianchi", poi il cognome; mai i puntini, il lettore di schermo legge il nome intero. Sotto la colonna dei + niente.
+- Barra Annulla fissa in fondo al conteggio (UI-015, "riga del verbale"): sul fondo carta della pagina, staccata dalla barra di navigazione, alta 52 dp, sempre presente. Annulla è un pulsante tonale (raggio 12) col nome in grassetto in uno spazio di larghezza fissa, così Ripeti (quadrato 48 dp, bordo `outline`, `outlineVariant` da spento) sta sempre nello stesso punto. Nome che non entra: "Annulla M. Bianchi", poi "M. Bianchi", poi il cognome; mai i puntini, il lettore di schermo legge il nome intero. Sotto la colonna dei + niente.
 - Niente `iconButtonTheme` con `foregroundColor`: renderebbe grigia l'icona
   delle IconButton piene.
 
