@@ -37,14 +37,23 @@ Monitora scrutini elettorali in tempo reale con grafici, statistiche ed esiti.
 - CSV per Excel e JSON.
 
 **Fatta per il tuo telefono**
-- Tema chiaro e scuro, icona a tema e, se vuoi, i colori del tuo sfondo (Android 12+).
-- Italiano e inglese, TalkBack e testo grande.
+- Tema automatico, chiaro o scuro, icona a tema e, se vuoi, i colori del tuo sfondo (Android 12+).
+- Italiano e inglese, TalkBack, testo grande e alto contrasto.
 
 **Gratis e senza pubblicità**
 Tutte le funzioni sono gratuite: niente pubblicità, niente acquisti in-app.
 
 **Privacy totale**
 Voto Tracker funziona offline. I dati restano sul tuo dispositivo: nessun account, nessun cloud.
+
+## Novità della versione 2.3.0 (Max 500 caratteri)
+
+• Annulla, Archivio e Scrutinio in un'unica isola in fondo
+• Nomi lunghi mai spezzati a metà
+• Impostazioni in una pagina che chiede prima di perdere le modifiche
+• Tema automatico, chiaro o scuro, e alto contrasto
+• Vibrazione a ogni voto, disattivabile
+• Pagine e finestre si aprono dal punto toccato
 
 ## Novità della versione 2.2.0 (Max 500 caratteri)
 
@@ -79,7 +88,7 @@ elezioni, scrutinio, voti, rappresentante di classe, rappresentante di lista, co
 
 ## Note per la Pubblicazione
 
-1. La versione è in `pubspec.yaml` (`2.2.0+8`: il numero dopo `+` è il `versionCode`, deve crescere a ogni caricamento). Build: `flutter build appbundle --release` con `android/key.properties`.
+1. La versione è in `pubspec.yaml` (`2.3.0+9`: il numero dopo `+` è il `versionCode`, deve crescere a ogni caricamento). Build: `flutter build appbundle --release` con `android/key.properties`.
 2. La chiave di upload esiste già: vedi "Chiave di firma" qui sotto. Non generarne un'altra.
 3. Compilare i questionari della Console con le risposte della sezione "Risposte per la Console" qui sotto.
 4. Alla prima pubblicazione scegliere la **firma dell'app gestita da Google** (Play App Signing): se la chiave di upload si perde, si chiede a Google di sostituirla.

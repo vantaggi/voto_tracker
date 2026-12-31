@@ -13,6 +13,11 @@ Le sezioni sono generate dai commit convenzionali (vedi
 
 ## [Unreleased]
 
+## [2.3.0] - 2026-12-31 (test chiuso sul Play Store, codice 9)
+
+### 🖼️ Store
+- Screenshot dello store rifatti con la grafica nuova; feature graphic invariata.
+
 ### 🎨 Testi che non entrano (UI-017, controllo UI del 31/12)
 - Nessuna parola spezzata a metà: i nomi lunghi si stringono un poco e, se
   ancora non ci stanno (telefono piccolo, testo grande), vanno su una riga
@@ -106,7 +111,7 @@ Le sezioni sono generate dai commit convenzionali (vedi
 - **Impostazioni dello scrutinio**: il titolo non tocca più il pulsante "Salva"
   su alcuni telefoni o col testo ingrandito (UI-014, segnalato su Pixel 6).
 
-## [2.2.0] - 2026-12-30 (test chiuso sul Play Store, codice 8)
+## [2.2.0] - 2026-12-31 (test chiuso sul Play Store, codice 8, pubblicata il 31/12)
 
 ### 🧪 Regola sui test (DOC-007)
 - Le modifiche piccole si provano una volta, solo con i test della parte toccata;
