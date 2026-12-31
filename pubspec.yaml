@@ -4,10 +4,11 @@ description: "Un'applicazione Flutter avanzata per il monitoraggio e l'analisi d
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
 publish_to: "none" # Remove this line if you wish to publish to pub.dev
 
-# Version 2.2.0: casi di vittoria (voti validi, ballottaggio, chiudi scrutinio),
+# Version 2.3.0: isola in fondo, Impostazioni come pagina, testi che non si
+# spezzano, tema automatico e alto contrasto. 2.2.0: casi di vittoria (voti validi, ballottaggio, chiudi scrutinio),
 # PDF offline. 2.1.0: prima uscita sul Play Store (gratuita). 2.0.0: archivio, regole,
 # lettura schede, Home e schermate ridisegnate, nuovi export, icona e splash.
-version: 2.2.0+8
+version: 2.3.0+9
 
 environment:
   sdk: ^3.13.0
