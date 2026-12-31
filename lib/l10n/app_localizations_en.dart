@@ -828,4 +828,30 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get listsRowHint => 'Save, export or import the candidates';
+
+  @override
+  String get themeTitle => 'Theme';
+
+  @override
+  String get themeSystem => 'Automatic';
+
+  @override
+  String get themeLight => 'Light';
+
+  @override
+  String get themeDark => 'Dark';
+
+  @override
+  String get hapticsTitle => 'Vibration';
+
+  @override
+  String get hapticsSubtitle =>
+      'A light tap for each vote, two when the count is complete';
+
+  @override
+  String get dataTitle => 'Data';
+
+  @override
+  String get dataWhere =>
+      'Your counts live only on this phone. To keep them safe, export the archive now and then and store the file somewhere safe: you can import it back from here.';
 }

@@ -355,5 +355,13 @@
   "discardChangesBody": "The settings you changed have not been saved.",
   "keepEditing": "Keep editing",
   "discardChanges": "Discard",
-  "listsRowHint": "Save, export or import the candidates"
+  "listsRowHint": "Save, export or import the candidates",
+  "themeTitle": "Theme",
+  "themeSystem": "Automatic",
+  "themeLight": "Light",
+  "themeDark": "Dark",
+  "hapticsTitle": "Vibration",
+  "hapticsSubtitle": "A light tap for each vote, two when the count is complete",
+  "dataTitle": "Data",
+  "dataWhere": "Your counts live only on this phone. To keep them safe, export the archive now and then and store the file somewhere safe: you can import it back from here."
 }

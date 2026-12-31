@@ -1,9 +1,9 @@
-import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:voto_tracker/l10n/l10n_ext.dart';
 import 'package:voto_tracker/models/candidate.dart';
 import 'package:voto_tracker/providers/scrutiny_provider.dart';
+import 'package:voto_tracker/services/app_haptics.dart';
 import 'package:voto_tracker/theme/candidate_palette.dart';
 import 'package:voto_tracker/theme/trend_colors.dart';
 import 'package:voto_tracker/utils/app_constants.dart';
@@ -131,8 +131,14 @@ class CandidateRow extends StatelessWidget {
     void vote(bool increment) {
       // Un impulso breve solo sul voto dato; niente sul − e sull'annulla,
       // che correggono (UI Constitution, 05-motion Haptics).
-      if (increment) HapticFeedback.selectionClick();
-      context.read<ScrutinyProvider>().vote(index, increment: increment);
+      // Due impulsi quando questo voto completa lo scrutinio.
+      final scrutiny = context.read<ScrutinyProvider>();
+      scrutiny.vote(index, increment: increment);
+      if (increment) {
+        scrutiny.remainingVotes <= 0
+            ? AppHaptics.completed()
+            : AppHaptics.counted();
+      }
     }
 
     Widget nameTap(Widget child) => Tooltip(

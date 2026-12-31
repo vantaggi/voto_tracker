@@ -3,11 +3,12 @@ import 'package:provider/provider.dart';
 import 'package:voto_tracker/l10n/l10n_ext.dart';
 import 'package:voto_tracker/providers/appearance_provider.dart';
 import 'package:voto_tracker/providers/locale_provider.dart';
+import 'package:voto_tracker/screens/archive_page.dart';
 import 'package:voto_tracker/utils/app_constants.dart';
 
-/// Impostazioni dell'app (D3): lingua e aspetto, che valgono per tutti gli
-/// scrutini. Si apre dal menu ⋮ dell'Archivio e dal fondo delle impostazioni
-/// dello scrutinio. In fondo, il marchio dello studio.
+/// Impostazioni dell'app (D3): lingua, tema, vibrazione e dati, che valgono
+/// per tutti gli scrutini. Si apre dal menu ⋮ della Home e dell'Archivio. In
+/// fondo, il marchio dello studio.
 class AppSettingsPage extends StatelessWidget {
   const AppSettingsPage({super.key});
 
@@ -57,12 +58,91 @@ class AppSettingsPage extends StatelessWidget {
             ),
             const Divider(),
             _Header(l10n.appearance),
+            // Automatico, Chiaro, Scuro: Automatico segue il telefono ed è
+            // quello di partenza (voce 7).
+            Padding(
+              padding: const EdgeInsets.fromLTRB(
+                AppSpacing.l,
+                AppSpacing.xs,
+                AppSpacing.l,
+                AppSpacing.s,
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    l10n.themeTitle,
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
+                  const SizedBox(height: AppSpacing.s),
+                  SizedBox(
+                    width: double.infinity,
+                    child: SegmentedButton<ThemeMode>(
+                      showSelectedIcon: false,
+                      segments: [
+                        ButtonSegment(
+                          value: ThemeMode.system,
+                          label: Text(l10n.themeSystem),
+                        ),
+                        ButtonSegment(
+                          value: ThemeMode.light,
+                          label: Text(l10n.themeLight),
+                        ),
+                        ButtonSegment(
+                          value: ThemeMode.dark,
+                          label: Text(l10n.themeDark),
+                        ),
+                      ],
+                      selected: {appearance.themeMode},
+                      onSelectionChanged: (s) => context
+                          .read<AppearanceProvider>()
+                          .setThemeMode(s.first),
+                    ),
+                  ),
+                ],
+              ),
+            ),
             SwitchListTile(
               title: Text(l10n.useSystemColors),
               subtitle: Text(l10n.useSystemColorsSubtitle),
               value: appearance.useSystemColors,
               onChanged: (value) =>
                   context.read<AppearanceProvider>().setUseSystemColors(value),
+            ),
+            SwitchListTile(
+              title: Text(l10n.hapticsTitle),
+              subtitle: Text(l10n.hapticsSubtitle),
+              value: appearance.haptics,
+              onChanged: (value) =>
+                  context.read<AppearanceProvider>().setHaptics(value),
+            ),
+            const Divider(),
+            // Dove stanno i dati e come se ne fa una copia (06-states,
+            // "Settings › Data"; voce 8).
+            _Header(l10n.dataTitle),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(
+                AppSpacing.l,
+                0,
+                AppSpacing.l,
+                AppSpacing.s,
+              ),
+              child: Text(
+                l10n.dataWhere,
+                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                  color: Theme.of(context).colorScheme.onSurfaceVariant,
+                ),
+              ),
+            ),
+            ListTile(
+              leading: const Icon(Icons.download),
+              title: Text(l10n.archiveExport),
+              onTap: () => exportArchive(context),
+            ),
+            ListTile(
+              leading: const Icon(Icons.upload),
+              title: Text(l10n.archiveImport),
+              onTap: () => importArchive(context),
             ),
             const Divider(),
             _Header(l10n.aboutApp),

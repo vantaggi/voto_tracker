@@ -61,7 +61,7 @@ class VotoTrackerApp extends StatelessWidget {
                   debugShowCheckedModeBanner: false,
                   theme: themes.light,
                   darkTheme: themes.dark,
-                  themeMode: ThemeMode.system,
+                  themeMode: appearance.themeMode,
                   locale: localeProvider.locale,
                   localizationsDelegates: appLocalizationsDelegates,
                   supportedLocales: AppLocalizations.supportedLocales,

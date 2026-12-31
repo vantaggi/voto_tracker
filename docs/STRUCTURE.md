@@ -65,6 +65,7 @@ lib/
 │   └── social_results_card.dart       # Immagine da condividere, 4:5
 │
 ├── services/
+│   ├── app_haptics.dart               # Vibrazione: uno a voto, due a scrutinio completo; spegnibile
 │   ├── export_controller.dart         # Prepara lo stato per PNG/PDF/CSV/JSON (un solo punto)
 │   ├── results_snapshot.dart          # Fotografia dei risultati comune a tutti gli export
 │   ├── cast_view.dart                 # Messaggio JSON per la pagina TV su Chromecast (premium, FEAT-013)

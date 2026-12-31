@@ -1449,6 +1449,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Save, export or import the candidates'**
   String get listsRowHint;
+
+  /// No description provided for @themeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Theme'**
+  String get themeTitle;
+
+  /// No description provided for @themeSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic'**
+  String get themeSystem;
+
+  /// No description provided for @themeLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get themeLight;
+
+  /// No description provided for @themeDark.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get themeDark;
+
+  /// No description provided for @hapticsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Vibration'**
+  String get hapticsTitle;
+
+  /// No description provided for @hapticsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A light tap for each vote, two when the count is complete'**
+  String get hapticsSubtitle;
+
+  /// No description provided for @dataTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Data'**
+  String get dataTitle;
+
+  /// No description provided for @dataWhere.
+  ///
+  /// In en, this message translates to:
+  /// **'Your counts live only on this phone. To keep them safe, export the archive now and then and store the file somewhere safe: you can import it back from here.'**
+  String get dataWhere;
 }
 
 class _AppLocalizationsDelegate
