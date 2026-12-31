@@ -84,7 +84,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get candidateName => 'Name';
 
   @override
-  String get previousResultLabel => 'Previous result';
+  String get previousResultLabel => 'Last time\'s percentage (optional)';
 
   @override
   String get previousResultHint => 'E.g. 25.5';
@@ -185,7 +185,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String archiveLeader(String name) {
-    return 'Leading: $name';
+    return 'Leading $name';
   }
 
   @override
@@ -341,7 +341,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String summaryOfTotal(int total) {
-    return '/ $total ballots';
+    return 'of $total ballots';
   }
 
   @override
@@ -854,4 +854,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get dataWhere =>
       'Your counts live only on this phone. To keep them safe, export the archive now and then and store the file somewhere safe: you can import it back from here.';
+
+  @override
+  String get ballotBlankShort => 'Blank';
+
+  @override
+  String get ballotSpoiledShort => 'Spoiled';
 }

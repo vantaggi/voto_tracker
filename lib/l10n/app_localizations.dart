@@ -230,7 +230,7 @@ abstract class AppLocalizations {
   /// No description provided for @previousResultLabel.
   ///
   /// In en, this message translates to:
-  /// **'Previous result'**
+  /// **'Last time\'s percentage (optional)'**
   String get previousResultLabel;
 
   /// No description provided for @previousResultHint.
@@ -410,7 +410,7 @@ abstract class AppLocalizations {
   /// No description provided for @archiveLeader.
   ///
   /// In en, this message translates to:
-  /// **'Leading: {name}'**
+  /// **'Leading {name}'**
   String archiveLeader(String name);
 
   /// No description provided for @archiveDeleteTitle.
@@ -661,7 +661,7 @@ abstract class AppLocalizations {
   /// No description provided for @summaryOfTotal.
   ///
   /// In en, this message translates to:
-  /// **'/ {total} ballots'**
+  /// **'of {total} ballots'**
   String summaryOfTotal(int total);
 
   /// No description provided for @summaryRemaining.
@@ -1497,6 +1497,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your counts live only on this phone. To keep them safe, export the archive now and then and store the file somewhere safe: you can import it back from here.'**
   String get dataWhere;
+
+  /// No description provided for @ballotBlankShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Blank'**
+  String get ballotBlankShort;
+
+  /// No description provided for @ballotSpoiledShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Spoiled'**
+  String get ballotSpoiledShort;
 }
 
 class _AppLocalizationsDelegate

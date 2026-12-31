@@ -707,23 +707,26 @@ class _ArchiveDetail extends StatelessWidget {
           ),
         ),
         const SizedBox(height: AppSpacing.l),
+        // Un'azione principale piena e larga; le due secondarie come testo
+        // sulla stessa riga (controllo UI, voce 12).
+        if (isCurrent)
+          FilledButton.icon(
+            onPressed: onOpened,
+            icon: const Icon(Icons.how_to_vote_outlined),
+            label: Text(l10n.archiveGoToCount),
+          )
+        else
+          FilledButton.icon(
+            onPressed: () => _openScrutiny(context, scrutiny, onOpened),
+            icon: const Icon(Icons.open_in_new),
+            label: Text(l10n.archiveReopen),
+          ),
+        const SizedBox(height: AppSpacing.s),
         Wrap(
+          alignment: WrapAlignment.center,
           spacing: AppSpacing.s,
-          runSpacing: AppSpacing.s,
           children: [
-            if (isCurrent)
-              FilledButton.icon(
-                onPressed: onOpened,
-                icon: const Icon(Icons.how_to_vote_outlined),
-                label: Text(l10n.archiveGoToCount),
-              )
-            else
-              FilledButton.icon(
-                onPressed: () => _openScrutiny(context, scrutiny, onOpened),
-                icon: const Icon(Icons.open_in_new),
-                label: Text(l10n.archiveReopen),
-              ),
-            OutlinedButton.icon(
+            TextButton.icon(
               onPressed: () async {
                 await context.read<ScrutinyProvider>().duplicateAsTemplate(
                   scrutiny.id,
@@ -733,7 +736,7 @@ class _ArchiveDetail extends StatelessWidget {
               icon: const Icon(Icons.copy),
               label: Text(l10n.archiveDuplicate),
             ),
-            OutlinedButton.icon(
+            TextButton.icon(
               onPressed: () => _exportOne(context, scrutiny),
               icon: const Icon(Icons.share),
               label: Text(l10n.archiveExportOne),

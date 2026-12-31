@@ -33,7 +33,7 @@
 
   "editName": "Edit candidate",
   "candidateName": "Name",
-  "previousResultLabel": "Previous result",
+  "previousResultLabel": "Last time's percentage (optional)",
   "previousResultHint": "E.g. 25.5",
   "cancel": "Cancel",
   "save": "Save",
@@ -71,7 +71,7 @@
   "archiveDelete": "Delete",
   "archiveBallots": "{counted} of {total} ballots",
   "@archiveBallots": {"placeholders": {"counted": {"type": "int"}, "total": {"type": "int"}}},
-  "archiveLeader": "Leading: {name}",
+  "archiveLeader": "Leading {name}",
   "@archiveLeader": {"placeholders": {"name": {"type": "String"}}},
   "archiveDeleteTitle": "Delete this count?",
   "archiveDeleteBody": "“{title}” and all its ballots will be deleted. This cannot be undone.",
@@ -125,7 +125,7 @@
   "@deleteList": {"placeholders": {"name": {"type": "String"}}},
   "homeSubtitle": "{assigned} of {total} ballots",
   "@homeSubtitle": {"placeholders": {"assigned": {"type": "int"}, "total": {"type": "int"}}},
-  "summaryOfTotal": "/ {total} ballots",
+  "summaryOfTotal": "of {total} ballots",
   "@summaryOfTotal": {"placeholders": {"total": {"type": "int"}}},
   "summaryRemaining": "{count} remaining",
   "@summaryRemaining": {"placeholders": {"count": {"type": "int"}}},
@@ -363,5 +363,7 @@
   "hapticsTitle": "Vibration",
   "hapticsSubtitle": "A light tap for each vote, two when the count is complete",
   "dataTitle": "Data",
-  "dataWhere": "Your counts live only on this phone. To keep them safe, export the archive now and then and store the file somewhere safe: you can import it back from here."
+  "dataWhere": "Your counts live only on this phone. To keep them safe, export the archive now and then and store the file somewhere safe: you can import it back from here.",
+  "ballotBlankShort": "Blank",
+  "ballotSpoiledShort": "Spoiled"
 }

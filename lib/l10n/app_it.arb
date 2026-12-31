@@ -33,7 +33,7 @@
 
   "editName": "Modifica candidato",
   "candidateName": "Nome",
-  "previousResultLabel": "Risultato precedente",
+  "previousResultLabel": "Percentuale della volta scorsa (facoltativo)",
   "previousResultHint": "Es. 25.5",
   "cancel": "Annulla",
   "save": "Salva",
@@ -69,9 +69,9 @@
   "archiveDuplicate": "Duplica come modello",
   "archiveRename": "Rinomina",
   "archiveDelete": "Elimina",
-  "archiveBallots": "{counted} su {total} schede",
+  "archiveBallots": "{counted} di {total} schede",
   "@archiveBallots": {"placeholders": {"counted": {"type": "int"}, "total": {"type": "int"}}},
-  "archiveLeader": "In testa: {name}",
+  "archiveLeader": "In testa {name}",
   "@archiveLeader": {"placeholders": {"name": {"type": "String"}}},
   "archiveDeleteTitle": "Eliminare lo scrutinio?",
   "archiveDeleteBody": "«{title}» e tutte le sue schede verranno eliminati. L'operazione non si può annullare.",
@@ -125,7 +125,7 @@
   "@deleteList": {"placeholders": {"name": {"type": "String"}}},
   "homeSubtitle": "{assigned} di {total} schede",
   "@homeSubtitle": {"placeholders": {"assigned": {"type": "int"}, "total": {"type": "int"}}},
-  "summaryOfTotal": "/ {total} schede",
+  "summaryOfTotal": "di {total} schede",
   "@summaryOfTotal": {"placeholders": {"total": {"type": "int"}}},
   "summaryRemaining": "{count} rimanenti",
   "@summaryRemaining": {"placeholders": {"count": {"type": "int"}}},
@@ -278,5 +278,7 @@
   "hapticsTitle": "Vibrazione",
   "hapticsSubtitle": "Un colpo leggero a ogni voto, due a scrutinio completo",
   "dataTitle": "Dati",
-  "dataWhere": "Gli scrutini stanno solo su questo telefono. Per non perderli, esporta l'archivio ogni tanto e tieni il file in un posto sicuro: da qui si può anche reimportare."
+  "dataWhere": "Gli scrutini stanno solo su questo telefono. Per non perderli, esporta l'archivio ogni tanto e tieni il file in un posto sicuro: da qui si può anche reimportare.",
+  "ballotBlankShort": "Bianca",
+  "ballotSpoiledShort": "Nulla"
 }

@@ -59,8 +59,8 @@ void main() {
     await tester.tap(find.text('Archivio'));
     await tester.pumpAndSettle();
     expect(find.byType(ArchivePage), findsOneWidget);
-    expect(find.textContaining('2 su 100 schede'), findsOneWidget);
-    expect(find.textContaining('In testa: Rossi'), findsOneWidget);
+    expect(find.textContaining('2 di 100 schede'), findsOneWidget);
+    expect(find.textContaining('In testa Rossi'), findsOneWidget);
 
     // Nuovo scrutinio vuoto: si torna al conteggio, a zero.
     await tester.tap(find.text('Nuovo scrutinio'));
@@ -86,7 +86,7 @@ void main() {
     await tester.tap(find.text('Archivio'));
     await tester.pumpAndSettle();
     // Il tocco apre il dettaglio; Riapri torna al conteggio.
-    await tester.tap(find.textContaining('In testa: Rossi'));
+    await tester.tap(find.textContaining('In testa Rossi'));
     await tester.pumpAndSettle();
     expect(p.currentScrutinyId, isNot(firstId));
     expect(find.text('Rossi'), findsOneWidget);
@@ -100,7 +100,7 @@ void main() {
     await tester.tap(find.text('Archivio'));
     await tester.pumpAndSettle();
     final firstTile = find.ancestor(
-      of: find.textContaining('In testa: Rossi'),
+      of: find.textContaining('In testa Rossi'),
       matching: find.byType(Card),
     );
     await tester.tap(
@@ -208,7 +208,7 @@ void main() {
       );
 
       // Tocco sull'altro: lo mostra a destra, senza aprirlo.
-      await tester.tap(find.textContaining('2 su').first);
+      await tester.tap(find.textContaining('2 di 100').first);
       await tester.pumpAndSettle();
       expect(p.currentScrutinyId, current);
       expect(find.widgetWithText(FilledButton, 'Riapri'), findsOneWidget);
@@ -230,7 +230,7 @@ void main() {
       await tester.tap(find.text('Archivio'));
       await tester.pumpAndSettle();
       final current = p.currentScrutinyId;
-      await tester.tap(find.textContaining('1 su').first);
+      await tester.tap(find.textContaining('1 di 100').first);
       await tester.pumpAndSettle();
       expect(p.currentScrutinyId, current);
       await tester.tap(find.widgetWithText(FilledButton, 'Riapri'));
