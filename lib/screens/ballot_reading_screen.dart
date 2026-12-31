@@ -460,7 +460,10 @@ class _TechnicalTileState extends State<_TechnicalTile> {
     final tt = Theme.of(context).textTheme;
     final cs = Theme.of(context).colorScheme;
     final candidate = widget.candidate;
-    final name = localizedCandidateName(l10n, candidate);
+    // «Bianca» e «Nulla», come si dice ad alta voce (voce 19).
+    final name = candidate.type == CandidateType.blank
+        ? l10n.ballotBlankShort
+        : l10n.ballotSpoiledShort;
     // Altezza minima, non fissa: col testo grande la tessera cresce invece
     // di tagliare il nome.
     return ConstrainedBox(

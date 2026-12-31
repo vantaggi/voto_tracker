@@ -48,7 +48,7 @@ void main() {
 
     await tester.tap(find.byIcon(Icons.add).first);
     await tester.pumpAndSettle();
-    expect(find.textContaining(RegExp(r'^1 (di|of) 100 ')), findsOneWidget);
+    expect(find.textContaining(RegExp(r'^1 (di|of) 100 ')), findsNWidgets(2));
   });
 
   testWidgets('tablet: finestra', (tester) async {
@@ -91,7 +91,7 @@ void main() {
 
     await tester.tap(find.byIcon(Icons.add).first);
     await tester.pumpAndSettle();
-    expect(find.textContaining(RegExp(r'^1 (di|of) 102 ')), findsOneWidget);
+    expect(find.textContaining(RegExp(r'^1 (di|of) 102 ')), findsNWidgets(2));
   });
 
   testWidgets('il − dei candidati si ferma al minimo', (tester) async {
@@ -125,7 +125,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byIcon(Icons.add).first);
     await tester.pumpAndSettle();
-    expect(find.textContaining(RegExp(r'^1 di 100 ')), findsOneWidget);
+    expect(find.textContaining(RegExp(r'^1 di 100 ')), findsNWidgets(2));
   });
 
   testWidgets('Impostazioni dell\'app dal menu dell\'Archivio', (tester) async {

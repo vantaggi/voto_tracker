@@ -43,6 +43,15 @@ Le sezioni sono generate dai commit convenzionali (vedi
   nel menu di una riga dell'archivio "Elimina" sta in fondo, dopo una linea.
 - Con "Rimuovi animazioni" tutto compare con una breve dissolvenza.
 
+### 🎨 Coerenza (UI-017, voci 11, 12, 18 e 19)
+- Il numero delle schede si scrive sempre "13 di 30 schede" (barra, riepilogo,
+  archivio); "In testa Marco" senza due punti anche nell'archivio.
+- Dettaglio dell'archivio: "Vai al conteggio" (o "Riapri") pieno e largo,
+  "Duplica come modello" ed "Esporta" come pulsanti di testo sulla stessa riga.
+- Modifica candidato: il campo si chiama "Percentuale della volta scorsa
+  (facoltativo)".
+- Lettura schede: i due riquadri dicono "Bianca" e "Nulla".
+
 ### 🎨 Impostazioni dell'app (UI-017, voci 7, 8 e 17)
 - Tema: Automatico (segue il telefono, è quello di partenza), Chiaro o Scuro;
   la scelta resta.

@@ -84,7 +84,8 @@ class AppLocalizationsIt extends AppLocalizations {
   String get candidateName => 'Nome';
 
   @override
-  String get previousResultLabel => 'Risultato precedente';
+  String get previousResultLabel =>
+      'Percentuale della volta scorsa (facoltativo)';
 
   @override
   String get previousResultHint => 'Es. 25.5';
@@ -180,12 +181,12 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String archiveBallots(int counted, int total) {
-    return '$counted su $total schede';
+    return '$counted di $total schede';
   }
 
   @override
   String archiveLeader(String name) {
-    return 'In testa: $name';
+    return 'In testa $name';
   }
 
   @override
@@ -343,7 +344,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String summaryOfTotal(int total) {
-    return '/ $total schede';
+    return 'di $total schede';
   }
 
   @override
@@ -857,4 +858,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get dataWhere =>
       'Gli scrutini stanno solo su questo telefono. Per non perderli, esporta l\'archivio ogni tanto e tieni il file in un posto sicuro: da qui si può anche reimportare.';
+
+  @override
+  String get ballotBlankShort => 'Bianca';
+
+  @override
+  String get ballotSpoiledShort => 'Nulla';
 }

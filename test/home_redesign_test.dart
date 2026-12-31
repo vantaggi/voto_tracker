@@ -31,7 +31,9 @@ void main() {
   testWidgets('riepilogo: vuoto, in corso, eletto', (tester) async {
     final p = await pumpHome(tester, const Size(412, 915));
     expect(find.text('Tocca + per contare la prima scheda.'), findsOneWidget);
-    expect(find.text('0 di 100 schede'), findsOneWidget);
+    // Barra in alto e riepilogo dicono lo stesso numero nella stessa forma
+    // (controllo UI, voce 11).
+    expect(find.text('0 di 100 schede'), findsNWidgets(2));
 
     p.renameCandidate(0, 'Rossi');
     p.vote(0);
@@ -44,7 +46,7 @@ void main() {
     // nome compare anche nella sua riga.
     expect(find.textContaining('In testa · mancano'), findsOneWidget);
     expect(find.text('Rossi'), findsNWidgets(2));
-    expect(find.text('3 di 100 schede'), findsOneWidget);
+    expect(find.text('3 di 100 schede'), findsNWidgets(2));
 
     p.updateSettings(Settings(totalVoters: 3));
     await tester.pumpAndSettle();
