@@ -13,6 +13,10 @@ Le sezioni sono generate dai commit convenzionali (vedi
 
 ## [Unreleased]
 
+### 🐛 Correzioni
+- **Impostazioni dello scrutinio**: il titolo non tocca più il pulsante "Salva"
+  su alcuni telefoni o col testo ingrandito (UI-014, segnalato su Pixel 6).
+
 ## [2.2.0] - 2026-12-30 (test chiuso sul Play Store, codice 8)
 
 ### 🧪 Regola sui test (DOC-007)
