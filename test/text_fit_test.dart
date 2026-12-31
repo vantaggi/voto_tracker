@@ -231,10 +231,30 @@ void main() {
         expect(tile.contains(name.topLeft), isTrue);
         expect(name.bottom, lessThanOrEqualTo(marks.top), reason: n);
       }
+      // BUG-030: "Spoiled"/"Nulla" non arriva a ridosso del suo numero.
+      for (final label in ['Spoiled', 'Nulla', 'Blank', 'Bianca']) {
+        final text = find.descendant(
+          of: find.byType(BallotReadingScreen),
+          matching: find.text(label),
+        );
+        if (text.evaluate().isEmpty) continue;
+        final button = find.ancestor(
+          of: text,
+          matching: find.byType(OutlinedButton),
+        );
+        final count = find.descendant(of: button, matching: find.text('0'));
+        final gap = tester.getRect(count).left - tester.getRect(text).right;
+        expect(gap, greaterThanOrEqualTo(8), reason: label);
+      }
       await tester.binding.handlePopRoute();
       await tester.pumpAndSettle();
 
       await openHomeProjector(tester);
+      // BUG-030: in inglese la stessa voce ha lo stesso nome ovunque.
+      if (locale == 'en') {
+        expect(find.textContaining('Null'), findsNothing);
+        expect(find.textContaining('Spoiled'), findsWidgets);
+      }
       expect(
         splitWords(tester, ['Massimiliano', 'Costantini', 'Alessandra']),
         isEmpty,

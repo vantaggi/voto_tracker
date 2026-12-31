@@ -75,7 +75,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get blankVotes => 'Blank votes';
 
   @override
-  String get spoiledVotes => 'Null votes';
+  String get spoiledVotes => 'Spoiled votes';
 
   @override
   String get editName => 'Edit candidate';

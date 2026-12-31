@@ -29,7 +29,7 @@
   "tie": "Tie",
 
   "blankVotes": "Blank votes",
-  "spoiledVotes": "Null votes",
+  "spoiledVotes": "Spoiled votes",
 
   "editName": "Edit candidate",
   "candidateName": "Name",

@@ -503,14 +503,16 @@ class _TechnicalTileState extends State<_TechnicalTile> {
                     )
                   : MediaQuery.withClampedTextScaling(
                       maxScaleFactor: _technicalNameMaxScale,
-                      child: Text(
+                      child: FitText(
                         name,
                         maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
                         style: tt.titleMedium?.copyWith(color: cs.onSurface),
                       ),
                     ),
             ),
+            // Un po' d'aria fra il nome e il numero col testo grande
+            // (BUG-030).
+            const SizedBox(width: AppSpacing.s),
             Text(
               '${candidate.votes}',
               style: tt.titleMedium?.copyWith(

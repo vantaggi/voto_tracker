@@ -212,7 +212,7 @@ abstract class AppLocalizations {
   /// No description provided for @spoiledVotes.
   ///
   /// In en, this message translates to:
-  /// **'Null votes'**
+  /// **'Spoiled votes'**
   String get spoiledVotes;
 
   /// No description provided for @editName.
