@@ -1,3 +1,4 @@
+import 'package:flutter/semantics.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
@@ -62,6 +63,43 @@ void main() {
     handle.dispose();
   });
 
+  // Trovato sull'emulatore (2.3.0): con excludeSemantics il tocco
+  // dell'InkWell spariva e TalkBack non poteva attivare Annulla, Archivio e
+  // Scrutinio. "1 voti" al singolare.
+  testWidgets('isola attivabile da TalkBack e "1 voto" al singolare', (
+    tester,
+  ) async {
+    final handle = tester.ensureSemantics();
+    final provider = await pumpHome(tester, const Size(420, 900));
+    provider.vote(0);
+    await tester.pumpAndSettle();
+
+    expect(
+      find.bySemanticsLabel(RegExp(r'^Candidato 1: 1 voto,')),
+      findsOneWidget,
+    );
+    for (final label in [
+      RegExp(r'^Annulla Candidato 1$'),
+      RegExp(r'^Archivio$'),
+      RegExp(r'^Scrutinio$'),
+    ]) {
+      final node = tester.getSemantics(find.bySemanticsLabel(label));
+      expect(
+        node.getSemanticsData().hasAction(SemanticsAction.tap),
+        isTrue,
+        reason: '$label senza azione di tocco',
+      );
+    }
+
+    final undo = tester.getSemantics(
+      find.bySemanticsLabel(RegExp(r'^Annulla Candidato 1$')),
+    );
+    undo.owner!.performAction(undo.id, SemanticsAction.tap);
+    await tester.pumpAndSettle();
+    expect(provider.candidates[0].votes, 0);
+    handle.dispose();
+  });
+
   testWidgets('Azzera scrutinio: dal menu, solo dopo la conferma', (
     tester,
   ) async {
@@ -115,7 +153,7 @@ void main() {
         findsOneWidget,
       );
       expect(
-        find.bySemanticsLabel('2° posto, Candidato 2: 1 voti, 25,0%'),
+        find.bySemanticsLabel('2° posto, Candidato 2: 1 voto, 25,0%'),
         findsOneWidget,
       );
       handle.dispose();

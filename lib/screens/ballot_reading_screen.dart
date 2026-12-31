@@ -309,6 +309,7 @@ class _CandidateTileState extends State<_CandidateTile> {
       button: true,
       label: l10n.ballotTileSemantics(name, c.votes),
       excludeSemantics: true,
+      onTap: _tap,
       child: Material(
         color: c.color,
         shape: RoundedRectangleBorder(

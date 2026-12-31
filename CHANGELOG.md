@@ -13,6 +13,13 @@ Le sezioni sono generate dai commit convenzionali (vedi
 
 ## [Unreleased]
 
+### ♿ Accessibilità (A11Y-001, prove sull'emulatore del 31/12)
+- Con TalkBack si possono attivare Annulla, Archivio e Scrutinio nell'isola, i
+  riquadri dei candidati in Lettura schede e i colori in Modifica candidato:
+  prima l'etichetta c'era ma il tocco no.
+- In inglese l'isola dice "Undo" e non "Cancel".
+- "1 voto" al singolare nelle righe lette da TalkBack (Home e proiettore).
+
 ## [2.3.0] - 2026-12-31 (test chiuso sul Play Store, codice 9)
 
 ### 🖼️ Store

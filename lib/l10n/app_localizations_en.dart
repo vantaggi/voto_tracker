@@ -93,6 +93,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get cancel => 'Cancel';
 
   @override
+  String get undo => 'Undo';
+
+  @override
   String get save => 'Save';
 
   @override
@@ -300,7 +303,13 @@ class AppLocalizationsEn extends AppLocalizations {
     int votes,
     String percent,
   ) {
-    return 'Place $position, $name: $votes votes, $percent%';
+    String _temp0 = intl.Intl.pluralLogic(
+      votes,
+      locale: localeName,
+      other: '$votes votes',
+      one: '1 vote',
+    );
+    return 'Place $position, $name: $_temp0, $percent%';
   }
 
   @override
@@ -388,7 +397,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String candidateRowSemantics(String name, int votes, String percent) {
-    return '$name: $votes votes, $percent';
+    String _temp0 = intl.Intl.pluralLogic(
+      votes,
+      locale: localeName,
+      other: '$votes votes',
+      one: '1 vote',
+    );
+    return '$name: $_temp0, $percent';
   }
 
   @override
