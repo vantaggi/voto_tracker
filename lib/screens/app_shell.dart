@@ -67,11 +67,20 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
 
     // LayoutBuilder e non MediaQuery: conta lo spazio davvero disponibile
     // (finestre ridimensionate, multi-finestra).
-    return LayoutBuilder(
-      builder: (context, constraints) =>
-          constraints.maxWidth < AppDimensions.compactBreakpoint
-          ? _compact(l10n, pages)
-          : _expanded(l10n, pages),
+    // Indietro dall'Archivio torna allo Scrutinio; solo dallo Scrutinio si
+    // esce dall'app (BUG-025). Sullo Scrutinio il gesto resta libero, con
+    // l'anteprima di Android che mostra l'uscita.
+    return PopScope(
+      canPop: _index == 0,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) _select(0);
+      },
+      child: LayoutBuilder(
+        builder: (context, constraints) =>
+            constraints.maxWidth < AppDimensions.compactBreakpoint
+            ? _compact(l10n, pages)
+            : _expanded(l10n, pages),
+      ),
     );
   }
 

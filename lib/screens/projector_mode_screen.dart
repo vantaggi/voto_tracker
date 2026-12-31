@@ -10,6 +10,7 @@ import 'package:voto_tracker/theme/app_theme.dart';
 import 'package:voto_tracker/theme/candidate_palette.dart';
 import 'package:voto_tracker/theme/app_motion.dart';
 import 'package:voto_tracker/utils/app_constants.dart';
+import 'package:voto_tracker/widgets/fit_text.dart';
 import 'package:voto_tracker/widgets/keep_screen_on.dart';
 import 'package:voto_tracker/widgets/vote_stacked_bar.dart';
 
@@ -20,6 +21,18 @@ const double _minRowHeight = 56;
 /// titolo e righe si stringono perché tutta la classifica stia in vista.
 const double _shortHeight = 400;
 const double _shortMinRowHeight = 36;
+
+/// Sotto questa larghezza (telefono in verticale) la percentuale va sotto i
+/// voti, così il nome ha la riga quasi intera.
+const double _narrowWidth = 480;
+
+/// Fin dove si stringe il nome prima dei puntini: con i nomi lunghi a 320 dp
+/// e il testo al 200% una parola intera resta leggibile da lontano.
+const double _nameMinScale = 0.4;
+
+/// Sotto questa frazione del carattere, pur di stare su due righe, il nome
+/// passa a una riga sola.
+const double _nameMinHeightScale = 0.7;
 const double _maxRowHeight = 160;
 
 /// Spazio tra le righe.
@@ -194,12 +207,12 @@ class _Header extends StatelessWidget {
         Padding(
           // Lascia posto alla ×.
           padding: const EdgeInsets.only(right: AppTouch.minTarget),
-          child: Text(
+          // Il titolo si stringe un poco prima dei puntini.
+          child: FitText(
             scrutiny == null
                 ? l10n.projectorMode
                 : scrutinyDisplayTitle(context, scrutiny),
             maxLines: 1,
-            overflow: TextOverflow.ellipsis,
             style: (compact ? tt.titleLarge : tt.headlineSmall)?.copyWith(
               color: cs.onSurfaceVariant,
             ),
@@ -328,6 +341,7 @@ class _Ranking extends StatelessWidget {
                       totalVotes: counted,
                       height: rowHeight,
                       compact: compact,
+                      narrow: constraints.maxWidth < _narrowWidth,
                     ),
                   ),
               ],
@@ -348,6 +362,7 @@ class _ProjectorRow extends StatelessWidget {
     required this.totalVotes,
     required this.height,
     required this.compact,
+    required this.narrow,
   });
 
   final int position;
@@ -357,6 +372,9 @@ class _ProjectorRow extends StatelessWidget {
 
   /// Telefono in verticale: margini più stretti.
   final bool compact;
+
+  /// Riga stretta: la percentuale va sotto i voti.
+  final bool narrow;
 
   @override
   Widget build(BuildContext context) {
@@ -369,6 +387,20 @@ class _ProjectorRow extends StatelessWidget {
     final name = localizedCandidateName(l10n, candidate);
     final gap = compact ? AppSpacing.m : AppSpacing.xl;
     final big = height >= 96;
+    final percent = Text(
+      formatPercent(context, percentage),
+      style: (big ? tt.headlineSmall : tt.titleMedium)?.copyWith(
+        color: cs.onSurfaceVariant,
+      ),
+    );
+    final votes = Text(
+      '${candidate.votes}',
+      style: (big ? tt.displayMedium : tt.headlineMedium)?.copyWith(
+        fontWeight: FontWeight.bold,
+        color: cs.onSurface,
+        fontFeatures: const [FontFeature.tabularFigures()],
+      ),
+    );
     final badge = (height - AppSpacing.l * 2).clamp(
       AppSpacing.xxl,
       AppSpacing.xxxl + AppSpacing.l,
@@ -427,58 +459,49 @@ class _ProjectorRow extends StatelessWidget {
                         ),
                       ),
                       SizedBox(width: gap),
+                      // Il nome va a capo solo fra le parole e, se una parola
+                      // non entra, si stringe: mai "Candida-to" (BUG-026).
                       Expanded(
-                        child: Text(
+                        child: _ProjectorName(
                           name,
                           style: (big ? tt.headlineLarge : tt.titleLarge)
                               ?.copyWith(
                                 fontWeight: FontWeight.bold,
                                 color: cs.onSurface,
                               ),
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
                         ),
                       ),
                       SizedBox(width: gap),
                       // Percentuale e voti si rimpiccioliscono invece di
-                      // uscire dallo schermo.
-                      Flexible(
-                        child: Align(
-                          alignment: Alignment.centerRight,
-                          child: FittedBox(
-                            fit: BoxFit.scaleDown,
-                            child: Row(
-                              crossAxisAlignment: CrossAxisAlignment.baseline,
-                              textBaseline: TextBaseline.alphabetic,
-                              children: [
-                                Text(
-                                  formatPercent(context, percentage),
-                                  style:
-                                      (big ? tt.headlineSmall : tt.titleMedium)
-                                          ?.copyWith(
-                                            color: cs.onSurfaceVariant,
-                                          ),
+                      // uscire dallo schermo. In verticale la percentuale
+                      // va sotto i voti: il nome ha più spazio.
+                      narrow
+                          ? FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: Column(
+                                mainAxisSize: MainAxisSize.min,
+                                crossAxisAlignment: CrossAxisAlignment.end,
+                                children: [votes, percent],
+                              ),
+                            )
+                          : Flexible(
+                              child: Align(
+                                alignment: Alignment.centerRight,
+                                child: FittedBox(
+                                  fit: BoxFit.scaleDown,
+                                  child: Row(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.baseline,
+                                    textBaseline: TextBaseline.alphabetic,
+                                    children: [
+                                      percent,
+                                      SizedBox(width: gap),
+                                      votes,
+                                    ],
+                                  ),
                                 ),
-                                SizedBox(width: gap),
-                                Text(
-                                  '${candidate.votes}',
-                                  style:
-                                      (big
-                                              ? tt.displayMedium
-                                              : tt.headlineMedium)
-                                          ?.copyWith(
-                                            fontWeight: FontWeight.bold,
-                                            color: cs.onSurface,
-                                            fontFeatures: const [
-                                              FontFeature.tabularFigures(),
-                                            ],
-                                          ),
-                                ),
-                              ],
+                              ),
                             ),
-                          ),
-                        ),
-                      ),
                     ],
                   ),
                 ),
@@ -530,6 +553,53 @@ class _TechnicalFooter extends StatelessWidget {
             ),
         ],
       ),
+    );
+  }
+}
+
+/// Il nome di una riga del proiettore: a capo solo fra le parole (BUG-026) e
+/// mai tagliato in altezza. Se due righe non entrano nella riga, il carattere
+/// cala; se calerebbe troppo, il nome sta su una riga sola.
+class _ProjectorName extends StatelessWidget {
+  const _ProjectorName(this.name, {required this.style});
+
+  final String name;
+  final TextStyle? style;
+
+  @override
+  Widget build(BuildContext context) {
+    final base = DefaultTextStyle.of(context).style.merge(style);
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final painter = TextPainter(
+          text: TextSpan(text: 'Ag', style: base),
+          textDirection: Directionality.of(context),
+          textScaler: MediaQuery.textScalerOf(context),
+          maxLines: 1,
+        )..layout();
+        final line = painter.height;
+        painter.dispose();
+        final room = constraints.maxHeight;
+        var lines = 2;
+        var scale = 1.0;
+        if (room.isFinite && room < line * 2) {
+          final two = room / (line * 2);
+          if (two >= _nameMinHeightScale) {
+            scale = two;
+          } else {
+            lines = 1;
+            scale = (room / line).clamp(0.0, 1.0);
+          }
+        }
+        return FitText(
+          name,
+          style: scale == 1
+              ? base
+              : base.copyWith(fontSize: (base.fontSize ?? 14) * scale),
+          maxLines: lines,
+          minScale: _nameMinScale,
+        );
+      },
     );
   }
 }

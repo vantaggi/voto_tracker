@@ -10,6 +10,7 @@ import 'package:voto_tracker/main.dart';
 import 'package:voto_tracker/models/settings.dart';
 import 'package:voto_tracker/providers/scrutiny_provider.dart';
 import 'package:voto_tracker/screens/home_page.dart';
+import 'package:voto_tracker/screens/projector_mode_screen.dart';
 
 import 'home_test_utils.dart';
 
@@ -43,11 +44,15 @@ void main() {
 
   const names = ['Maria Teresa Bianchi Esposito', 'Alessandro Esposito'];
 
-  Future<ScrutinyProvider> pump(WidgetTester tester, Size size) async {
+  Future<ScrutinyProvider> pump(
+    WidgetTester tester,
+    Size size, {
+    double textScale = 2,
+  }) async {
     tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
-    tester.platformDispatcher.textScaleFactorTestValue = 2;
+    tester.platformDispatcher.textScaleFactorTestValue = textScale;
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
     SharedPreferences.setMockInitialValues({'locale': 'it'});
     await tester.pumpWidget(const VotoTrackerApp());
@@ -89,6 +94,24 @@ void main() {
     await pump(tester, const Size(320, 640));
     expect(splitWords(tester, ['Alessandro', 'Esposito', 'Teresa']), isEmpty);
   });
+
+  // BUG-026: il proiettore tenuto in verticale spezzava i nomi ("Candida-te").
+  for (final (label, size, scale) in [
+    ('320 dp', const Size(320, 640), 1.0),
+    ('320 dp col testo al 200%', const Size(320, 640), 2.0),
+    ('360 dp col testo al 200%', const Size(360, 780), 2.0),
+  ]) {
+    testWidgets('proiettore in verticale, $label', (tester) async {
+      await pump(tester, size, textScale: scale);
+      await openHomeProjector(tester);
+      expect(find.byType(ProjectorModeScreen), findsOneWidget);
+      expect(
+        splitWords(tester, ['Alessandro', 'Esposito', 'Maria', 'Teresa']),
+        isEmpty,
+      );
+      expect(tester.takeException(), isNull);
+    });
+  }
 
   testWidgets('impostazioni col testo al 200%', (tester) async {
     await pump(tester, const Size(360, 780));

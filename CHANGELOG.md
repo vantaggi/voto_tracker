@@ -20,6 +20,14 @@ Le sezioni sono generate dai commit convenzionali (vedi
 - In inglese l'isola dice "Undo" e non "Cancel".
 - "1 voto" al singolare nelle righe lette da TalkBack (Home e proiettore).
 
+### 🐛 Correzioni (prima di caricare la 2.3.0)
+- BUG-025: il gesto Indietro dall'Archivio non chiude più l'app: torna allo
+  Scrutinio, e solo da lì si esce.
+- BUG-026: il proiettore tenuto in verticale non spezza più i nomi a metà
+  parola, anche lunghi, a 320 dp e col testo grande: il nome va a capo fra le
+  parole e si stringe se serve, la percentuale va sotto i voti; con molti
+  candidati il nome non viene più tagliato in basso.
+
 ## [2.3.0] - 2026-12-31 (test chiuso sul Play Store, codice 9)
 
 ### 🖼️ Store
