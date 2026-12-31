@@ -72,7 +72,12 @@ void main() {
 
     await tapHomeMenuItem(tester, Icons.restart_alt);
     expect(find.text('Azzerare lo scrutinio?'), findsOneWidget);
-    await tester.tap(find.text('Annulla'));
+    await tester.tap(
+      find.descendant(
+        of: find.byType(AlertDialog),
+        matching: find.text('Annulla'),
+      ),
+    );
     await tester.pumpAndSettle();
     expect(provider.totalVotesAssigned, 2);
 

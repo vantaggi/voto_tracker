@@ -36,7 +36,7 @@ lib/
 │   └── appearance_provider.dart       # Colori di sistema sì/no (persistito)
 │
 ├── screens/
-│   ├── app_shell.dart                 # Navigazione Scrutinio / Archivio (NavigationBar o NavigationRail)
+│   ├── app_shell.dart                 # Navigazione Scrutinio / Archivio (isola in fondo o NavigationRail)
 │   ├── home_page.dart                 # Home: riepilogo, righe, altre schede, grafici, barra Annulla; due colonne da 840 dp o in orizzontale (altezza < 500 dp)
 │   ├── home_actions.dart              # Azioni della Home (impostazioni, lettura schede, proiettore, azzera con conferma)
 │   ├── archive_page.dart              # Archivio: Aperto ora / Altri, ricerca, dettaglio (pagina o pannello), Nuovo vuoto/copia/lista, esporta/importa
@@ -46,11 +46,12 @@ lib/
 │   └── app_settings_page.dart         # Impostazioni dell'app: lingua e aspetto
 │
 ├── widgets/
+│   ├── app_island.dart                # Isola in fondo sul telefono: Annulla / Nuovo scrutinio, Archivio, Scrutinio
 │   ├── vote_summary_card.dart         # Riepilogo: barra impilata, schede, chi è in testa, esito
 │   ├── vote_stacked_bar.dart          # Barra impilata dei voti (Home, Archivio, Lettura, Proiettore, Condividi)
 │   ├── candidate_row.dart             # Righe dei candidati e "Altre schede" (bianche, nulle)
 │   ├── edit_candidate_dialog.dart     # Dialog "Modifica candidato" (nome, colore, risultato precedente)
-│   ├── undo_bar.dart                  # Barra Annulla / Ripeti fissa in fondo, con il nome dell'ultimo voto
+│   ├── undo_bar.dart                  # Barra Annulla / Ripeti fissa (orizzontale, tablet, Lettura schede)
 │   ├── tally_marks.dart               # Stanghette a gruppi di cinque (righe della Home, tessere della Lettura)
 │   ├── winner_seal.dart               # Bollino a biscotto del vincitore nel riepilogo
 │   ├── charts_card.dart               # Card apribile Andamento / Confronto

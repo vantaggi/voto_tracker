@@ -151,9 +151,7 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.text('Archivio'));
       await tester.pumpAndSettle();
-      await tester.tap(
-        find.widgetWithText(FloatingActionButton, 'Nuovo scrutinio'),
-      );
+      await tester.tap(find.widgetWithText(FilledButton, 'Nuovo scrutinio'));
       await tester.pumpAndSettle();
       expect(find.text('Scrutinio vuoto'), findsOneWidget);
       await tester.tap(find.text('Assemblea'));

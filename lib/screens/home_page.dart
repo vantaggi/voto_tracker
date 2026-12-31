@@ -8,6 +8,7 @@ import 'package:voto_tracker/widgets/candidate_row.dart';
 import 'package:voto_tracker/widgets/charts_card.dart';
 import 'package:voto_tracker/widgets/export_sheet.dart';
 import 'package:voto_tracker/widgets/keep_screen_on.dart';
+import 'package:voto_tracker/widgets/app_island.dart';
 import 'package:voto_tracker/widgets/undo_bar.dart';
 import 'package:voto_tracker/widgets/vote_summary_card.dart';
 
@@ -121,11 +122,13 @@ class _CountingList extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ListView(
-      padding: const EdgeInsets.fromLTRB(
+      // Sotto l'isola la lista lascia il suo spazio, così l'ultima riga si
+      // raggiunge sempre.
+      padding: EdgeInsets.fromLTRB(
         AppSpacing.l,
         AppSpacing.s,
         AppSpacing.l,
-        AppSpacing.l,
+        IslandScope.clearanceOf(context) ?? AppSpacing.l,
       ),
       children: [
         ...header,
@@ -137,7 +140,8 @@ class _CountingList extends StatelessWidget {
   }
 }
 
-/// Il conteggio con la barra Annulla fissa sotto (FIX-017).
+/// Il conteggio con la barra Annulla fissa sotto (FIX-017). Sul telefono in
+/// verticale Annulla sta nell'isola (UI-016) e la barra non c'è.
 class _WithUndoBar extends StatelessWidget {
   const _WithUndoBar({required this.child});
 
@@ -145,6 +149,7 @@ class _WithUndoBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (IslandScope.clearanceOf(context) != null) return child;
     return Column(
       children: [
         Expanded(child: child),

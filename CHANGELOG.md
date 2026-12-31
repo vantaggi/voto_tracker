@@ -13,6 +13,15 @@ Le sezioni sono generate dai commit convenzionali (vedi
 
 ## [Unreleased]
 
+### 🎨 Isola in fondo (UI-016)
+- Sul telefono la barra Annulla e la barra di navigazione diventano una sola
+  isola sospesa: Annulla col nome a sinistra, poi Archivio e Scrutinio.
+- Sotto la colonna dei + c'è solo Scrutinio, già scelto: un tocco sbagliato
+  mentre si conta non fa niente.
+- Nell'Archivio "Nuovo scrutinio" sta dentro l'isola, non più sospeso sopra.
+- L'ultima riga resta tutta raggiungibile; gli avvisi compaiono sopra l'isola.
+- In orizzontale, su tablet e nella Lettura schede resta la barra di UI-015.
+
 ### 🎨 Barra Annulla ridisegnata (UI-015)
 - Annulla è un vero pulsante col nome in grassetto ("Annulla **Sara Verdi**"),
   su fondo carta e staccato dalla barra di navigazione.

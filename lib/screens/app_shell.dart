@@ -6,10 +6,12 @@ import 'package:voto_tracker/providers/scrutiny_provider.dart';
 import 'package:voto_tracker/screens/archive_page.dart';
 import 'package:voto_tracker/screens/home_page.dart';
 import 'package:voto_tracker/utils/app_constants.dart';
+import 'package:voto_tracker/widgets/app_island.dart';
 
 /// Navigazione principale (UI-005): Scrutinio / Archivio.
-/// `NavigationBar` sotto i 600 dp di larghezza (telefono), `NavigationRail`
-/// sopra (tablet, desktop, telefono in orizzontale).
+/// Sotto i 600 dp di larghezza (telefono) l'isola in fondo (UI-016), con
+/// Annulla o Nuovo scrutinio; sopra il `NavigationRail` (tablet, desktop,
+/// telefono in orizzontale).
 class AppShell extends StatefulWidget {
   const AppShell({super.key});
 
@@ -74,23 +76,44 @@ class _AppShellState extends State<AppShell> with WidgetsBindingObserver {
   }
 
   Widget _compact(AppLocalizations l10n, Widget pages) {
+    final background = Theme.of(context).scaffoldBackgroundColor;
+    final clearance = AppIsland.clearanceOf(context);
+    // L'isola sta nella barra in basso dello Scaffold, con il corpo che ci
+    // passa sotto: così gli avvisi (SnackBar) compaiono sopra l'isola.
     return Scaffold(
-      body: pages,
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: _index,
-        onDestinationSelected: _select,
-        destinations: [
-          NavigationDestination(
-            icon: const Icon(Icons.how_to_vote_outlined),
-            selectedIcon: const Icon(Icons.how_to_vote),
-            label: l10n.navScrutiny,
-          ),
-          NavigationDestination(
-            icon: const Icon(Icons.inventory_2_outlined),
-            selectedIcon: const Icon(Icons.inventory_2),
-            label: l10n.navArchive,
-          ),
-        ],
+      extendBody: true,
+      body: IslandScope(clearance: clearance, child: pages),
+      bottomNavigationBar: SizedBox(
+        height: clearance - AppSpacing.xs,
+        child: Stack(
+          children: [
+            // Il contenuto sfuma nel fondo dietro l'isola, senza prendere
+            // tocchi.
+            Positioned.fill(
+              child: IgnorePointer(
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: [background.withValues(alpha: 0), background],
+                      stops: const [0, 0.5],
+                    ),
+                  ),
+                ),
+              ),
+            ),
+            Align(
+              alignment: Alignment.bottomCenter,
+              child: AppIsland(
+                index: _index,
+                onSelect: _select,
+                onNewScrutiny: () =>
+                    showNewScrutinySheet(context, onOpened: () => _select(0)),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

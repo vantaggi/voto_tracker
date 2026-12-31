@@ -5,6 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:voto_tracker/main.dart';
 import 'package:voto_tracker/providers/scrutiny_provider.dart';
 import 'package:voto_tracker/screens/archive_page.dart';
+import 'package:voto_tracker/widgets/app_island.dart';
 import 'package:voto_tracker/screens/home_page.dart';
 
 /// FEAT-004 + UI-005: archivio scrutini e navigazione adattiva.
@@ -21,17 +22,27 @@ void main() {
     );
   }
 
-  testWidgets('NavigationBar sotto 600 dp, NavigationRail sopra', (
-    tester,
-  ) async {
+  testWidgets('isola sotto 600 dp, NavigationRail sopra', (tester) async {
     await pumpApp(tester, const Size(420, 900));
-    expect(find.byType(NavigationBar), findsOneWidget);
+    expect(find.byType(AppIsland), findsOneWidget);
     expect(find.byType(NavigationRail), findsNothing);
+    // Sul telefono "Nuovo scrutinio" sta nell'isola: niente pulsante sospeso.
+    await tester.tap(find.text('Archivio'));
+    await tester.pumpAndSettle();
+    expect(find.byType(FloatingActionButton), findsNothing);
+    expect(
+      find.descendant(
+        of: find.byType(AppIsland),
+        matching: find.text('Nuovo scrutinio'),
+      ),
+      findsOneWidget,
+    );
 
     await tester.binding.setSurfaceSize(const Size(1000, 800));
     await tester.pumpAndSettle();
-    expect(find.byType(NavigationBar), findsNothing);
+    expect(find.byType(AppIsland), findsNothing);
     expect(find.byType(NavigationRail), findsOneWidget);
+    expect(find.byType(FloatingActionButton), findsOneWidget);
   });
 
   testWidgets('flusso completo: nuovo, duplica, riapri, rinomina, elimina', (
@@ -59,7 +70,15 @@ void main() {
     await tester.pumpAndSettle();
     expect(p.totalVotesAssigned, 0);
     expect(p.archive, hasLength(2));
-    expect(find.byType(NavigationBar), findsOneWidget);
+    // Di nuovo sullo Scrutinio: nell'isola c'è Annulla.
+    expect(find.byType(HomePage), findsOneWidget);
+    expect(
+      find.descendant(
+        of: find.byType(AppIsland),
+        matching: find.text('Annulla'),
+      ),
+      findsOneWidget,
+    );
     final secondId = p.currentScrutinyId!;
     expect(secondId, isNot(firstId));
 

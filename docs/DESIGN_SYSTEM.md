@@ -35,8 +35,12 @@ Tones and accent: background-canvas = surface carta 0xFFF6F1E6 (scuro 0xFF1B1A17
 
 Eccezioni dichiarate (decisioni di Cioti, non da correggere):
 
-- **Barra Annulla sempre presente** (FIX-017): la Constitution la fa comparire col
-  primo voto; qui resta ferma e disattivata, così non sposta niente.
+- **Annulla sempre presente** (FIX-017, poi UI-016): la Constitution vuole la
+  barra Annulla sospesa che compare col primo voto; qui Annulla vive sempre
+  nell'isola in fondo, spento finché non c'è un voto, così non sposta niente e
+  non copre l'ultima riga. L'isola unisce Annulla e la navigazione: è una sola
+  superficie sospesa al posto della NavigationBar, con le stesse regole
+  (indicatore unico che scivola, etichette visibili, stesso ordine ovunque).
 - **Timbro in maiuscolo spaziato** ("ELETTO", "VITTORIA MATEMATICA") nel riepilogo,
   nell'immagine e nel proiettore: è il timbro di UI-012. Altrove sentence case.
 - **Pressione**: inchiostro Material al posto della scala 0,97, perché i + non devono
@@ -92,7 +96,7 @@ Scala a multipli di 4: `xs` 4 · `s` 8 · `m` 12 · `l` 16 · `lPlus` 20 · `xl`
 `xxl` 32 · `xxxl` 48; `bottomBarClearance` 80 in fondo alle liste.
 Area di tocco minima `AppTouch.minTarget` = 48 dp (verificata da
 `androidTapTargetGuideline` nei test). Breakpoint `AppDimensions.compactBreakpoint`
-= 600 dp (NavigationBar sotto, NavigationRail sopra). Le dimensioni dei grafici
+= 600 dp (isola sotto, NavigationRail sopra). Le dimensioni dei grafici
 restano in `AppDimensions`.
 
 ## 3.1 Accessibilità
@@ -144,7 +148,7 @@ SnackBar (floating, `inverseSurface`).
   `displaySmall`. L'ordine delle righe non cambia mai: la classifica sta nel pallino.
 - Riepilogo su `surfaceContainerHigh`; esito su `primaryContainer`
   (`tertiaryContainer` se senza vincitore) con tutto il testo `on*Container`.
-- Barra Annulla fissa in fondo al conteggio (UI-015, "riga del verbale"): sul fondo carta della pagina, staccata dalla barra di navigazione, alta 52 dp, sempre presente. Annulla è un pulsante tonale (raggio 12) col nome in grassetto in uno spazio di larghezza fissa, così Ripeti (quadrato 48 dp, bordo `outline`, `outlineVariant` da spento) sta sempre nello stesso punto. Nome che non entra: "Annulla M. Bianchi", poi "M. Bianchi", poi il cognome; mai i puntini, il lettore di schermo legge il nome intero. Sotto la colonna dei + niente.
+- Isola in fondo sul telefono (UI-016, sotto 600 dp e in verticale): una sola superficie sospesa (`surfaceContainerHigh`, raggio 28, bordo `outlineVariant`, alta 64 dp, a 12 dp dai lati e dal fondo più l'area sicura) al posto della barra Annulla e della NavigationBar. A sinistra Annulla col nome in grassetto su due righe ("Annulla" / "Sara Verdi") e Ripeti (quadrato 48 dp, bordo `outline`), poi Archivio e Scrutinio con un solo indicatore che scivola. Scrutinio è l'ultima a destra: sotto la colonna dei + sta solo la voce già scelta, che toccata non fa niente. Nell'Archivio al posto di Annulla c'è "Nuovo scrutinio" (niente pulsante sospeso sopra l'isola). Le etichette restano su una riga e si fermano a 14 punti; il nome di Annulla si ferma a 1,3x e si accorcia come prima ("M. Bianchi", poi il cognome), mai coi puntini. Lo spazio in fondo alle liste si calcola una volta (`IslandScope`), il contenuto sfuma dietro l'isola senza prendere tocchi, gli avvisi compaiono sopra. In orizzontale, su tablet e nella Lettura schede resta la barra Annulla fissa di UI-015 (`UndoBar`) con la NavigationRail.
 - Niente `iconButtonTheme` con `foregroundColor`: renderebbe grigia l'icona
   delle IconButton piene.
 

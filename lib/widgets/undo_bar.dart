@@ -81,7 +81,6 @@ class UndoBar extends StatelessWidget {
 
 /// Le parti del testo di Annulla: il verbo (anche vuoto) e il nome in
 /// grassetto, scelte perché entrino in [width] senza puntini.
-@visibleForTesting
 (String verb, String name) undoLabelParts({
   required String verb,
   required String name,
