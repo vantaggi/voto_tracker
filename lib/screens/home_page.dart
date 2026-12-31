@@ -11,7 +11,6 @@ import 'package:voto_tracker/widgets/charts_card.dart';
 import 'package:voto_tracker/widgets/export_sheet.dart';
 import 'package:voto_tracker/widgets/keep_screen_on.dart';
 import 'package:voto_tracker/widgets/app_island.dart';
-import 'package:voto_tracker/widgets/undo_bar.dart';
 import 'package:voto_tracker/widgets/vote_summary_card.dart';
 
 /// Larghezza da cui la Home mette lista e riepilogo affiancati (classe
@@ -196,7 +195,7 @@ class _WithUndoBar extends StatelessWidget {
     return Column(
       children: [
         Expanded(child: child),
-        const UndoBar(),
+        const UndoIsland(),
       ],
     );
   }

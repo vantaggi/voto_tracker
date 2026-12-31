@@ -46,10 +46,53 @@ class AppIsland extends StatelessWidget {
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
     final l10n = context.l10n;
+    return _IslandShell(
+      child: Row(
+        children: [
+          Expanded(
+            child: index == 0
+                ? const _UndoSegment()
+                : _NewScrutinySegment(onPressed: onNewScrutiny),
+          ),
+          Container(
+            width: 1,
+            height: AppSpacing.xxl,
+            margin: const EdgeInsets.symmetric(horizontal: AppSpacing.xs),
+            color: cs.outlineVariant,
+          ),
+          _Destinations(
+            index: index,
+            onSelect: onSelect,
+            archive: l10n.navArchive,
+            scrutiny: l10n.navScrutiny,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Riquadro sospeso dell'isola: stesso colore, ombra, bordo e misure ovunque.
+class _IslandShell extends StatelessWidget {
+  const _IslandShell({required this.child, this.end = 0});
+
+  final Widget child;
+
+  /// Spazio in più a destra (bozza B: Annulla allineato a quello dell'isola).
+  final double end;
+
+  @override
+  Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
     return SafeArea(
       top: false,
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(gap, 0, gap, gap),
+        padding: EdgeInsets.fromLTRB(
+          AppIsland.gap,
+          0,
+          AppIsland.gap + end,
+          AppIsland.gap,
+        ),
         child: Material(
           color: cs.surfaceContainerHigh,
           elevation: 3,
@@ -60,38 +103,32 @@ class AppIsland extends StatelessWidget {
           ),
           clipBehavior: Clip.antiAlias,
           child: SizedBox(
-            height: height,
+            height: AppIsland.height,
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: AppSpacing.s),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: index == 0
-                        ? const _UndoSegment()
-                        : _NewScrutinySegment(onPressed: onNewScrutiny),
-                  ),
-                  Container(
-                    width: 1,
-                    height: AppSpacing.xxl,
-                    margin: const EdgeInsets.symmetric(
-                      horizontal: AppSpacing.xs,
-                    ),
-                    color: cs.outlineVariant,
-                  ),
-                  _Destinations(
-                    index: index,
-                    onSelect: onSelect,
-                    archive: l10n.navArchive,
-                    scrutiny: l10n.navScrutiny,
-                  ),
-                ],
-              ),
+              child: child,
             ),
           ),
         ),
       ),
     );
   }
+}
+
+/// Annulla / Ripeti con la forma dell'isola, dove l'isola non c'è: Lettura
+/// schede, tablet e telefono in orizzontale. Stessi tasti, stesso aspetto.
+class UndoIsland extends StatelessWidget {
+  const UndoIsland({super.key});
+
+  static const String _variant = String.fromEnvironment('UNDO_VARIANT');
+
+  @override
+  Widget build(BuildContext context) => _IslandShell(
+    end: _variant == 'left'
+        ? 2 * AppIsland.destinationWidth + 1 + 2 * AppSpacing.xs
+        : 0,
+    child: const _UndoSegment(),
+  );
 }
 
 /// Fa sapere alle pagine che sotto c'è l'isola e quanto spazio lasciare.

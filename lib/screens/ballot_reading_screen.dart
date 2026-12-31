@@ -10,9 +10,9 @@ import 'package:voto_tracker/services/app_haptics.dart';
 import 'package:voto_tracker/theme/candidate_palette.dart';
 import 'package:voto_tracker/theme/app_motion.dart';
 import 'package:voto_tracker/utils/app_constants.dart';
+import 'package:voto_tracker/widgets/app_island.dart';
 import 'package:voto_tracker/widgets/tally_marks.dart';
 import 'package:voto_tracker/widgets/keep_screen_on.dart';
-import 'package:voto_tracker/widgets/undo_bar.dart';
 import 'package:voto_tracker/widgets/vote_stacked_bar.dart';
 
 /// Altezza minima e massima di una tessera candidato.
@@ -194,7 +194,7 @@ class _BallotReadingScreenState extends State<BallotReadingScreen> {
                   ),
                 ),
               ),
-              const UndoBar(),
+              const UndoIsland(),
             ],
           ),
         ),
