@@ -1,6 +1,7 @@
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
+import 'package:voto_tracker/theme/grow_route.dart';
 import 'package:voto_tracker/l10n/l10n_ext.dart';
 import 'package:voto_tracker/models/candidate.dart';
 import 'package:voto_tracker/models/settings.dart';
@@ -154,7 +155,7 @@ class _SettingsPageState extends State<SettingsPage> {
   Future<void> _confirmDiscard() async {
     final l10n = context.l10n;
     final navigator = Navigator.of(context);
-    final discard = await showDialog<bool>(
+    final discard = await showAppDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
         title: Text(l10n.discardChangesTitle),
@@ -422,7 +423,7 @@ class _SettingsPageState extends State<SettingsPage> {
     final l10n = context.l10n;
     final provider = context.read<ScrutinyProvider>();
     final messenger = ScaffoldMessenger.of(context);
-    final name = await showDialog<String>(
+    final name = await showAppDialog<String>(
       context: context,
       builder: (_) => const _ListNameDialog(),
     );

@@ -5,6 +5,7 @@ import 'package:voto_tracker/providers/scrutiny_provider.dart';
 import 'package:voto_tracker/screens/app_settings_page.dart';
 import 'package:voto_tracker/screens/home_actions.dart';
 import 'package:voto_tracker/utils/app_constants.dart';
+import 'package:voto_tracker/widgets/anchored_menu.dart';
 import 'package:voto_tracker/widgets/candidate_row.dart';
 import 'package:voto_tracker/widgets/charts_card.dart';
 import 'package:voto_tracker/widgets/export_sheet.dart';
@@ -199,17 +200,20 @@ class _HomeAppBar extends StatelessWidget implements PreferredSizeWidget {
         ],
       ),
       actions: [
-        IconButton(
-          icon: const Icon(Icons.ballot_outlined),
-          tooltip: l10n.ballotReadingTitle,
-          onPressed: () => HomeActions.openBallotReading(context),
+        // Il contesto del pulsante: la Lettura schede cresce da lì (N10).
+        Builder(
+          builder: (button) => IconButton(
+            icon: const Icon(Icons.ballot_outlined),
+            tooltip: l10n.ballotReadingTitle,
+            onPressed: () => HomeActions.openBallotReading(button),
+          ),
         ),
         IconButton(
           icon: const Icon(Icons.share),
           tooltip: l10n.exportShareTooltip,
           onPressed: () => showExportSheet(context),
         ),
-        PopupMenuButton<_MenuAction>(
+        AnchoredMenuButton<_MenuAction>(
           tooltip: l10n.moreActions,
           onSelected: (action) {
             switch (action) {
@@ -225,49 +229,37 @@ class _HomeAppBar extends StatelessWidget implements PreferredSizeWidget {
                 HomeActions.confirmReset(context);
             }
           },
-          itemBuilder: (context) => [
-            PopupMenuItem(
+          entries: () => [
+            AnchoredMenuEntry(
               value: _MenuAction.projector,
-              child: ListTile(
-                leading: const Icon(Icons.tv_outlined),
-                title: Text(l10n.projectorMode),
-              ),
+              icon: Icons.tv_outlined,
+              label: l10n.projectorMode,
             ),
-            PopupMenuItem(
+            AnchoredMenuEntry(
               value: _MenuAction.settings,
-              child: ListTile(
-                leading: const Icon(Icons.settings_outlined),
-                title: Text(l10n.settingsTooltip),
-              ),
+              icon: Icons.settings_outlined,
+              label: l10n.settingsTooltip,
             ),
             // Lingua e aspetto: prima stavano dentro le impostazioni dello
             // scrutinio, dove si perdevano le modifiche non salvate.
-            PopupMenuItem(
+            AnchoredMenuEntry(
               value: _MenuAction.appSettings,
-              child: ListTile(
-                leading: const Icon(Icons.tune),
-                title: Text(l10n.appSettingsTitle),
-              ),
+              icon: Icons.tune,
+              label: l10n.appSettingsTitle,
             ),
             if (provider.canCloseEarly)
-              PopupMenuItem(
+              AnchoredMenuEntry(
                 value: _MenuAction.closeEarly,
-                child: ListTile(
-                  leading: const Icon(Icons.flag_outlined),
-                  title: Text(l10n.closeEarly),
-                ),
+                icon: Icons.flag_outlined,
+                label: l10n.closeEarly,
               ),
-            const PopupMenuDivider(),
-            PopupMenuItem(
+            const AnchoredMenuEntry.divider(),
+            AnchoredMenuEntry(
               value: _MenuAction.reset,
+              icon: Icons.restart_alt,
+              label: l10n.resetScrutiny,
               enabled: provider.canUndo || provider.totalVotesAssigned > 0,
-              child: ListTile(
-                leading: Icon(Icons.restart_alt, color: cs.error),
-                title: Text(
-                  l10n.resetScrutiny,
-                  style: TextStyle(color: cs.error),
-                ),
-              ),
+              destructive: true,
             ),
           ],
         ),

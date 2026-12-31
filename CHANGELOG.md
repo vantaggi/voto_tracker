@@ -34,6 +34,15 @@ Le sezioni sono generate dai commit convenzionali (vedi
 - Salva, esporta e importa lista in una riga "Liste di candidati".
 - "Impostazioni dell'app" ora sta nel menu ⋮ della Home (e dell'Archivio).
 
+### 🎨 Si apre dal punto toccato (UI-017, voci 4 e 27)
+- La Lettura schede cresce dal suo pulsante e ci rientra quando si chiude.
+- Nell'Archivio la riga si allarga nella sua pagina di dettaglio e ci torna.
+- Le finestre (Modifica candidato, Azzera, Chiudi, Rinomina, Elimina…)
+  crescono da poco più piccole verso il punto toccato, su un velo che scurisce.
+- I menu ⋮ si aprono sotto i puntini senza coprirli e crescono dall'angolo;
+  nel menu di una riga dell'archivio "Elimina" sta in fondo, dopo una linea.
+- Con "Rimuovi animazioni" tutto compare con una breve dissolvenza.
+
 ### 🎨 Isola in fondo (UI-016)
 - Sul telefono la barra Annulla e la barra di navigazione diventano una sola
   isola sospesa: Annulla col nome a sinistra, poi Archivio e Scrutinio.

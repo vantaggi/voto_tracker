@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
+import 'package:voto_tracker/theme/grow_route.dart';
 import 'package:voto_tracker/l10n/l10n_ext.dart';
 import 'package:voto_tracker/providers/scrutiny_provider.dart';
 import 'package:voto_tracker/theme/candidate_palette.dart';
@@ -14,7 +15,7 @@ const double _swatchSize = 36;
 Future<void> showEditCandidateDialog(BuildContext context, int index) async {
   final provider = context.read<ScrutinyProvider>();
   final candidate = provider.candidates[index];
-  final result = await showDialog<_CandidateEdit>(
+  final result = await showAppDialog<_CandidateEdit>(
     context: context,
     builder: (_) => _EditCandidateDialog(
       name: candidate.name,

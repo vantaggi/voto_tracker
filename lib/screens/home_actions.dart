@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:voto_tracker/theme/grow_route.dart';
 import 'package:voto_tracker/theme/modal_page_route.dart';
 import 'package:provider/provider.dart';
 import 'package:voto_tracker/l10n/l10n_ext.dart';
@@ -29,7 +30,7 @@ abstract final class HomeActions {
         ModalPageRoute<void>(builder: (_) => const SettingsPage()),
       );
     }
-    return showDialog<void>(
+    return showAppDialog<void>(
       context: context,
       builder: (_) => Dialog(
         clipBehavior: Clip.antiAlias,
@@ -44,9 +45,14 @@ abstract final class HomeActions {
     );
   }
 
+  /// [context] è quello del pulsante: la pagina cresce da lì e ci rientra
+  /// (voce 4, N10).
   static Future<void> openBallotReading(BuildContext context) => Navigator.push(
     context,
-    MaterialPageRoute<void>(builder: (_) => const BallotReadingScreen()),
+    GrowFromRoute<void>(
+      origin: context,
+      builder: (_) => const BallotReadingScreen(),
+    ),
   );
 
   static Future<void> openProjector(BuildContext context) => Navigator.push(
@@ -58,7 +64,7 @@ abstract final class HomeActions {
   static Future<void> confirmReset(BuildContext context) async {
     final provider = context.read<ScrutinyProvider>();
     final l10n = context.l10n;
-    final ok = await showDialog<bool>(
+    final ok = await showAppDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
         icon: const Icon(Icons.restart_alt),
@@ -95,7 +101,7 @@ abstract final class HomeActions {
     if (!provider.quorumReachedIfClosed) {
       body.write('\n\n${l10n.closeEarlyQuorumWarning}');
     }
-    final ok = await showDialog<bool>(
+    final ok = await showAppDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
         icon: const Icon(Icons.flag_outlined),
