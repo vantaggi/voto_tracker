@@ -35,6 +35,7 @@ void main() {
   testWidgets('una scheda alla volta, con numero e ultima registrata', (
     tester,
   ) async {
+    final semantics = tester.ensureSemantics();
     final p = await openReading(tester);
     expect(find.text('Scheda 1 di 100'), findsOneWidget);
 
@@ -43,7 +44,8 @@ void main() {
     expect(p.candidates[0].votes, 1);
     expect(p.candidates[1].votes, 1);
     expect(find.text('Scheda 3 di 100'), findsOneWidget);
-    expect(find.text('Annulla Candidato 2'), findsOneWidget);
+    expect(find.bySemanticsLabel('Annulla Candidato 2'), findsOneWidget);
+    semantics.dispose();
   });
 
   testWidgets('bianche e nulle in fondo, i candidati riempiono lo schermo', (
@@ -105,12 +107,14 @@ void main() {
   });
 
   testWidgets('annulla toglie l\'ultima scheda', (tester) async {
+    final semantics = tester.ensureSemantics();
     final p = await openReading(tester);
     await tapBallot(tester, 2);
-    await tester.tap(find.text('Annulla Candidato 3'));
+    await tester.tap(find.bySemanticsLabel('Annulla Candidato 3'));
     await tester.pumpAndSettle();
     expect(p.totalVotesAssigned, 0);
     expect(find.text('Scheda 1 di 100'), findsOneWidget);
+    semantics.dispose();
   });
 
   testWidgets('a scrutinio completo i pulsanti si disattivano', (tester) async {
