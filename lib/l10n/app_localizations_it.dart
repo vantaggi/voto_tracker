@@ -16,6 +16,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get settingsTooltip => 'Impostazioni';
 
   @override
+  String get scrutinySettingsMenu => 'Impostazioni scrutinio';
+
+  @override
   String get exportShareTooltip => 'Esporta o condividi';
 
   @override

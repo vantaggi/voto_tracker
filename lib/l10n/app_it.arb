@@ -3,6 +3,7 @@
 
   "appTitle": "Voto Tracker",
   "settingsTooltip": "Impostazioni",
+  "scrutinySettingsMenu": "Impostazioni scrutinio",
   "exportShareTooltip": "Esporta o condividi",
   "projectorMode": "Modalità proiettore",
 
