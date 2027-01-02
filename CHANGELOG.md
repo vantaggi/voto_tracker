@@ -14,6 +14,15 @@ Le sezioni sono generate dai commit convenzionali (vedi
 ## [Unreleased]
 
 ### ✨ Novità
+- ONB-002: i nomi si danno di fila. A scrutinio vuoto il riquadro del nome
+  dice quanti ne mancano e ha "Avanti" (anche Invio sulla tastiera), che salva
+  e apre il prossimo candidato col nome predefinito già selezionato; "Fine"
+  salva e chiude. Con un voto il riquadro è quello di sempre. L'etichetta
+  "Percentuale della volta scorsa" sta sopra il campo: al 200% non si taglia
+  più. Test `name_sequence_test.dart`; suite intera 272 passate (2/1/2027).
+- ONB-003: se la regola di vittoria non è quella predefinita, il riepilogo
+  vuoto la dice prima di contare ("Maggioranza assoluta · quorum 50%") al
+  posto di "Tocca + per contare la prima scheda". Sparisce al primo voto.
 - ONB-001: chi apre uno scrutinio vuoto capisce subito come prepararlo. Nel
   riepilogo, finché non c'è un voto, "4 candidati · 30 schede" con "Cambia"
   apre le impostazioni; sotto i nomi ancora da dare "Dai un nome". Al

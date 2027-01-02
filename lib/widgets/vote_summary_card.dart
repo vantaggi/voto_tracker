@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import 'package:voto_tracker/l10n/app_localizations.dart';
 import 'package:voto_tracker/l10n/l10n_ext.dart';
 import 'package:voto_tracker/models/candidate.dart';
+import 'package:voto_tracker/models/settings.dart';
 import 'package:voto_tracker/providers/scrutiny_provider.dart';
 import 'package:voto_tracker/utils/app_constants.dart';
 import 'package:voto_tracker/screens/home_actions.dart';
@@ -265,7 +266,20 @@ class _CountingSummary extends StatelessWidget {
     }
     final leaders = _leaders;
     if (leaders.isEmpty) {
-      return (headline: l10n.summaryEmptyTitle, detail: l10n.summaryEmptyHint);
+      // ONB-003: una regola diversa da quella predefinita si legge prima di
+      // contare, al posto dell'invito a toccare +.
+      final st = provider.settings;
+      final rule = <String>[
+        if (st.victoryRule == VictoryRule.absoluteMajority)
+          st.majorityBase == MajorityBase.validVotes
+              ? l10n.ruleAbsoluteMajorityValid
+              : l10n.ruleAbsoluteMajority,
+        if (st.hasQuorum) l10n.ruleQuorumShort(st.quorumPercent!),
+      ];
+      return (
+        headline: l10n.summaryEmptyTitle,
+        detail: rule.isEmpty ? l10n.summaryEmptyHint : rule.join(' · '),
+      );
     }
     final toWin = provider.votesUntilMajority;
     final label = leaders.length == 1
