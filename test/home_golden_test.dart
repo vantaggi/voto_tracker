@@ -33,6 +33,12 @@ void main() {
           tester.element(find.byType(HomePage)),
           listen: false,
         );
+        // Titolo fisso: quello predefinito contiene la data di oggi e
+        // cambierebbe i golden ogni giorno.
+        await provider.renameScrutiny(
+          provider.currentScrutinyId!,
+          'Assemblea di classe',
+        );
         for (final i in [0, 0, 1, 0, 2, 3, 1, 4, 5, 0]) {
           provider.vote(i);
           await tester.pump();

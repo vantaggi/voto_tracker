@@ -656,6 +656,19 @@ class ScrutinyProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Vero se il candidato [index] porta ancora il nome predefinito della sua
+  /// posizione ("Candidato 3"): è il nome da dare, segnalato nella Home
+  /// finché lo scrutinio non ha voti. Stesso confronto di
+  /// [setDefaultCandidateNamer]; l'ordine dei candidati non cambia mai e il
+  /// numero si riduce solo togliendo l'ultimo.
+  bool hasDefaultName(int index) {
+    if (index < 0 || index >= _candidates.length) return false;
+    final c = _candidates[index];
+    if (c.isTechnical) return false;
+    final position = _candidates.take(index + 1).where((x) => !x.isTechnical);
+    return c.name == _namer(position.length);
+  }
+
   void renameCandidate(int index, String newName) {
     if (index >= 0 && index < _candidates.length) {
       _candidates[index].name = newName;

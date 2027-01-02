@@ -13,6 +13,13 @@ Le sezioni sono generate dai commit convenzionali (vedi
 
 ## [Unreleased]
 
+### ✨ Novità
+- ONB-001: chi apre uno scrutinio vuoto capisce subito come prepararlo. Nel
+  riepilogo, finché non c'è un voto, "4 candidati · 30 schede" con "Cambia"
+  apre le impostazioni; sotto i nomi ancora da dare "Dai un nome". Al
+  primo voto tutto torna come prima, senza spostare i pulsanti. Niente pagine
+  di benvenuto.
+
 ### ♿ Accessibilità (A11Y-001, prove sull'emulatore del 31/12)
 - Con TalkBack si possono attivare Annulla, Archivio e Scrutinio nell'isola, i
   riquadri dei candidati in Lettura schede e i colori in Modifica candidato:

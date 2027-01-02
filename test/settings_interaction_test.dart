@@ -177,7 +177,7 @@ void main() {
     await pumpApp(tester, const Size(412, 915));
     await tester.tap(find.byIcon(Icons.more_vert));
     await tester.pumpAndSettle();
-    await tester.tap(find.byIcon(Icons.settings_outlined));
+    await tester.tap(find.byIcon(Icons.settings_outlined).last);
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 100));
     final top = tester.getTopLeft(find.byType(SettingsPage)).dy;

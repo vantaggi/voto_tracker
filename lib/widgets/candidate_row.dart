@@ -128,6 +128,7 @@ class CandidateRow extends StatelessWidget {
     final pct = c.getPercentage(total);
     final percent = formatPercent(context, pct);
     final canAdd = provider.remainingVotes > 0;
+    final nameHint = total == 0 && provider.hasDefaultName(index);
 
     void vote(bool increment) {
       // Un impulso breve solo sul voto dato; niente sul − e sull'annulla,
@@ -150,6 +151,7 @@ class CandidateRow extends StatelessWidget {
         onTap: () => showEditCandidateDialog(context, index),
         child: Semantics(
           label: l10n.candidateRowSemantics(name, c.votes, percent),
+          hint: nameHint ? l10n.nameHint : null,
           excludeSemantics: true,
           child: child,
         ),
@@ -231,6 +233,7 @@ class CandidateRow extends StatelessWidget {
                         percent: percent,
                         showTrend: total > 0,
                         compact: compact,
+                        nameHint: nameHint,
                       ),
                     ),
                   ),
@@ -277,6 +280,7 @@ class CandidateRow extends StatelessWidget {
                           showTrend: total > 0,
                           compact: compact,
                           showName: false,
+                          nameHint: nameHint,
                         ),
                       ),
                     ),
@@ -386,7 +390,11 @@ class _NameAndShare extends StatelessWidget {
     required this.showTrend,
     required this.compact,
     this.showName = true,
+    this.nameHint = false,
   });
+
+  /// "✎ Dai un nome" al posto della percentuale (ONB-001).
+  final bool nameHint;
 
   final Candidate candidate;
   final String name;
@@ -423,32 +431,37 @@ class _NameAndShare extends StatelessWidget {
             ),
             const SizedBox(height: AppSpacing.xs),
           ],
-          // Una riga sola: se la tendenza andasse a capo la riga crescerebbe
-          // e i + sotto si sposterebbero durante il voto (FIX-015).
-          Row(
-            children: [
-              Flexible(
-                child: FitText(
-                  percent,
-                  minScale: 0.6,
-                  style: tt.bodyMedium?.copyWith(
-                    color: cs.onSurfaceVariant,
-                    fontFeatures: _tabular,
-                  ),
-                ),
-              ),
-              if (delta != null) ...[
-                const SizedBox(width: AppSpacing.s),
+          // Nome ancora da dare, a scrutinio vuoto (ONB-001): il suggerimento
+          // prende il posto di "0,0%" e ha la sua altezza.
+          if (nameHint)
+            const _NameHint()
+          else
+            // Una riga sola: se la tendenza andasse a capo la riga crescerebbe
+            // e i + sotto si sposterebbero durante il voto (FIX-015).
+            Row(
+              children: [
                 Flexible(
-                  child: FittedBox(
-                    fit: BoxFit.scaleDown,
-                    alignment: AlignmentDirectional.centerStart,
-                    child: _Trend(delta: delta),
+                  child: FitText(
+                    percent,
+                    minScale: 0.6,
+                    style: tt.bodyMedium?.copyWith(
+                      color: cs.onSurfaceVariant,
+                      fontFeatures: _tabular,
+                    ),
                   ),
                 ),
+                if (delta != null) ...[
+                  const SizedBox(width: AppSpacing.s),
+                  Flexible(
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      alignment: AlignmentDirectional.centerStart,
+                      child: _Trend(delta: delta),
+                    ),
+                  ),
+                ],
               ],
-            ],
-          ),
+            ),
           // Le stanghette dello scrutatore al posto della barretta della
           // quota (UI-012): stessa altezza per qualunque numero di voti.
           if (!compact) ...[
@@ -486,6 +499,57 @@ class _Trend extends StatelessWidget {
               ?.copyWith(color: color, fontWeight: FontWeight.w600),
         ),
       ],
+    );
+  }
+}
+
+/// "✎ Dai un nome" sotto un nome predefinito (ONB-001). Se il testo non
+/// entra senza stringersi troppo resta solo la matita: mai una frase tagliata.
+class _NameHint extends StatelessWidget {
+  const _NameHint();
+
+  static const double _iconSize = 16;
+
+  /// Sotto questa scala il suggerimento sarebbe troppo piccolo: resta la
+  /// matita (a 320 dp col testo al 130%).
+  static const double _minScale = 0.7;
+
+  @override
+  Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
+    final tt = Theme.of(context).textTheme;
+    final text = context.l10n.nameHint;
+    final style = DefaultTextStyle.of(context).style
+        .merge(tt.bodyMedium?.copyWith(color: cs.primary));
+    return ExcludeSemantics(
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final room = constraints.maxWidth - _iconSize - AppSpacing.xs;
+          final fits =
+              FitText.fitScale(
+                context,
+                text,
+                style,
+                room,
+                wholeLine: true,
+                minScale: 0,
+              ) >=
+              _minScale;
+          return Row(
+            key: const ValueKey('nameHint'),
+            children: [
+              // Tiene l'altezza della riga di "0,0%" anche con la sola matita:
+              // al primo voto i + non si spostano (FIX-015).
+              ExcludeSemantics(child: Text('\u200B', style: style)),
+              Icon(Icons.edit_outlined, size: _iconSize, color: cs.primary),
+              if (fits) ...[
+                const SizedBox(width: AppSpacing.xs),
+                Flexible(child: FitText(text, minScale: 0.8, style: style)),
+              ],
+            ],
+          );
+        },
+      ),
     );
   }
 }

@@ -5,6 +5,7 @@ import 'package:voto_tracker/l10n/l10n_ext.dart';
 import 'package:voto_tracker/models/candidate.dart';
 import 'package:voto_tracker/providers/scrutiny_provider.dart';
 import 'package:voto_tracker/utils/app_constants.dart';
+import 'package:voto_tracker/screens/home_actions.dart';
 import 'package:voto_tracker/widgets/export_sheet.dart';
 import 'package:voto_tracker/widgets/fit_text.dart';
 import 'package:voto_tracker/widgets/vote_stacked_bar.dart';
@@ -63,6 +64,7 @@ class _CountingSummary extends StatelessWidget {
         : cs.onPrimaryContainer;
     final secondary = outcome ? onBackground : cs.onSurfaceVariant;
     final completed = provider.remainingVotes <= 0;
+    final setup = provider.totalVotesAssigned == 0;
 
     final big = tt.headlineSmall?.copyWith(
       color: onBackground,
@@ -127,74 +129,98 @@ class _CountingSummary extends StatelessWidget {
                       minHeight: AppDimensions.summaryNumbersRow,
                     ),
                     // Una riga sola anche col testo grande: se andasse a capo il
-                    // riepilogo cambierebbe altezza a ogni voto.
-                    child: LayoutBuilder(
-                      builder: (context, constraints) => Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Flexible(
-                            // Su schermi stretti il testo si rimpicciolisce
-                            // invece di diventare "/ 300 sche…" (BUG-023).
-                            child: FittedBox(
-                              fit: BoxFit.scaleDown,
-                              alignment: AlignmentDirectional.centerStart,
-                              child: Text.rich(
-                                TextSpan(
-                                  children: [
-                                    TextSpan(
-                                      text: '${provider.totalVotesAssigned} ',
-                                      style: tt.displaySmall?.copyWith(
-                                        color: onBackground,
-                                        fontWeight: FontWeight.bold,
-                                        fontFeatures: _tabular,
+                    // riepilogo cambierebbe altezza a ogni voto. Finché non c'è
+                    // nessun voto la riga dice candidati e schede, con "Cambia"
+                    // (ONB-001): occupa lo spazio della riga dei numeri, che
+                    // resta invisibile sotto, così al primo voto non si sposta
+                    // niente.
+                    child: Stack(
+                      alignment: AlignmentDirectional.centerStart,
+                      children: [
+                        Visibility(
+                          visible: !setup,
+                          maintainSize: true,
+                          maintainAnimation: true,
+                          maintainState: true,
+                          child: LayoutBuilder(
+                            builder: (context, constraints) => Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Flexible(
+                                  // Su schermi stretti il testo si rimpicciolisce
+                                  // invece di diventare "/ 300 sche…" (BUG-023).
+                                  child: FittedBox(
+                                    fit: BoxFit.scaleDown,
+                                    alignment: AlignmentDirectional.centerStart,
+                                    child: Text.rich(
+                                      TextSpan(
+                                        children: [
+                                          TextSpan(
+                                            text:
+                                                '${provider.totalVotesAssigned} ',
+                                            style: tt.displaySmall?.copyWith(
+                                              color: onBackground,
+                                              fontWeight: FontWeight.bold,
+                                              fontFeatures: _tabular,
+                                            ),
+                                          ),
+                                          TextSpan(
+                                            text: l10n.summaryOfTotal(
+                                              provider.settings.totalVoters,
+                                            ),
+                                            style: tt.bodyLarge?.copyWith(
+                                              color: secondary,
+                                            ),
+                                          ),
+                                        ],
                                       ),
-                                    ),
-                                    TextSpan(
-                                      text: l10n.summaryOfTotal(
-                                        provider.settings.totalVoters,
-                                      ),
-                                      style: tt.bodyLarge?.copyWith(
-                                        color: secondary,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                                maxLines: 1,
-                              ),
-                            ),
-                          ),
-                          const SizedBox(width: AppSpacing.s),
-                          ConstrainedBox(
-                            constraints: BoxConstraints(
-                              maxWidth: constraints.maxWidth * 0.55,
-                            ),
-                            child: completed
-                                ? FilledButton.icon(
-                                    style: FilledButton.styleFrom(
-                                      backgroundColor: cs.surface,
-                                      foregroundColor: cs.primary,
-                                    ),
-                                    onPressed: () => showExportSheet(context),
-                                    icon: const Icon(Icons.share),
-                                    label: Text(
-                                      l10n.shareResults,
                                       maxLines: 1,
-                                      overflow: TextOverflow.ellipsis,
-                                    ),
-                                  )
-                                : FitText(
-                                    l10n.summaryRemaining(
-                                      provider.remainingVotes,
-                                    ),
-                                    minScale: 0.6,
-                                    style: tt.bodyLarge?.copyWith(
-                                      color: secondary,
-                                      fontFeatures: _tabular,
                                     ),
                                   ),
+                                ),
+                                const SizedBox(width: AppSpacing.s),
+                                ConstrainedBox(
+                                  constraints: BoxConstraints(
+                                    maxWidth: constraints.maxWidth * 0.55,
+                                  ),
+                                  child: completed
+                                      ? FilledButton.icon(
+                                          style: FilledButton.styleFrom(
+                                            backgroundColor: cs.surface,
+                                            foregroundColor: cs.primary,
+                                          ),
+                                          onPressed: () =>
+                                              showExportSheet(context),
+                                          icon: const Icon(Icons.share),
+                                          label: Text(
+                                            l10n.shareResults,
+                                            maxLines: 1,
+                                            overflow: TextOverflow.ellipsis,
+                                          ),
+                                        )
+                                      : FitText(
+                                          l10n.summaryRemaining(
+                                            provider.remainingVotes,
+                                          ),
+                                          minScale: 0.6,
+                                          style: tt.bodyLarge?.copyWith(
+                                            color: secondary,
+                                            fontFeatures: _tabular,
+                                          ),
+                                        ),
+                                ),
+                              ],
+                            ),
                           ),
-                        ],
-                      ),
+                        ),
+                        if (setup)
+                          Positioned.fill(
+                            child: _SetupRow(
+                              provider: provider,
+                              color: onBackground,
+                            ),
+                          ),
+                      ],
                     ),
                   ),
                 ],
@@ -262,6 +288,51 @@ class _CountingSummary extends StatelessWidget {
       for (final c in real)
         if (top > 0 && c.votes == top) c,
     ];
+  }
+}
+
+/// Riga dello scrutinio ancora vuoto (ONB-001): "4 candidati · 30 schede" e
+/// "Cambia", che apre le impostazioni dove quei due numeri sono i primi.
+/// Il dato non si taglia mai: se col testo grande non entra si rimpicciolisce.
+class _SetupRow extends StatelessWidget {
+  const _SetupRow({required this.provider, required this.color});
+
+  final ScrutinyProvider provider;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final tt = Theme.of(context).textTheme;
+    final candidates = provider.settings.participantsCount;
+    final ballots = provider.settings.totalVoters;
+    return Row(
+      key: const ValueKey('setupRow'),
+      children: [
+        Expanded(
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: AlignmentDirectional.centerStart,
+            child: Text(
+              l10n.setupSummary(candidates, ballots),
+              semanticsLabel: l10n.setupSummarySemantics(candidates, ballots),
+              maxLines: 1,
+              style: tt.titleMedium?.copyWith(color: color),
+            ),
+          ),
+        ),
+        const SizedBox(width: AppSpacing.s),
+        // Il pulsante non si rimpicciolisce mai: resta toccabile a 48 dp.
+        TextButton.icon(
+          onPressed: () => HomeActions.openSettings(context),
+          icon: const Icon(Icons.settings_outlined),
+          label: Text(
+            l10n.setupChange,
+            semanticsLabel: l10n.setupChangeSemantics,
+          ),
+        ),
+      ],
+    );
   }
 }
 

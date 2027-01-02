@@ -7,7 +7,9 @@ import 'package:voto_tracker/screens/settings_page.dart';
 Future<void> tapHomeMenuItem(WidgetTester tester, IconData icon) async {
   await tester.tap(find.byIcon(Icons.more_vert));
   await tester.pumpAndSettle();
-  await tester.tap(find.byIcon(icon));
+  // .last: il menu sta sopra la Home, dove a scrutinio vuoto "Cambia" ha la
+  // stessa icona delle impostazioni (ONB-001).
+  await tester.tap(find.byIcon(icon).last);
   await tester.pumpAndSettle();
 }
 
