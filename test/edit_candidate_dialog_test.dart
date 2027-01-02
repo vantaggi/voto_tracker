@@ -22,6 +22,12 @@ void main() {
       tester.element(find.byType(HomePage)),
       listen: false,
     );
+    // Gli altri hanno già un nome: niente "Avanti" (ONB-002), il riquadro
+    // con Annulla e Salva che questi test provano.
+    for (var i = 1; i < p.candidates.length; i++) {
+      p.renameCandidate(i, 'Nome $i');
+    }
+    await tester.pumpAndSettle();
     await tester.tap(find.byTooltip('Modifica candidato').first);
     await tester.pumpAndSettle();
     expect(find.byType(AlertDialog), findsOneWidget);

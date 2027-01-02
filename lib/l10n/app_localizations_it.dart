@@ -396,6 +396,28 @@ class AppLocalizationsIt extends AppLocalizations {
   String get nameHint => 'Dai un nome';
 
   @override
+  String nameStepLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'ne mancano $count',
+      one: 'ultimo nome da dare',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get nameNext => 'Avanti';
+
+  @override
+  String get nameDone => 'Fine';
+
+  @override
+  String ruleQuorumShort(int percent) {
+    return 'quorum $percent%';
+  }
+
+  @override
   String get summaryCompleted => 'Completato';
 
   @override

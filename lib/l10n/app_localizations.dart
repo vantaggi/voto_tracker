@@ -712,6 +712,30 @@ abstract class AppLocalizations {
   /// **'Add a name'**
   String get nameHint;
 
+  /// No description provided for @nameStepLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{last name to give} other{{count} left}}'**
+  String nameStepLeft(int count);
+
+  /// No description provided for @nameNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get nameNext;
+
+  /// No description provided for @nameDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get nameDone;
+
+  /// No description provided for @ruleQuorumShort.
+  ///
+  /// In en, this message translates to:
+  /// **'quorum {percent}%'**
+  String ruleQuorumShort(int percent);
+
   /// No description provided for @summaryCompleted.
   ///
   /// In en, this message translates to:
