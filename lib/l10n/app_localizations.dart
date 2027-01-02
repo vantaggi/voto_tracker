@@ -107,6 +107,12 @@ abstract class AppLocalizations {
   /// **'Settings'**
   String get settingsTooltip;
 
+  /// No description provided for @scrutinySettingsMenu.
+  ///
+  /// In en, this message translates to:
+  /// **'Count settings'**
+  String get scrutinySettingsMenu;
+
   /// No description provided for @exportShareTooltip.
   ///
   /// In en, this message translates to:

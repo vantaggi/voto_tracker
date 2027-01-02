@@ -3,6 +3,7 @@
 
   "appTitle": "Voto Tracker",
   "settingsTooltip": "Settings",
+  "scrutinySettingsMenu": "Count settings",
   "exportShareTooltip": "Export or share",
   "projectorMode": "Projector mode",
 

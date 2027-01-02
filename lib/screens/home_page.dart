@@ -280,7 +280,8 @@ class _HomeAppBar extends StatelessWidget implements PreferredSizeWidget {
             AnchoredMenuEntry(
               value: _MenuAction.settings,
               icon: Icons.settings_outlined,
-              label: l10n.settingsTooltip,
+              // Distinta da "Impostazioni dell'app" qui sotto (BAR-001).
+              label: l10n.scrutinySettingsMenu,
             ),
             // Lingua e aspetto: prima stavano dentro le impostazioni dello
             // scrutinio, dove si perdevano le modifiche non salvate.

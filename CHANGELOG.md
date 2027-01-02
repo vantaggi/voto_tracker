@@ -19,6 +19,10 @@ Le sezioni sono generate dai commit convenzionali (vedi
   apre le impostazioni; sotto i nomi ancora da dare "Dai un nome". Al
   primo voto tutto torna come prima, senza spostare i pulsanti. Niente pagine
   di benvenuto.
+- BAR-001: nel menu ⋮ della Home la voce "Impostazioni" diventa "Impostazioni
+  scrutinio" (in inglese "Count settings"), così non si confonde con
+  "Impostazioni dell'app" subito sotto. Barra in alto e Condividi restano dove
+  sono.
 
 ### ♿ Accessibilità (A11Y-001, prove sull'emulatore del 31/12)
 - Con TalkBack si possono attivare Annulla, Archivio e Scrutinio nell'isola, i
