@@ -359,6 +359,37 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String setupSummary(int candidates, int ballots) {
+    String _temp0 = intl.Intl.pluralLogic(
+      ballots,
+      locale: localeName,
+      other: '$ballots ballots',
+      one: '1 ballot',
+    );
+    return '$candidates candidates · $_temp0';
+  }
+
+  @override
+  String setupSummarySemantics(int candidates, int ballots) {
+    String _temp0 = intl.Intl.pluralLogic(
+      ballots,
+      locale: localeName,
+      other: '$ballots expected ballots',
+      one: '1 expected ballot',
+    );
+    return '$candidates candidates, $_temp0';
+  }
+
+  @override
+  String get setupChange => 'Change';
+
+  @override
+  String get setupChangeSemantics => 'Change number of candidates and ballots';
+
+  @override
+  String get nameHint => 'Add a name';
+
+  @override
   String get summaryCompleted => 'Completed';
 
   @override

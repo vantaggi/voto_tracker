@@ -676,6 +676,36 @@ abstract class AppLocalizations {
   /// **'{count} remaining'**
   String summaryRemaining(int count);
 
+  /// No description provided for @setupSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{candidates} candidates · {ballots, plural, =1{1 ballot} other{{ballots} ballots}}'**
+  String setupSummary(int candidates, int ballots);
+
+  /// No description provided for @setupSummarySemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'{candidates} candidates, {ballots, plural, =1{1 expected ballot} other{{ballots} expected ballots}}'**
+  String setupSummarySemantics(int candidates, int ballots);
+
+  /// No description provided for @setupChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get setupChange;
+
+  /// No description provided for @setupChangeSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'Change number of candidates and ballots'**
+  String get setupChangeSemantics;
+
+  /// No description provided for @nameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a name'**
+  String get nameHint;
+
   /// No description provided for @summaryCompleted.
   ///
   /// In en, this message translates to:
